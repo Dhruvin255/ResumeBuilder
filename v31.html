@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Billo Rani</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+:root{--bg:#0e0e11;--surface:#17171c;--surface2:#1e1e26;--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);--accent:#7c6af7;--accent2:#5febc4;--text:#f0eff8;--muted:#8884a4;--danger:#f06b6b;--success:#5febc4;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+.app{display:grid;grid-template-columns:340px 1fr;min-height:100vh;}
+.sidebar{background:var(--surface);border-right:1px solid var(--border);padding:28px 24px;display:flex;flex-direction:column;gap:20px;overflow-y:auto;position:sticky;top:0;height:100vh;}
+.logo{display:flex;align-items:center;gap:10px;padding-bottom:16px;border-bottom:1px solid var(--border);}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.logo-text{font-size:18px;font-weight:600;letter-spacing:-0.3px;}
+.logo-sub{font-size:11px;color:var(--muted);margin-top:1px;}
+.field-group{display:flex;flex-direction:column;gap:6px;}
+.field-label{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted);}
+input[type=text],input[type=password],textarea,select{background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;padding:10px 12px;width:100%;outline:none;transition:border-color .15s;}
+input[type=text]:focus,input[type=password]:focus,textarea:focus{border-color:var(--accent);}
+input[type=password]{font-family:'DM Mono',monospace;font-size:13px;}
+textarea{min-height:120px;resize:vertical;font-size:13px;line-height:1.5;}
+.track-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;}
+.track-btn{padding:9px 6px;border:1px solid var(--border);border-radius:8px;background:var(--surface2);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;text-align:center;transition:all .15s;}
+.track-btn:hover{border-color:var(--border2);color:var(--text);}
+.track-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.divider{height:1px;background:var(--border);margin:2px 0;}
+.main{display:flex;flex-direction:column;min-height:100vh;}
+.toolbar{background:var(--surface);border-bottom:1px solid var(--border);padding:14px 28px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.btn{padding:10px 18px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;border:none;transition:all .15s;display:flex;align-items:center;gap:6px;}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary:hover:not(:disabled){background:#6a59e0;}
+.btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border2);}
+.btn-secondary:hover:not(:disabled){background:#26263a;}
+.btn-green{background:#1a3a32;color:var(--success);border:1px solid #2a5a4a;}
+.btn-green:hover:not(:disabled){background:#1f4a3e;}
+.btn:disabled{opacity:.4;cursor:not-allowed;}
+.status{padding:10px 28px;font-size:13px;display:none;align-items:center;gap:8px;}
+.status.show{display:flex;}
+.status.err{color:var(--danger);background:rgba(240,107,107,.08);}
+.status.ok{color:var(--success);background:rgba(95,235,196,.08);}
+.status.info{color:var(--accent2);background:rgba(95,235,196,.05);}
+.sdot{width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0;}
+.tabs{display:flex;border-bottom:1px solid var(--border);padding:0 28px;}
+.tab{padding:12px 16px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;white-space:nowrap;}
+.tab:hover{color:var(--text);}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--success);color:#000;font-size:10px;margin-left:6px;}
+.content{flex:1;padding:24px 28px;overflow-y:auto;}
+.preview{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:28px 32px;font-family:'DM Mono',monospace;font-size:12px;line-height:1.75;color:#c8c4e8;white-space:pre-wrap;max-height:70vh;overflow-y:auto;min-height:200px;}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:320px;gap:12px;color:var(--muted);}
+.empty-icon{font-size:40px;opacity:.4;}
+.empty-title{font-size:15px;font-weight:500;color:var(--text);opacity:.5;}
+.empty-sub{font-size:13px;text-align:center;max-width:300px;line-height:1.5;}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid rgba(255,255,255,.2);border-top-color:currentColor;border-radius:50%;animation:sp .7s linear infinite;}
+@keyframes sp{to{transform:rotate(360deg);}}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+.ats-wrap{display:flex;flex-direction:column;gap:20px;}
+.ats-hero{background:linear-gradient(135deg,var(--surface),var(--surface2));border:1px solid var(--border2);border-radius:14px;padding:28px 32px;display:flex;align-items:center;gap:28px;}
+.ats-score-big{font-size:72px;font-weight:600;line-height:1;letter-spacing:-2px;font-family:'DM Sans',sans-serif;}
+.ats-score-big .den{font-size:28px;color:var(--muted);font-weight:400;margin-left:4px;}
+.ats-grade{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:1px;padding:4px 10px;border-radius:6px;display:inline-block;margin-top:8px;}
+.ats-grade-a{background:rgba(95,235,196,.18);color:#5febc4;}
+.ats-grade-b{background:rgba(124,106,247,.18);color:#a88af7;}
+.ats-grade-c{background:rgba(255,181,77,.18);color:#ffb54d;}
+.ats-grade-d{background:rgba(240,107,107,.18);color:#f06b6b;}
+.ats-hero-right{flex:1;}
+.ats-hero-title{font-size:15px;font-weight:500;margin-bottom:4px;}
+.ats-hero-sub{font-size:13px;color:var(--muted);line-height:1.5;}
+.ats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;}
+.ats-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;}
+.ats-card-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;}
+.ats-card-label{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);}
+.ats-card-score{font-size:18px;font-weight:600;}
+.ats-bar{height:5px;border-radius:3px;background:var(--surface2);overflow:hidden;}
+.ats-bar-fill{height:100%;border-radius:3px;transition:width .5s ease;}
+.ats-card-body{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px;}
+.ats-kw-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.ats-kw{font-family:'DM Mono',monospace;font-size:11px;padding:3px 8px;border-radius:4px;}
+.ats-kw-hit{background:rgba(95,235,196,.14);color:#5febc4;border:1px solid rgba(95,235,196,.3);}
+.ats-kw-miss{background:rgba(240,107,107,.1);color:#f06b6b;border:1px solid rgba(240,107,107,.25);text-decoration:line-through;text-decoration-color:rgba(240,107,107,.4);}
+.ats-alloc{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.ats-alloc-item{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:11px;}
+.ats-alloc-item strong{color:var(--accent2);}
+.tracker-wrap{padding:0;}
+.tracker-toolbar{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
+.tracker-stat{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-size:12px;color:var(--muted);}
+.tracker-stat strong{color:var(--text);font-size:15px;display:block;margin-bottom:2px;}
+table.tlog{width:100%;border-collapse:collapse;font-size:12px;}
+table.tlog th{padding:8px 10px;text-align:left;border-bottom:1px solid var(--border2);color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.06em;font-size:11px;white-space:nowrap;}
+table.tlog td{padding:8px 10px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:middle;}
+table.tlog tr:hover td{background:var(--surface2);}
+.pill{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500;}
+.pill-r{background:#1a2a3a;color:#5ba8f5;}
+.pill-c{background:#1a3a2a;color:#5febc4;}
+.pill-b{background:#2a1a3a;color:#a88af7;}
+.del-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px;padding:2px 6px;border-radius:4px;}
+.del-btn:hover{color:var(--danger);background:rgba(240,107,107,.12);}
+.empty-tracker{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:200px;gap:8px;color:var(--muted);}
+/* ─── LINKEDIN ADDITION (new styles, isolated) ─── */
+.li-wrap{display:flex;flex-direction:column;gap:18px;}
+.li-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px;}
+.li-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.li-card-title{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;}
+.li-tag{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.7px;padding:3px 8px;border-radius:5px;}
+.li-tag-rec{background:rgba(91,168,245,.16);color:#5ba8f5;}
+.li-tag-alum{background:rgba(124,106,247,.18);color:#a88af7;}
+.li-sub{font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.5;}
+.li-msg{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:16px 18px;font-size:13.5px;line-height:1.65;color:#d6d3ee;white-space:pre-wrap;min-height:60px;}
+.li-meta{display:flex;align-items:center;justify-content:space-between;margin-top:10px;}
+.li-count{font-size:11px;color:var(--muted);font-family:'DM Mono',monospace;}
+.li-count.over{color:var(--danger);}
+.li-copy{background:var(--surface2);border:1px solid var(--border2);color:var(--text);font-size:12px;font-weight:500;padding:6px 14px;border-radius:6px;cursor:pointer;transition:all .15s;}
+.li-copy:hover{background:#26263a;}
+.li-copy.done{background:#1a3a32;color:var(--success);border-color:#2a5a4a;}
+@media(max-width:900px){.app{grid-template-columns:1fr;}.sidebar{position:static;height:auto;}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ─── SIDEBAR ─── -->
+<div class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">✦</div>
+    <div><div class="logo-text">Billo Rani</div><div class="logo-sub">v31 — Fact-locked, Humanized</div></div>
+  </div>
+
+  <div class="field-group">
+    <div class="field-label">Anthropic API Key</div>
+    <input type="password" id="apiKey" placeholder="sk-ant-...">
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="field-group">
+    <div class="field-label">Company</div>
+    <input type="text" id="company" placeholder="Bombas">
+  </div>
+
+  <div class="field-group">
+    <div class="field-label">Job Title</div>
+    <input type="text" id="jobTitle" placeholder="Junior Data Engineer">
+  </div>
+
+  <div class="field-group">
+    <div class="field-label">Location on Resume</div>
+    <input type="text" id="location" value="New York, NY (Relocating Dec 2026)">
+    <div style="font-size:11px;color:var(--muted);line-height:1.5;">Match the job: "Los Angeles, CA" for LA roles, the NYC line for East Coast roles.</div>
+  </div>
+
+  <div class="field-group">
+    <div class="field-label">GPA Display</div>
+    <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text);cursor:pointer;"><input type="checkbox" id="showUscGpa"> Show USC GPA (3.40)</label>
+    <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text);cursor:pointer;margin-top:4px;"><input type="checkbox" id="showBtechGpa" checked> Show B.Tech GPA (3.61)</label>
+    <div style="font-size:11px;color:var(--muted);line-height:1.5;margin-top:2px;">USC GPA is off by default; a sub-3.5 grad GPA is rarely a selling point on a new-grad resume.</div>
+  </div>
+
+  <div class="field-group">
+    <div class="field-label">Job Description</div>
+    <textarea id="jd" placeholder="Paste full JD here..."></textarea>
+  </div>
+
+  <div class="field-group">
+    <div class="field-label">Track</div>
+    <div class="track-grid">
+      <button class="track-btn" data-track="sde">SDE</button>
+      <button class="track-btn" data-track="backend">Backend</button>
+      <button class="track-btn" data-track="ds_ml">ML / DS</button>
+      <button class="track-btn" data-track="ai_eng">AI / LLM</button>
+      <button class="track-btn" data-track="analytics">Analytics</button>
+      <button class="track-btn" data-track="dataeng">Data Eng</button>
+      <button class="track-btn" data-track="business">Business</button>
+      <button class="track-btn" data-track="quant">Quant</button>
+      <button class="track-btn" data-track="platform">Platform / Infra</button>
+      <button class="track-btn" data-track="applied_sci">Applied Sci</button>
+      <button class="track-btn" data-track="fullstack">Full-Stack</button>
+    </div>
+    <button class="btn btn-secondary" onclick="suggestTrack()" style="margin-top:8px;font-size:12px;padding:8px 12px;justify-content:center;width:100%;">✨ Suggest track from JD</button>
+    <div style="font-size:11px;color:var(--muted);line-height:1.5;">Reads the JD and auto-selects the best-fit track. Reserve AI / LLM for roles that actually build LLM systems.</div>
+  </div>
+
+  <div class="field-group">
+    <div class="field-label">Must-Use Keywords (Optional)</div>
+    <textarea id="keywords" placeholder="e.g., dbt, BigQuery, Airflow, Kafka, Spark..." style="min-height:80px;"></textarea>
+    <div style="font-size:11px;color:var(--muted);line-height:1.5;margin-top:-6px;">Comma-separated. Used only if they are in your fact base (used or familiar tech); anything else is skipped, never faked.</div>
+  </div>
+
+  <div class="field-group">
+    <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text);cursor:pointer;"><input type="checkbox" id="humanize" checked> Humanizer pass (plain English, facts locked)</label>
+    <div style="font-size:11px;color:var(--muted);line-height:1.5;">Second API call that rewrites bullets so a person understands them on the first read. Any rewrite that changes a number or drops a JD keyword is thrown out.</div>
+  </div>
+
+  <!-- ─── LINKEDIN ADDITION (sidebar inputs, optional) ─── -->
+  <div class="divider"></div>
+  <div class="field-group">
+    <div class="field-label">Recruiter First Name (Optional)</div>
+    <input type="text" id="recName" placeholder="e.g., Priya">
+  </div>
+  <div class="field-group">
+    <div class="field-label">Alum First Name (Optional)</div>
+    <input type="text" id="alumName" placeholder="e.g., Kristine">
+  </div>
+  <div style="font-size:11px;color:var(--muted);line-height:1.5;margin-top:-6px;">Used only for the LinkedIn tab. Leave blank for a generic greeting.</div>
+</div>
+
+<!-- ─── MAIN ─── -->
+<div class="main">
+  <div class="toolbar">
+    <button class="btn btn-primary" onclick="generate('resume')"><span>◎</span> Generate Resume</button>
+    <button class="btn btn-secondary" onclick="loadMaster()"><span>★</span> Master Resume</button>
+    <button class="btn btn-secondary" onclick="generate('cover')"><span>✉</span> Cover Letter</button>
+    <button class="btn btn-secondary" onclick="generateLinkedIn()"><span>in</span> LinkedIn DMs</button>
+    <div style="flex:1"></div>
+    <button class="btn btn-green" id="dlR" onclick="downloadResume()" disabled><span>↓</span> Resume DOCX</button>
+    <button class="btn btn-green" id="dlC" onclick="downloadCover()" disabled><span>↓</span> Cover DOCX</button>
+  </div>
+
+  <div class="status" id="status"><div class="sdot"></div><span id="smsg"></span></div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="resume" onclick="switchTab('resume')">Resume <span class="badge" id="rb" style="display:none">✓</span></div>
+    <div class="tab" data-tab="cover" onclick="switchTab('cover')">Cover Letter <span class="badge" id="cb" style="display:none">✓</span></div>
+    <div class="tab" data-tab="ats" onclick="switchTab('ats')">Screen Check <span class="badge" id="ab" style="display:none">✓</span></div>
+    <div class="tab" data-tab="linkedin" onclick="switchTab('linkedin')">LinkedIn <span class="badge" id="lb" style="display:none">✓</span></div>
+    <div class="tab" data-tab="tracker" onclick="switchTab('tracker')">Tracker <span class="badge" id="tb" style="display:none" id="tcnt">0</span></div>
+  </div>
+
+  <div class="content">
+    <div id="resumeTab">
+      <div class="empty" id="rEmpty"><div class="empty-icon">◎</div><div class="empty-title">No resume yet</div><div class="empty-sub">Paste a JD, pick a track, click Generate</div></div>
+      <div id="rPreview" class="preview" style="display:none"></div>
+    </div>
+    <div id="coverTab" style="display:none">
+      <div class="empty" id="cEmpty"><div class="empty-icon">✉</div><div class="empty-title">No cover letter yet</div><div class="empty-sub">Click Cover Letter after generating a resume</div></div>
+      <div id="cPreview" class="preview" style="display:none"></div>
+    </div>
+    <div id="atsTab" style="display:none">
+      <div class="empty" id="aEmpty"><div class="empty-icon">◉</div><div class="empty-title">No screen check yet</div><div class="empty-sub">Generate a resume or load the master; the check runs automatically</div></div>
+      <div id="aReport" style="display:none"></div>
+    </div>
+    <!-- ─── LINKEDIN ADDITION (new tab panel) ─── -->
+    <div id="linkedinTab" style="display:none">
+      <div class="empty" id="lEmpty"><div class="empty-icon">in</div><div class="empty-title">No LinkedIn messages yet</div><div class="empty-sub">Fill in Company and Job Title, then click LinkedIn DMs</div></div>
+      <div id="lReport" class="li-wrap" style="display:none"></div>
+    </div>
+    <div id="trackerTab" style="display:none">
+      <div class="tracker-wrap">
+        <div class="tracker-toolbar">
+          <div class="tracker-stat"><strong id="stat-total">0</strong>Total docs</div>
+          <div class="tracker-stat"><strong id="stat-companies">0</strong>Companies</div>
+          <div class="tracker-stat"><strong id="stat-resumes">0</strong>Resumes</div>
+          <div class="tracker-stat"><strong id="stat-covers">0</strong>Cover letters</div>
+          <div style="flex:1"></div>
+          <button class="btn btn-secondary" onclick="exportCSV()" style="font-size:12px;padding:7px 14px;">⬇ Export CSV for Google Sheets</button>
+          <button class="btn btn-secondary" onclick="clearTracker()" style="font-size:12px;padding:7px 14px;color:var(--danger);">Clear all</button>
+        </div>
+        <div id="trackerEmpty" class="empty-tracker"><div style="font-size:32px;opacity:.3">📋</div><div style="font-size:14px;color:var(--muted)">No applications tracked yet</div><div style="font-size:12px;color:var(--muted)">Downloads auto-log here</div></div>
+        <table class="tlog" id="trackerTable" style="display:none">
+          <thead><tr><th>#</th><th>Date</th><th>Company</th><th>Role</th><th>Track</th><th>Doc</th><th></th></tr></thead>
+          <tbody id="trackerBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+'use strict';
+
+// ═══════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════
+var selectedTrack = null;
+var resumeData = null;
+var coverText  = null;
+var linkedInData = null; // ─── LINKEDIN ADDITION ───
+
+function selectTrack(key){
+  document.querySelectorAll('.track-btn').forEach(function(x){x.classList.toggle('active',x.dataset.track===key);});
+  selectedTrack = key;
+}
+document.querySelectorAll('.track-btn').forEach(function(b){
+  b.onclick = function(){ selectTrack(b.dataset.track); };
+});
+
+var TRACK_META = {
+  sde:"General software engineering across the stack, CS fundamentals, backend-leaning",
+  backend:"Server-side services, APIs, databases, distributed backends",
+  ds_ml:"Data science and ML modeling, analysis, experimentation",
+  ai_eng:"Building LLM/GenAI products: RAG, fine-tuning, vector DBs, agents",
+  analytics:"Analytics and BI, dashboards, SQL-heavy insight work",
+  dataeng:"Data engineering: pipelines, ETL, warehouses, Spark/Kafka/dbt/Airflow",
+  business:"Business and product-facing analytical roles, stakeholder work",
+  quant:"Quantitative finance, risk, trading, statistical modeling",
+  platform:"Platform, infra, SRE, DevOps: cloud, Kubernetes, reliability, distributed systems",
+  applied_sci:"Applied scientist, research-leaning ML with publications and experimentation",
+  fullstack:"Full-stack product engineering (React/Node/TS front-to-back), client-facing, forward-deployed, 0-1 products"
+};
+
+function switchTab(n){
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('active',t.dataset.tab===n);});
+  document.getElementById('resumeTab').style.display   = n==='resume'?'block':'none';
+  document.getElementById('coverTab').style.display    = n==='cover'?'block':'none';
+  document.getElementById('atsTab').style.display      = n==='ats'?'block':'none';
+  document.getElementById('linkedinTab').style.display = n==='linkedin'?'block':'none'; // ─── LINKEDIN ADDITION ───
+  document.getElementById('trackerTab').style.display  = n==='tracker'?'block':'none';
+  if(n==='tracker') renderTracker();
+}
+function setS(msg,type){var s=document.getElementById('status');s.className='status show '+type;document.getElementById('smsg').innerHTML=msg;}
+function lockBtns(){document.querySelectorAll('.btn').forEach(function(b){b.disabled=true;});}
+function unlockBtns(){
+  document.querySelectorAll('.btn').forEach(function(b){
+    if(b.id==='dlR'&&!resumeData)return;
+    if(b.id==='dlC'&&!coverText)return;
+    b.disabled=false;
+  });
+}
+
+// ═══════════════════════════════════════════════════════════
+// CANDIDATE DATA
+// ═══════════════════════════════════════════════════════════
+var CANDIDATE = {
+  name: "DHRUVIN JHAVERI",
+  phone: "(602) 793-6561",
+  email: "djhaveri99@gmail.com",
+  linkedin: "https://www.linkedin.com/in/dhruvinjhaveri",
+  github: "https://github.com/Dhruvin255",
+
+  edu: [
+    { school: "University of Southern California, Los Angeles, CA", degree: "M.S. Computer Science (Data Science)", gpa: "3.40", date: "Expected Dec 2026" },
+    { school: "NMIMS University, Mumbai, India", degree: "B.Tech. Computer Engineering", gpa: "3.61", date: "May 2024" }
+  ],
+
+  // v29: coursework he actually took. The model may only pick from this list.
+  courses: ["Analysis of Algorithms", "Database Systems", "Machine Learning", "Web Technologies", "Multimedia Systems", "Optimization"],
+
+  // v29 FACT BASE. usedTech = used in a job or project (safe anywhere). familiarTech = coursework level (skills line only, never bullets).
+  usedTech: "C++, C++17, Python, SQL, Java, JavaScript, TypeScript, Solidity, Node.js, Express, React, REST APIs, JWT, XGBoost, scikit-learn, Pandas, NumPy, BERT, NLP, Selenium, Tableau, Qlik Sense, PostgreSQL, MongoDB, Amazon Redshift, Redshift Serverless, AWS, Amazon S3, AWS EC2, AWS CLI, GCP, Docker, Git, Linux, Ethereum, Web3.js, Truffle, MapReduce, Concurrency, Multithreading, Distributed Systems, Low Latency, ThreadSanitizer, Machine Learning, ETL, Android, 3D Mesh Processing, Voxelization, Image Registration, Medical Imaging, Data Pipelines, Performance Optimization",
+  familiarTech: "PyTorch, TensorFlow, Hugging Face, Flask, Django, FastAPI, Redis, Kubernetes, Kafka, Spark, Airflow, Snowflake, R, Go, LangChain, CI/CD, GitHub Actions, Statistics, A/B Testing",
+
+  skillPools: {
+    sde:        { lang:"C++, Python, Java, SQL, JavaScript, TypeScript", fw:"Node.js, Express, React, REST APIs, XGBoost, scikit-learn, Pandas", db:"PostgreSQL, MongoDB, Amazon Redshift, AWS (S3, EC2), Docker, Git, Linux" },
+    backend:    { lang:"C++, Python, Java, SQL, JavaScript, TypeScript", fw:"Node.js, Express, REST APIs, JWT, Pandas, Selenium", db:"PostgreSQL, MongoDB, Amazon Redshift, AWS (S3, EC2), Docker, GCP, Linux" },
+    ds_ml:      { lang:"Python, SQL, C++, Java", fw:"XGBoost, scikit-learn, Pandas, NumPy, BERT, PyTorch", db:"PostgreSQL, Amazon Redshift, MongoDB, AWS (S3, EC2), Tableau, Docker" },
+    analytics:  { lang:"Python, SQL, JavaScript", fw:"Pandas, NumPy, scikit-learn, XGBoost, Tableau, Qlik Sense", db:"PostgreSQL, Amazon Redshift, MongoDB, AWS (S3, EC2), Excel" },
+    dataeng:    { lang:"Python, SQL, C++, Java", fw:"Pandas, NumPy, ETL, Selenium, MapReduce", db:"Amazon Redshift, Amazon S3, PostgreSQL, MongoDB, AWS EC2, Docker, Linux" },
+    business:   { lang:"Python, SQL", fw:"Tableau, Qlik Sense, Pandas, scikit-learn, XGBoost", db:"PostgreSQL, Amazon Redshift, AWS, Excel" },
+    quant:      { lang:"Python, C++, SQL, Java", fw:"XGBoost, scikit-learn, Pandas, NumPy", db:"PostgreSQL, Amazon Redshift, AWS (S3, EC2), Linux" },
+    ai_eng:     { lang:"Python, SQL, JavaScript, C++", fw:"BERT, NLP, scikit-learn, Pandas, Node.js, Anthropic API", db:"PostgreSQL, MongoDB, AWS (S3, EC2), Docker, Git" },
+    platform:   { lang:"C++, Python, SQL, Java", fw:"Concurrency, Distributed Systems, ThreadSanitizer, Node.js", db:"Amazon Redshift, AWS (S3, EC2, CLI), PostgreSQL, Docker, Linux, Git" },
+    applied_sci:{ lang:"Python, SQL, C++", fw:"BERT, XGBoost, scikit-learn, NumPy, Pandas", db:"AWS (S3, EC2), PostgreSQL, Docker" },
+    fullstack:  { lang:"JavaScript, TypeScript, Python, SQL, Java", fw:"React, Node.js, Express, REST APIs, JWT, Web3.js", db:"PostgreSQL, MongoDB, AWS (S3, EC2), GCP, Docker, Git" }
+  },
+
+  // Reverse chronological. Every number below is verified; the fact lock only allows these numbers.
+  experiences: [
+    {
+      key: "aws",
+      title: "Software Development Engineer Intern",
+      company: "Amazon Web Services (Redshift Serverless), Santa Clara, CA",
+      date: "May – Aug 2025",
+      tech: "C++, SQL, Amazon Redshift Serverless, Amazon S3, AWS CLI",
+      facts: "Extended the existing C++ Redshift Serverless scaling codebase. Built a latency-aware workload scaling framework that adjusts compute (RPUs) based on SLO compliance. Designed auto-resizing logic for Serverless clusters using GUC-based configuration. Built a persistent workload history layer on S3 so scaling decisions use data across runs. Result: 35% better query performance stability (queries consistently meeting latency targets) across benchmark customer workloads.",
+      defaultBullets: [
+        "Wrote C++ in the Redshift Serverless scaling engine so clusters add or remove compute to meet latency targets",
+        "Made query performance 35% more stable across benchmark customer workloads, so fewer queries spiked past latency goals",
+        "Added cluster auto-resizing that engineers tune through configuration flags (GUCs) instead of hardcoded thresholds",
+        "Stored workload history in Amazon S3 so scaling decisions use past runs, not just the spike happening right now"
+      ]
+    },
+    {
+      key: "imarticus",
+      title: "Product Enablement Intern",
+      company: "Imarticus Learning, Mumbai, India",
+      date: "Jan – Apr 2024",
+      tech: "Python, BERT, NLP, Selenium",
+      facts: "Built an NLP system using a BERT transformer model to evaluate 5,000+ monthly IVR call transcripts for quality and compliance at 92% accuracy. Automated call data collection for customer experience analytics, cutting manual effort by roughly 90%.",
+      defaultBullets: [
+        "Built a BERT model that scores customer call transcripts for quality and compliance, 92% accurate on 5,000+ calls a month",
+        "Automated call data collection with Python and Selenium, cutting the team's manual work by about 90%"
+      ]
+    },
+    {
+      key: "paypoint",
+      title: "Data Analyst Intern",
+      company: "Paypoint India, Mumbai, India",
+      date: "Apr – Jul 2023",
+      tech: "Python, XGBoost, scikit-learn, SQL, PostgreSQL, MongoDB, Node.js, Tableau, Qlik Sense, AWS EC2",
+      facts: "Trained an XGBoost credit risk model (RFE feature selection, GridSearchCV tuning) with 94% validation accuracy. Built a Node.js and Express REST API backed by PostgreSQL and MongoDB, deployed on AWS EC2, that the business used to score 1,000+ loan applications daily. Built Tableau and Qlik Sense dashboards that turned model outputs into KPIs for risk and product teams.",
+      defaultBullets: [
+        "Trained an XGBoost loan default model that hit 94% accuracy on held-out data after feature selection and tuning",
+        "Shipped the Node.js API that ran the model on 1,000+ loan applications a day, hosted on AWS",
+        "Turned model scores into Tableau and Qlik Sense dashboards the risk and product teams used to track lending"
+      ]
+    }
+  ],
+
+  projects: {
+    bwtree: {
+      name: "Latch-Free Bw-Tree Index for PostgreSQL 16",
+      stack: "C++17, PostgreSQL, Concurrency, ThreadSanitizer",
+      url: "https://github.com/Dhruvin255/Bwtree",
+      defaultBullets: [
+        "Built a latch-free Bw-tree index in C++17 where threads update nodes through 8 compare-and-swap points instead of locks",
+        "Plugged it into PostgreSQL 16 as a new index type that ordinary SQL queries can use, verified with SQL test oracles",
+        "Kept p99 latency near 9\u00b5s at 16 threads on write-heavy loads, versus 37\u00b5s for a sharded hash map"
+      ]
+    },
+    pharma: {
+      name: "PharmaChain: Blockchain Supply Chain Platform",
+      stack: "Ethereum, Solidity, Node.js, Web3.js",
+      url: "https://github.com/Dhruvin255/PharmaChain",
+      defaultBullets: [
+        "Wrote Ethereum smart contracts plus an off-chain data layer that made drug shipments 95% more traceable",
+        "Made contracts 25% more efficient on-chain by writing tests first and tightening code before deployment",
+        "Added MetaMask wallet login and live Web3.js event updates, then deployed with Truffle"
+      ]
+    },
+    artist: {
+      name: "Full-Stack Artist Search Application",
+      stack: "Node.js, Express, React, Android, JWT, GCP",
+      url: "",
+      defaultBullets: [
+        "Built 13 REST API endpoints in Node.js and Express with JWT auth, serving React web and Android clients on GCP",
+        "Added MapReduce adjacency-graph caching for similar-artist recommendations, cutting duplicate upstream API calls 50%",
+        "Shipped React web and Android interfaces from shared reusable Bootstrap and Jetpack components"
+      ]
+    },
+    resumeforge: {
+      name: "ResumeForge: Resume Generation Tool on the Anthropic API",
+      stack: "JavaScript, HTML, Anthropic API",
+      url: "https://github.com/Dhruvin255/ResumeBuilder",
+      defaultBullets: [
+        "Shipped a single-file JavaScript tool on the Anthropic API that tailors resumes, cover letters, and outreach messages",
+        "Wrote a fact lock that rejects any generated metric missing from a verified source list, blocking fabricated claims",
+        "Iterated through 30 versions driven by daily use, adding a humanizer pass, DOCX export, and an application tracker"
+      ]
+    }
+  },
+
+  pub: {
+    title: "Enhancing Toxic Comment Classification: A Deep Learning Approach with Pre-trained Language Models",
+    venue: "IEEE ICISAA 2024",
+    url: "https://ieeexplore.ieee.org/document/10829297",
+    desc: "Fine-tuned BERT to flag several kinds of toxic comments at once, reaching an F1 score of 0.91"
+  },
+
+  awards: [
+    { title: "2nd Place, Study Australia Entrepreneurship Challenge", desc: "PharmaChain; Harvard-recognized program; AUD 4,000 prize" },
+    { title: "Co-Founder, GDSC Competitive Coding Department", desc: "Grew it from zero to 200+ members and mentored 45+ students" }
+  ],
+
+  // v29: claims that appeared on earlier resumes but do NOT match Dhruvin's own descriptions. Never used until he confirms them.
+  pendingClaims: [
+    "AWS: CI/CD regression pipelines across 12 nodes, 99.8% uptime",
+    "AWS: p99 latency cut 23% by tuning lock-free ring buffers",
+    "Paypoint: loan default rate cut 18%, 12 KPIs, 500k+ records daily ETL",
+    "Imarticus: 50k+ daily learner events, content tagging, 4 engineering hours, 5 product managers",
+    "PharmaChain: AUD 10,000 prize (fact base says AUD 4,000), 4 supplier tiers",
+    "Artist app: 172ms P95 under 10k concurrent users",
+    "ACM SemiCode national finalist; GDSC 40+ competitions",
+    "Volumetric skull implant dataset: the Mendeley page lists Dhiren Oswal, Yugal Khanter and Parikshit Mahalle as authors. Confirm your role before restoring the project (it is kept in HELD_PROJECTS)"
+  ]
+};
+
+// v31: projects on hold until a fact is confirmed. Move back into CANDIDATE.projects to use.
+var HELD_PROJECTS = {
+    volumetric: {
+      name: "Volumetric Implants: Cranial Reconstruction Dataset",
+      stack: "Python, 3D Mesh Processing, Voxelization, Image Registration",
+      url: "",
+      defaultBullets: [
+        "Wrote a Python pipeline that turns 3D skull meshes into voxel volumes, making 961 training pairs from 29 CT scans",
+        "Grew the training set 33x by warping each scan with affine and non-rigid registration",
+        "Published it on Mendeley Data (DOI 10.17632/ywnjr7gnty.1) for surgical AI and implant design research"
+      ]
+    }
+};
+
+// Every number that may legally appear in a bullet. Built from the fact base above.
+var FACT_NUMBERS = (function(){
+  var src = [];
+  CANDIDATE.experiences.forEach(function(e){ src.push(e.facts, e.tech, e.title, e.company); src = src.concat(e.defaultBullets); });
+  Object.keys(CANDIDATE.projects).forEach(function(k){ var p = CANDIDATE.projects[k]; src.push(p.name, p.stack); src = src.concat(p.defaultBullets); });
+  src.push(CANDIDATE.pub.title, CANDIDATE.pub.desc, CANDIDATE.pub.venue);
+  CANDIDATE.awards.forEach(function(a){ src.push(a.title, a.desc); });
+  var set = {};
+  src.join(' ').replace(/\d[\d,.]*/g, function(m){ set[normNum(m)] = 1; return m; });
+  return set;
+})();
+function normNum(s){ return String(s).replace(/,/g,'').replace(/\.$/,''); }
+
+function masterResumeData(loc){
+  var ex = CANDIDATE.experiences;
+  return {
+    loc: loc || 'New York, NY (Relocating Dec 2026)', company: 'Master',
+    alloc: { exp1: 4, exp2: 2, exp3: 3, proj1: 3, proj2: 3 },
+    reason: 'Master resume built from the verified fact base (no AI).',
+    coursework: 'Analysis of Algorithms, Database Systems, Machine Learning, Web Technologies',
+    skillLang: 'C++, Python, SQL, Java, JavaScript, TypeScript',
+    skillFw: 'Node.js, Express, React, REST APIs, XGBoost, scikit-learn, Pandas, BERT',
+    skillDb: 'PostgreSQL, MongoDB, Amazon Redshift, AWS (S3, EC2), GCP, Docker, Git, Linux',
+    expBullets: [ex[0].defaultBullets.slice(), ex[1].defaultBullets.slice(), ex[2].defaultBullets.slice()],
+    proj1: { key: 'bwtree', bullets: CANDIDATE.projects.bwtree.defaultBullets.slice() },
+    proj2: { key: 'pharma', bullets: CANDIDATE.projects.pharma.defaultBullets.slice() }
+  };
+}
+
+// ═══════════════════════════════════════════════════════════
+// PROMPTS
+// ═══════════════════════════════════════════════════════════
+function buildTailorPrompt(company, title, loc, jd, track, mustUseKeywords, autoKeywords){
+  var pool = CANDIDATE.skillPools[track] || CANDIDATE.skillPools.sde;
+
+  var expLines = CANDIDATE.experiences.map(function(e,i){
+    return 'EXP'+(i+1)+' ('+e.title+' @ '+e.company+', '+e.date+'):\n'
+      + '  Verified facts: '+e.facts+'\n'
+      + '  Tech actually used: '+e.tech+'\n'
+      + '  Approved bullets (reorder, re-emphasize, or reword for this JD; keep every fact true):\n'
+      + e.defaultBullets.map(function(b){return '    - '+b;}).join('\n');
+  }).join('\n\n');
+
+  var projBlock = Object.keys(CANDIDATE.projects).map(function(key){
+    var p = CANDIDATE.projects[key];
+    return 'PROJECT ['+key+']: '+p.name+'\n'
+      + '  Stack: '+p.stack+'\n'
+      + '  Approved bullets:\n'
+      + p.defaultBullets.map(function(b){return '    - '+b;}).join('\n');
+  }).join('\n\n');
+
+  var keywordsHint = '';
+  if(mustUseKeywords && mustUseKeywords.trim()){
+    keywordsHint = '\n\nUSER KEYWORDS: '+mustUseKeywords+'\n'
+      + 'Include each one ONLY if it appears in USED TECH or FAMILIAR TECH below. Used tech may go in bullets or skills; familiar tech goes in the skills line only. Silently skip any keyword he does not have. Never fabricate usage.\n';
+  }
+  var autoKwHint = '';
+  if(autoKeywords && autoKeywords.trim()){
+    autoKwHint = '\n\nJD SKILLS HE GENUINELY HAS: '+autoKeywords+'\n'
+      + 'Prefer these over generic pool items in the skills lines, within the caps. Use the JD’s exact spelling (e.g. "PostgreSQL" vs "Postgres") when it names the same tool.\n';
+  }
+
+  return 'You are tailoring Dhruvin Jhaveri’s resume to one job. A recruiter will skim it for about 30 seconds and a hiring engineer may grill him on every line, so every claim must be true and every line must be easy to defend out loud.\n\n'
+    + 'ROLE: '+title+' at '+company+'\nTRACK: '+track+keywordsHint+autoKwHint+'\n\n'
+    + 'JOB DESCRIPTION:\n'+jd+'\n\n'
+
+    + '==== FACT BASE (the only source of truth) ====\n'
+    + expLines + '\n\n'
+    + 'USED TECH (safe in bullets and skills): '+CANDIDATE.usedTech+'\n'
+    + 'FAMILIAR TECH (skills line only, never in a bullet): '+CANDIDATE.familiarTech+'\n\n'
+
+    + '==== STEP 1: ALLOCATE ====\n'
+    + '  EXP1 (AWS, flagship): 3 or 4 bullets, default 4.\n'
+    + '  EXP2 (Imarticus): exactly 2 bullets.\n'
+    + '  EXP3 (Paypoint): 2 or 3 bullets.\n'
+    + '  PROJ1 and PROJ2: 2 or 3 bullets each.\n'
+    + '  Total bullets: 12 to 15.\n\n'
+
+    + '==== STEP 2: PICK 2 PROJECTS ====\n'
+    + projBlock + '\n\n'
+    + '  bwtree: systems, databases, backend, infra, C++, low latency, finance engineering. Strongest SDE project.\n'
+    + '  pharma: backend, full-stack, product, blockchain. Live deployed project.\n'
+    + '  artist: full-stack, web, mobile.\n'
+    + '  resumeforge: AI/LLM product, developer tools, JavaScript.\n'
+    + '  PROJ1 is the more JD-relevant one. Pick two that tell different stories.\n\n'
+
+    + '==== STEP 3: WRITE BULLETS ====\n'
+    + 'F1 FACTS LOCKED: Use only facts from the fact base. Never add a number, percentage, team size, user count, dollar amount, or scale that is not already in that role’s facts or approved bullets. A post-check rejects any unknown number.\n'
+    + 'F2 NO SKILL INFLATION: A technology may appear in a bullet only if it is in that role’s "Tech actually used" or the project stack.\n'
+    + 'F3 MIRROR THE JD HONESTLY: When a JD term names something he really did (e.g. JD says "auto-scaling" or "REST APIs"), use the JD’s wording. Never stretch a fact to fit a term.\n'
+    + 'F4 PLAIN ENGLISH (most important): A smart engineer from a different team must understand each bullet on the FIRST read. Say what he built or did, and why it mattered or what changed. One idea per bullet. Explain or drop jargon: at most 2 acronyms per bullet unless the JD uses them. No noun stacks (never 4+ nouns in a row like "S3 workload history scaling analytics"). No semicolons. Lengths VARY between 9 and 24 words.\n'
+    + 'F5 VERBS: Plain verbs a person would say out loud (Built, Wrote, Made, Added, Cut, Trained, Shipped, Turned, Kept, Plugged). No opening verb more than twice. Never Engineered, Architected, Spearheaded, Leveraged. A real number is welcome, but a bullet without a number is fine; never force one.\n'
+    + 'F6 HUMAN VOICE: No dashes as punctuation (no em dash, en dash, or " - " joining clauses; hyphens inside words like latch-free are fine). Banned: leverage, utilize, seamless, robust, cutting-edge, spearheaded, orchestrated, pioneered, holistic, comprehensive, meticulous, significantly, successfully, dramatically, various, numerous, empower, synergy, cross-functional, end-to-end. Write the way he would explain the work to another engineer.\n'
+    + 'F7 COMPLETE SENTENCES: Every bullet must end on a complete thought. Never end on a dangling number, preposition, or "and".\n\n'
+
+    + '==== STEP 4: SKILLS AND COURSEWORK ====\n'
+    + 'SKILL_LANG: 4 to 6 items. SKILL_FW: 5 to 8 items. SKILL_DB: 5 to 8 items. Draw from USED TECH first, then at most 2 FAMILIAR TECH items total and only if the JD asks for them. Start from this track default and swap toward the JD:\n'
+    + '  Languages: '+pool.lang+'\n  Frameworks: '+pool.fw+'\n  Databases & Cloud: '+pool.db+'\n'
+    + 'COURSEWORK: exactly 4 from this list only: '+CANDIDATE.courses.join(', ')+'\n\n'
+
+    + '==== OUTPUT FORMAT (strict, plain text values, no brackets, no quotes, no notes) ====\n'
+    + 'OUTPUT_START\n'
+    + 'ALLOC_EXP1: <3 or 4>\nALLOC_EXP2: 2\nALLOC_EXP3: <2 or 3>\nALLOC_PROJ1: <2 or 3>\nALLOC_PROJ2: <2 or 3>\n'
+    + 'PROJ1_KEY: <bwtree|pharma|artist|resumeforge>\nPROJ2_KEY: <different key>\n'
+    + 'ALLOC_REASON: <one sentence>\n'
+    + 'COURSEWORK: <4 comma-separated>\nSKILL_LANG: <comma-separated>\nSKILL_FW: <comma-separated>\nSKILL_DB: <comma-separated>\n'
+    + 'EXP1_B1: <bullet>\nEXP1_B2: <bullet>\nEXP1_B3: <bullet>\nEXP1_B4: <bullet, omit line if ALLOC_EXP1=3>\n'
+    + 'EXP2_B1: <bullet>\nEXP2_B2: <bullet>\n'
+    + 'EXP3_B1: <bullet>\nEXP3_B2: <bullet>\nEXP3_B3: <bullet, omit line if ALLOC_EXP3=2>\n'
+    + 'PROJ1_B1: <bullet>\nPROJ1_B2: <bullet>\nPROJ1_B3: <bullet, omit line if ALLOC_PROJ1=2>\n'
+    + 'PROJ2_B1: <bullet>\nPROJ2_B2: <bullet>\nPROJ2_B3: <bullet, omit line if ALLOC_PROJ2=2>\n'
+    + 'OUTPUT_END\n\n'
+    + 'Skill and coursework lines are ONLY comma lists. A parenthesis is allowed only as a grouping like AWS (S3, EC2). No counts, no justifications.\n'
+    + 'Before outputting, check: every number exists in the fact base; no tech outside each role’s list; no verb used 3+ times; lengths vary; no dashes as punctuation; no banned words; every bullet ends on a complete thought.';
+}
+
+
+// ═══════════════════════════════════════════════════════════
+// v30 HUMANIZER PASS
+// Adapted for resume bullets from blader/humanizer (MIT; patterns from Wikipedia's
+// "Signs of AI writing"), plus a plain-English readability test.
+// Facts are locked: a rewritten bullet that changes any number, drops a JD keyword,
+// or lands outside 6-28 words is thrown out and the original is kept.
+// ═══════════════════════════════════════════════════════════
+function buildHumanizePrompt(d, jd, keepKw){
+  var lines=[];
+  d.expBullets.forEach(function(arr,i){arr.forEach(function(b,j){lines.push('EXP'+(i+1)+'_B'+(j+1)+': '+b);});});
+  d.proj1.bullets.forEach(function(b,j){lines.push('PROJ1_B'+(j+1)+': '+b);});
+  d.proj2.bullets.forEach(function(b,j){lines.push('PROJ2_B'+(j+1)+': '+b);});
+  var facts=CANDIDATE.experiences.map(function(e,i){return 'EXP'+(i+1)+' '+e.title+' @ '+e.company+': '+e.facts;}).join('\n');
+  return 'You are a blunt human editor. These resume bullets were drafted by an AI and read like it: dense, jargon-stacked, and built on the same skeleton. Rewrite them so a busy engineer understands each one on the first read, and so it sounds like the candidate explaining his work to a friend at a career fair.\n\n'
+    + 'BULLETS:\n'+lines.join('\n')+'\n\n'
+    + 'FACTS FOR CONTEXT (add nothing beyond these):\n'+facts+'\n\n'
+    + (keepKw?'KEYWORDS THAT MUST STAY SOMEWHERE IN THE BULLETS (the job asks for them): '+keepKw+'\n\n':'')
+    + 'FIX THESE AI TELLS:\n'
+    + '1. Noun stacks and jargon soup ("GUC config and S3 workload history for persistent SQL scaling analytics"). Unpack them into plain words. Keep a technical term only if it is a real tool name or a JD keyword, and say what it did.\n'
+    + '2. Skeleton by rule: "Verb thing; metric result" over and over. Vary the shape. Some bullets lead with the problem, some with the result, some just say what was built.\n'
+    + '3. Inflation: pivotal, drove, enabled, empowered, robust, seamless, leveraged, spearheaded, end-to-end, cutting-edge, comprehensive. Say what actually happened.\n'
+    + '4. Staging: phrases that announce importance instead of stating a fact. Delete them.\n'
+    + '5. Stacked qualifiers and filler tails ("in production at scale across environments"). Keep only what is true and load-bearing.\n'
+    + '6. Dashes and semicolons joining clauses. Use a comma or a second short clause.\n\n'
+    + 'HARD RULES:\n'
+    + '- Keep every number EXACTLY as written. Add no new numbers, tools, users, team sizes, or claims.\n'
+    + '- Do not change what was done or who did it. Never upgrade "built" to "led".\n'
+    + '- Start each bullet with a plain past-tense verb; no opening verb more than twice.\n'
+    + '- 9 to 24 words each, and the lengths should differ.\n'
+    + '- Read each bullet aloud in your head. If you would not say it to a person, rewrite it.\n\n'
+    + 'Then ask yourself: "What still makes these read as AI-generated?" Fix that, and output only the final version.\n\n'
+    + 'OUTPUT the same keys, one per line, between HUMAN_START and HUMAN_END. No commentary.\nHUMAN_START\n'
+    + lines.map(function(l){return l.split(':')[0]+': <rewritten>';}).join('\n')+'\nHUMAN_END';
+}
+
+function applyHumanized(d, raw, keepKw){
+  var m=raw.match(/HUMAN_START([\s\S]*?)HUMAN_END/);var block=m?m[1]:raw;
+  function g(key){var r=block.match(new RegExp('^'+key+':\\s*(.+)$','m'));return r?lightClean(r[1].trim()):'';}
+  var kws=(keepKw||'').split(',').map(function(k){return k.trim().toLowerCase();}).filter(Boolean);
+  var reverted=0, changed=0;
+  function accept(oldB,newB){
+    if(!newB||/<rewritten>/.test(newB))return oldB;
+    var oldNums=(oldB.match(/\d[\d,.]*/g)||[]).map(normNum).sort().join('|');
+    var newNums=(newB.match(/\d[\d,.]*/g)||[]).map(normNum).sort().join('|');
+    if(oldNums!==newNums){reverted++;return oldB;}
+    var lost=kws.some(function(k){return atsContains(oldB.toLowerCase(),k)&&!atsContains(newB.toLowerCase(),k);});
+    if(lost){reverted++;return oldB;}
+    var wc=newB.split(/\s+/).length; if(wc<6||wc>28){reverted++;return oldB;}
+    if(newB!==oldB)changed++;
+    return newB;
+  }
+  d.expBullets=d.expBullets.map(function(arr,i){return arr.map(function(b,j){return accept(b,g('EXP'+(i+1)+'_B'+(j+1)));});});
+  d.proj1.bullets=d.proj1.bullets.map(function(b,j){return accept(b,g('PROJ1_B'+(j+1)));});
+  d.proj2.bullets=d.proj2.bullets.map(function(b,j){return accept(b,g('PROJ2_B'+(j+1)));});
+  return {changed:changed,reverted:reverted};
+}
+
+function buildTrackSuggestPrompt(title, jd){
+  var meta = Object.keys(TRACK_META).map(function(k){return '  '+k+': '+TRACK_META[k];}).join('\n');
+  return 'You are a pragmatic technical recruiter choosing which resume angle best fits a job posting. '
+    + 'Pick the SINGLE best track based on what the role actually rewards day to day, not on buzzwords or the company mission.\n\n'
+    + 'ROLE TITLE: '+title+'\n\n'
+    + 'JOB DESCRIPTION:\n'+jd+'\n\n'
+    + 'AVAILABLE TRACKS (key: what the track foregrounds on the resume):\n'+meta+'\n\n'
+    + 'RULES:\n'
+    + '  - Choose the track whose skill emphasis matches the CORE work described in the JD.\n'
+    + '  - Reserve ai_eng ONLY for roles whose actual job is building LLM/GenAI systems (RAG, fine-tuning, agents, vector search, prompt/eval pipelines named in the requirements). A company merely being an "AI company" does NOT make it an ai_eng role.\n'
+    + '  - Forward-deployed, client-facing, solutions, or "0-1 product" engineering roles that list React/JavaScript/SQL are fullstack, not ai_eng.\n'
+    + '  - Prefer the most specific fitting track over a generic one (e.g. platform over sde for infra/SRE work).\n'
+    + '  - Weigh the concrete tools named in the JD (languages, libraries, cloud, data tools) and pick the track whose default skill emphasis best covers them.\n\n'
+    + 'OUTPUT EXACTLY this and nothing else:\n'
+    + 'TRACK: <one key from the list above>\n'
+    + 'ALT: <one different key, the runner-up>\n'
+    + 'WHY: <one sentence under 25 words on why TRACK fits the core of this JD>';
+}
+
+function buildCoverPrompt(company, title, loc, jd){
+  return 'Write a cover letter for Dhruvin Jhaveri applying to '+title+' at '+company+' ('+loc+').\n\n'
+    + '════ VERIFIED FACTS (use ONLY these; never add a number that is not here) ════\n'
+    + 'MS Computer Science (Data Science), USC Viterbi. Graduates December 16, 2026; can start January 2027.\n'
+    + 'Moved from Mumbai to Los Angeles in 2024 for USC. Moved to Santa Clara in summer 2025 for the AWS internship. Relocating to the New York City area after graduation.\n'
+    + 'Amazon Web Services, Redshift Serverless, SDE Intern: extended the C++ scaling codebase with a latency-aware auto-scaling framework that adjusts compute based on SLO compliance; improved query performance stability 35% across benchmark customer workloads; added a persistent S3 workload history layer.\n'
+    + 'Imarticus Learning (Mumbai), Product Enablement Intern: BERT NLP classifier scoring 5,000+ monthly IVR call transcripts at 92% accuracy; automated call data collection, cutting manual effort about 90%.\n'
+    + 'Paypoint India (Mumbai), Data Analyst Intern: XGBoost credit risk model at 94% validation accuracy; Node.js REST API on AWS EC2 scoring 1,000+ loan applications daily; Tableau and Qlik Sense dashboards for risk and product teams.\n'
+    + 'PharmaChain: Ethereum supply chain platform, started as a side project, 2nd place at the Study Australia Entrepreneurship Challenge (AUD 4,000).\n'
+    + 'Bw-tree: latch-free C++17 index plugged into PostgreSQL 16, ~9\u00b5s p99 vs ~37\u00b5s for a sharded hash map at 16 threads (only for systems/database/low-latency roles).\n'
+    + 'ResumeForge: his own Anthropic API tool for resumes and cover letters, iterated through 29 versions because he uses it daily.\n'
+    + 'Co-founded a GDSC competitive coding department, grew it to 200+ members, mentored 45+ students.\n'
+    + 'IEEE ICISAA 2024 publication: BERT toxic comment classifier, F1 0.91.\n\n'
+    + '════ JOB DESCRIPTION ════\n'
+    + jd+'\n\n'
+    + '════ STRUCTURE ════\n'
+    + 'Dear '+company+' Hiring Team,\n\n'
+    + '1. STORY OPENER (2 to 4 sentences): a short, concrete story from his REAL journey (Mumbai to Los Angeles, the Santa Clara move, or the upcoming New York move) and ONE lesson about how he works. Do not invent details (people, weather, objects, emotions).\n'
+    + '2. BRIDGE (2 to 3 sentences): tie the story to something specific about '+company+' taken from the JD. Then name the '+title+' role.\n'
+    + '3. "Why I fit:" then 3 or 4 bullets. Each bullet = a short bold first-person claim ending in a period, then ONE sentence of proof from a DIFFERENT experience. Cover: problem solving, learning new stacks fast, building for the people who use it, going past the brief.\n'
+    + '4. CLOSE (1 to 2 sentences): "I finish my MS in Computer Science at USC on December 16, 2026 and can start in January 2027." plus one line tied to '+company+'.\n'
+    + 'Best,\nDhruvin Jhaveri\n\n'
+    + '════ EXAMPLE (match this voice, not this content) ════\n'
+    + '---\nDear Canonical Hiring Team,\n\n'
+    + 'In 2024 I left Mumbai for Los Angeles to start my master’s at USC. A year later I was in Santa Clara, writing C++ for Amazon Web Services in a codebase I had never seen before. Two moves, two new worlds, and the same lesson both times: you belong somewhere faster when you stop waiting to feel ready and start solving the problem in front of you.\n\n'
+    + 'Canonical runs on that idea. Your engineers are spread across the globe, meet at sprints twice a year, and ship software that has to work on machines they will never touch. That is the kind of team I want to grow up in, and why I am applying for the Graduate Software Engineer role.\n\n'
+    + 'Why I fit:\n'
+    + '- I fix what breaks under load. At AWS I built a latency-aware scaling framework for Redshift Serverless that made query performance 35% more stable.\n'
+    + '- I pick up new stacks fast. Python at Paypoint, BERT at Imarticus, Solidity for PharmaChain, C++ at AWS. Four stacks, each shipped.\n'
+    + '- I build for the people using it. At Imarticus I automated call data collection and cut the team’s manual work by about 90%.\n'
+    + '- I go past the brief. PharmaChain started as a side project and took 2nd place at the Study Australia Entrepreneurship Challenge.\n\n'
+    + 'I finish my MS in Computer Science at USC on December 16, 2026 and can start in January 2027. I would love to bring that problem solving habit to Ubuntu and its users.\n\n'
+    + 'Best,\nDhruvin Jhaveri\n---\n\n'
+    + '════ HUMANIZER RULES (hard) ════\n'
+    + '  - NO dashes as punctuation: never an em dash, en dash, " -- ", or " - " joining clauses. Hyphens inside compound words are fine. Bullets start with "- ".\n'
+    + '  - BANNED: "I am excited to", "I am thrilled", "I am writing to", "I would love the opportunity", "I am confident that", "passionate", "passion for", "leverage", "utilize", "seamless", "robust", "cutting-edge", "synergy", "spearheaded", "dynamic", "unique opportunity", "team player", "hit the ground running", "fast-paced", "detail-oriented", "delve", "testament".\n'
+    + '  - Vary sentence length. One fragment is fine. Human, excitable professional tone.\n'
+    + '  - Do NOT mention chess, competitive programming, LeetCode, or contests.\n'
+    + '  - Every claim about '+company+' must come from the JD. No generic praise.\n'
+    + '  - No visa, OPT, sponsorship, salary, or travel commitments.\n'
+    + '  - If a sentence could be sent to any company, rewrite it.\n\n'
+    + 'LENGTH: 230 to 270 words.\n'
+    + 'OUTPUT: Letter text only, starting at "Dear". No preamble, no explanation.';
+}
+
+// ─── LINKEDIN ADDITION: prompt builder for the two DMs ───
+function buildLinkedInPrompt(company, title, recName, alumName, jd){
+  var rec = recName && recName.trim() ? recName.trim() : '';
+  var alum = alumName && alumName.trim() ? alumName.trim() : '';
+  var jdText = (jd && jd.trim()) ? jd.trim() : '';
+
+  return 'You are writing two cold LinkedIn messages whose ONLY job is to get a reply. Not to impress, not to summarize a resume. Get a reply. A reply happens when the reader thinks "this person is worth 30 seconds, and answering is easy."\n\n'
+
+    + 'CANDIDATE: Dhruvin Jhaveri. Graduating USC M.S. Computer Science (Data Science) on December 16, 2026, available from January 2027. Last summer: SDE intern at AWS Redshift, where he built a C++ auto-scaling framework for a serverless database. Before that: an XGBoost credit-risk model at a fintech, and a BERT NLP pipeline that scored customer call transcripts. He co-founded a student tech department and grew it from nothing to 200+ members.\n\n'
+
+    + 'TARGET COMPANY: '+company+'\n'
+    + 'TARGET ROLE: '+title+'\n'
+    + (rec ? 'RECRUITER FIRST NAME: '+rec+'\n' : 'RECRUITER FIRST NAME: unknown. Open with "Hi there" or "Hi" with no name.\n')
+    + (alum ? 'ALUM FIRST NAME: '+alum+'\n' : 'ALUM FIRST NAME: unknown. Open with "Hey fellow Trojan" or similar, no name.\n')
+    + '\n'
+
+    + '\u2550\u2550\u2550\u2550 JOB DESCRIPTION \u2014 READ IT, THEN MINE IT \u2550\u2550\u2550\u2550\n'
+    + (jdText
+        ? jdText + '\n\n'
+          + 'BEFORE writing, silently pull from the JD above:\n'
+          + '  1. The single most concrete thing this team builds or the hardest problem they own.\n'
+          + '  2. One specific technology, domain, or scope detail that a generic applicant would NOT mention.\n'
+          + '  3. The honest overlap with what Dhruvin has actually done (Redshift / distributed systems / ML / data pipelines / scaling). Pick the STRONGEST genuine link, even if it is partial.\n'
+          + 'Use that overlap as the spine of each message. The reader should feel you understood THEIR work, not pasted a template. If the JD is thin or vague, anchor on the company and role name instead and do not fake specificity.\n\n'
+        : 'No job description was provided. Anchor on the company and role name. Keep the hook honest and do not invent specifics about their team.\n\n')
+
+    + '\u2550\u2550\u2550\u2550 WHAT ACTUALLY EARNS A REPLY \u2014 PRINCIPLES, NOT A CHECKLIST \u2550\u2550\u2550\u2550\n'
+    + 'P1 RELEVANCE OVER RESUME. One sentence that connects what THEY do to one thing Dhruvin has genuinely built beats three sentences of accomplishments. Name the link, not the trophy case.\n'
+    + 'P2 MAKE THE YES CHEAP. The ask must be answerable in one breath. "Open to connecting?" or "worth a quick chat?" gets a reply; "would you refer me?" or "can you forward my resume?" makes a stranger do unpaid work, so save the big ask for after they respond.\n'
+    + 'P3 ONE HOOK, EARNED, THEN MOVE ON. Mention the AWS Redshift / USC credential exactly once, woven into the relevance sentence. Never stack credentials.\n'
+    + 'P4 RHYTHM IS THE PERSONALITY. "Fun" here is NOT jokes, emojis, or exclamation pile-ups. It is a light, human cadence: a short punchy sentence next to a longer one, a small concrete detail, a warm sign-off. Read it aloud, it should sound like a sharp person being briefly friendly, not a press release.\n'
+    + 'P5 RESPECT THEIR TIME ON THE PAGE. A short message signals confidence and consideration. A dense paragraph signals need. Keep it skimmable in one glance.\n'
+    + 'P6 CURIOSITY READS AS GENUINE. A specific thing Dhruvin finds interesting about their problem is more magnetic than a statement that he is interested. Show the interest through the detail you chose to mention.\n'
+    + 'P7 CONFIDENT, NEVER NEEDY. He is a strong candidate exploring a fit, not someone asking for a favor. No apologizing for the message, no "I know you are busy", no "I would be grateful".\n\n'
+
+    + '\u2550\u2550\u2550\u2550 MESSAGE 1 \u2014 RECRUITER AT '+company.toUpperCase()+' \u2550\u2550\u2550\u2550\n'
+    + 'Goal: get on the radar and earn a "happy to chat" reply about the '+title+' role.\n'
+    + 'Shape: a warm one-line opener that shows you know what the team works on, one sentence linking that to something Dhruvin built, then a low-friction ask. The '+title+' role should be named naturally.\n'
+    + 'LENGTH: 50-75 words. Must fit inside a LinkedIn connection-request note.\n\n'
+
+    + '\u2550\u2550\u2550\u2550 MESSAGE 2 \u2014 USC ALUM WORKING AT '+company.toUpperCase()+' \u2550\u2550\u2550\u2550\n'
+    + 'Goal: a warm Trojan-to-Trojan note that earns either a quick chat OR a pointer to the right recruiter. The shared USC tie is the door-opener, so lead with it naturally and let the warmth be real.\n'
+    + 'Shape: open on the Trojan connection, one honest line on why their work at '+company+' caught his eye (use the JD link if available), one line of credibility folded in, then a soft either-or ask (a quick chat, or a nudge toward the right person). Close warmly. Ending on "Fight on" is encouraged but should feel earned, not tacked on.\n'
+    + 'LENGTH: 50-75 words.\n\n'
+
+    + '\u2550\u2550\u2550\u2550 HARD CONSTRAINTS \u2550\u2550\u2550\u2550\n'
+    + '  - NO hyphens or dashes used as punctuation: never " - ", never " -- ", never the em-dash or en-dash. Use commas, periods, or restructure the sentence. Hyphens INSIDE a real compound word (auto-scaling, fast-paced) are fine; dashes joining clauses are not.\n'
+    + '  - BANNED phrases: "I am excited to", "I would love the opportunity", "leverage", "passion for", "passionate about", "I hope this message finds you well", "reach out", "pick your brain", "synergy", "rockstar", "circle back".\n'
+    + '  - At most ONE exclamation mark per message. Zero emojis.\n'
+    + '  - No visa, OPT, or sponsorship language.\n'
+    + '  - Invent nothing. Every claim must trace to the candidate facts or the JD above. If unsure, leave it out.\n'
+    + '  - Each message stands alone and reads like one specific person wrote it for one specific reader.\n\n'
+
+    + '\u2550\u2550\u2550\u2550 SELF-CHECK BEFORE OUTPUT \u2550\u2550\u2550\u2550\n'
+    + '  \u25a1 Could this message have been sent to any other company? If yes, it failed P1, rewrite it.\n'
+    + '  \u25a1 Is the ask answerable in one breath? If no, soften it.\n'
+    + '  \u25a1 Any dash used as punctuation? Remove it.\n'
+    + '  \u25a1 Read it aloud: does it sound like a sharp, warm human or a template? Fix until it is the former.\n'
+    + '  \u25a1 Each message within 50-75 words.\n\n'
+
+    + '\u2550\u2550\u2550\u2550 OUTPUT FORMAT \u2014 STRICT \u2550\u2550\u2550\u2550\n'
+    + 'Output EXACTLY this structure, nothing else, no preamble, no commentary:\n'
+    + 'RECRUITER_START\n'
+    + '<the recruiter message text>\n'
+    + 'RECRUITER_END\n'
+    + 'ALUM_START\n'
+    + '<the alum message text>\n'
+    + 'ALUM_END';
+}
+
+// ═══════════════════════════════════════════════════════════
+// API CALL
+// ═══════════════════════════════════════════════════════════
+async function callAPI(key, prompt){
+  var res = await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{
+      'Content-Type':'application/json',
+      'x-api-key':key,
+      'anthropic-version':'2023-06-01',
+      'anthropic-dangerous-direct-browser-access':'true'
+    },
+    body:JSON.stringify({
+      model:'claude-sonnet-4-6',
+      max_tokens:4000,
+      messages:[{role:'user',content:prompt}]
+    })
+  });
+  if(!res.ok){var e=await res.json();throw new Error(e.error&&e.error.message?e.error.message:'HTTP '+res.status);}
+  var d=await res.json();
+  return d.content[0].text.trim();
+}
+
+// ═══════════════════════════════════════════════════════════
+// ATS SCORING
+// ═══════════════════════════════════════════════════════════
+var ATS_VOCAB = [
+  ['python'],['java','java8','java11','java17'],['c++','cpp'],['c#','csharp','c-sharp'],['c '],
+  ['javascript','js','ecmascript'],['typescript','ts'],['go','golang'],['rust'],['scala'],
+  ['ruby'],['php'],['swift'],['kotlin'],['r '],['matlab'],['sql'],['nosql'],
+  ['bash','shell','shell scripting'],['perl'],['julia'],['pyspark'],
+  ['node.js','nodejs','node'],['express','express.js'],['react','react.js','reactjs'],
+  ['next.js','nextjs','next'],['vue','vue.js'],['angular','angularjs'],['svelte'],
+  ['django'],['flask'],['fastapi'],['spring','spring boot','springboot'],
+  ['rails','ruby on rails'],['laravel'],['graphql'],['rest','rest api','rest apis','restful'],
+  ['grpc'],['websocket','websockets'],['jwt'],['oauth','oauth2'],['api','apis'],
+  ['microservices','microservice'],['monolith'],['serverless'],
+  ['machine learning','ml'],['deep learning'],['neural network','neural networks'],
+  ['nlp','natural language processing'],['computer vision','cv'],
+  ['llm','llms','large language model','large language models'],
+  ['rag','retrieval augmented generation','retrieval-augmented generation'],
+  ['embeddings','embedding','vector embeddings'],['vector database','vector db','vector search'],
+  ['pytorch','torch'],['tensorflow','tf'],['keras'],['scikit-learn','sklearn','scikit learn'],
+  ['xgboost'],['lightgbm'],['catboost'],['hugging face','huggingface','transformers'],
+  ['bert'],['gpt'],['langchain'],['llamaindex'],['chromadb','chroma'],['pinecone'],
+  ['weaviate'],['faiss'],['pandas'],['numpy'],['scipy'],['statsmodels'],
+  ['matplotlib'],['seaborn'],['plotly'],['jupyter'],
+  ['spark','apache spark','pyspark'],['hadoop'],['kafka','apache kafka'],['flink'],
+  ['airflow','apache airflow'],['dagster'],['dbt'],['mlflow'],['kubeflow'],
+  ['tableau'],['power bi','powerbi'],['looker'],['qlik','qlik sense','qliksense'],
+  ['google analytics'],['mixpanel'],['amplitude'],['segment'],
+  ['etl','elt'],['data pipeline','data pipelines'],['data warehouse','data warehousing'],
+  ['data lake','data lakehouse'],['data modeling'],['star schema'],['olap'],['oltp'],
+  ['a/b testing','ab testing','a/b test','experimentation'],
+  ['regression','linear regression','logistic regression'],['classification'],
+  ['clustering'],['time series','time-series','forecasting'],
+  ['hypothesis testing'],['statistical analysis','statistics'],
+  ['feature engineering'],['feature selection'],['model evaluation'],
+  ['cross validation','cross-validation'],['hyperparameter tuning','hyperparameter optimization'],
+  ['postgresql','postgres'],['mysql'],['sqlite'],['oracle'],['sql server','mssql'],
+  ['mongodb','mongo'],['redis'],['cassandra'],['dynamodb'],['elasticsearch','elastic search'],
+  ['bigquery','big query'],['snowflake'],['redshift','amazon redshift','aws redshift'],
+  ['databricks'],['clickhouse'],
+  ['aws','amazon web services'],['ec2','amazon ec2'],['s3','amazon s3'],
+  ['lambda','aws lambda'],['rds','amazon rds'],['sqs','sns'],['cloudwatch'],
+  ['gcp','google cloud','google cloud platform'],
+  ['azure','microsoft azure'],['heroku'],['vercel'],['netlify'],['digitalocean'],
+  ['docker','containerization','containers'],['kubernetes','k8s'],['helm'],['istio'],
+  ['terraform','iac','infrastructure as code'],['ansible'],['pulumi'],
+  ['ci/cd','cicd','continuous integration','continuous deployment','continuous delivery'],
+  ['jenkins'],['github actions'],['gitlab ci'],['circleci'],['argocd'],
+  ['observability'],['monitoring'],['logging'],['prometheus'],['grafana'],['datadog'],
+  ['splunk'],['sentry'],['pagerduty'],
+  ['distributed systems','distributed system'],['system design'],['scalability','scalable'],
+  ['high availability','ha'],['fault tolerance','fault tolerant'],['load balancing','load balancer'],
+  ['caching','cache'],['message queue','message queues','messaging'],
+  ['event driven','event-driven'],['pub/sub','pubsub','publish subscribe'],
+  ['concurrency','multithreading','multi-threading','threading'],
+  ['async','asynchronous'],['real time','real-time','realtime'],['low latency'],
+  ['throughput'],['performance optimization','performance tuning'],
+  ['agile'],['scrum'],['kanban'],['tdd','test driven development','test-driven development'],
+  ['unit testing','unit tests'],['integration testing','integration tests'],
+  ['code review','code reviews'],['pair programming'],['refactoring'],
+  ['design patterns'],['oop','object oriented','object-oriented'],
+  ['functional programming'],['clean code'],['solid principles'],
+  ['version control','git'],['github'],['gitlab'],['bitbucket'],
+  ['jira'],['confluence'],['notion'],['linear'],
+  ['quantitative analysis','quant analysis','quantitative research'],
+  ['algorithmic trading','algo trading'],['portfolio optimization'],
+  ['risk management','risk modeling','credit risk','market risk'],
+  ['derivatives'],['options pricing'],['monte carlo'],['black scholes','black-scholes'],
+  ['financial modeling','fin modeling'],['bloomberg'],['factset'],['reuters'],
+  ['backtesting'],['sharpe ratio'],['var','value at risk'],
+  ['stakeholder management'],['cross functional','cross-functional'],
+  ['product analytics'],['user research'],['kpi','kpis','key performance indicators'],
+  ['okr','okrs'],['dashboarding','dashboards','dashboard'],
+  ['reporting'],['business intelligence','bi'],
+  ['blockchain'],['ethereum'],['solidity'],['smart contract','smart contracts'],
+  ['web3','web3.js'],['truffle'],['metamask'],['defi'],['dapp','dapps'],
+  ['authentication','auth'],['authorization'],['encryption'],['ssl','tls'],
+  ['security','cybersecurity'],['penetration testing','pen testing'],
+  ['ios','swift'],['android','kotlin'],['react native'],['flutter'],
+  ['linux'],['unix'],['windows'],['macos'],['bash'],['zsh']
+];
+
+var ATS_LOOKUP=(function(){var m={};ATS_VOCAB.forEach(function(entry){var canon=entry[0];entry.forEach(function(alias){m[alias.toLowerCase()]=canon;});});return m;})();
+
+var ATS_INDUSTRY_WORDS=['legal','compliance','regulatory','regulation','regulations','healthcare','medical','clinical','hospital','patient','patients','fintech','finance','financial','banking','insurance','wealth','education','edtech','academic','retail','ecommerce','e-commerce','marketplace','gaming','games','esports','media','publishing','advertising','marketing','ads','logistics','supply chain','transportation','shipping','real estate','property','proptech','hr','recruiting','talent','nonprofit','government','public sector','defense','cybersecurity','infosec'];
+
+function atsEscape(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+function atsContains(text,term){var pat=atsEscape(term);var re=new RegExp('(^|[^a-z0-9+#.])'+pat+'(?=$|[^a-z0-9+#.])','i');return re.test(text);}
+function atsStripContext(jd,company){var text=(jd||'').toLowerCase();if(company){var co=company.toLowerCase();var tokens=co.split(/\s+/).filter(function(t){return t.length>1;});text=text.split(co).join(' ');tokens.forEach(function(t){if(t.length<2)return;var isTech=false;for(var i=0;i<ATS_VOCAB.length;i++){if(ATS_VOCAB[i][0]===t){isTech=true;break;}}if(!isTech){text=text.replace(new RegExp('\\b'+atsEscape(t)+'\\b','gi'),' ');}});}return text;}
+function atsStripIndustry(keywords){var drop={};ATS_INDUSTRY_WORDS.forEach(function(w){drop[w.toLowerCase()]=1;});return keywords.filter(function(k){return !drop[k];});}
+function atsExtractKeywords(jd,company){var lc=atsStripContext(jd,company);var found={};ATS_VOCAB.forEach(function(entry){var canon=entry[0];for(var i=0;i<entry.length;i++){if(atsContains(lc,entry[i])){found[canon]=(found[canon]||0)+1;break;}}});var kws=Object.keys(found).sort(function(a,b){return found[b]-found[a];});return atsStripIndustry(kws);}
+function atsResumeCorpus(d){var parts=[d.coursework,d.skillLang,d.skillFw,d.skillDb];d.expBullets.forEach(function(arr){parts=parts.concat(arr);});parts=parts.concat(d.proj1.bullets).concat(d.proj2.bullets);CANDIDATE.experiences.forEach(function(e){parts.push(e.tech);parts.push(e.title);parts.push(e.company);});parts.push(CANDIDATE.projects[d.proj1.key].stack);parts.push(CANDIDATE.projects[d.proj2.key].stack);parts.push(CANDIDATE.projects[d.proj1.key].name);parts.push(CANDIDATE.projects[d.proj2.key].name);parts.push(CANDIDATE.pub.title);parts.push(CANDIDATE.pub.desc);return parts.join(' ').toLowerCase();}
+function atsKeywordMatch(canonicalKeywords,resumeCorpus){var hits=[],misses=[];var aliasMap={};ATS_VOCAB.forEach(function(entry){aliasMap[entry[0]]=entry;});canonicalKeywords.forEach(function(canon){var aliases=aliasMap[canon]||[canon];var found=false;for(var i=0;i<aliases.length;i++){if(atsContains(resumeCorpus,aliases[i])){found=true;break;}}(found?hits:misses).push(canon);});return{hits:hits,misses:misses,pct:canonicalKeywords.length?hits.length/canonicalKeywords.length:0};}
+
+function candidateSkillTokens(){
+  return (CANDIDATE.usedTech+', '+CANDIDATE.familiarTech).split(',').map(function(t){return t.trim();}).filter(Boolean);
+}
+// JD keywords Dhruvin genuinely has (used or familiar tech). Feeds the prompt; never forces anything in.
+function deriveDefensibleJDKeywords(jd,company){
+  var jdCanon=atsExtractKeywords(jd,company);
+  var corpus=candidateSkillTokens().join(' , ').toLowerCase();
+  var out=[];
+  jdCanon.forEach(function(canon){
+    var aliases=null;
+    for(var i=0;i<ATS_VOCAB.length;i++){if(ATS_VOCAB[i][0]===canon){aliases=ATS_VOCAB[i];break;}}
+    aliases=aliases||[canon];
+    for(var a=0;a<aliases.length;a++){if(atsContains(corpus,aliases[a])){out.push(canon);break;}}
+  });
+  return out;
+}
+
+// ═══════════════════════════════════════════════════════════
+// SCREEN CHECK (v29): replaces the old 0-100 "ATS score".
+// Recruiters never see a match score. What matters: real coverage of the JD,
+// zero fabricated numbers, and no red flags a human spots in 30 seconds.
+// ═══════════════════════════════════════════════════════════
+var BANNED_WORDS=['leverage','leveraged','leveraging','utilize','utilized','seamless','seamlessly','robust','cutting-edge','state-of-the-art','spearheaded','orchestrated','pioneered','holistic','comprehensive','meticulous','significantly','successfully','dramatically','various','numerous','empower','empowered','synergy','cross-functional','end-to-end'];
+
+function allBulletsOf(d){var a=[];d.expBullets.forEach(function(arr){a=a.concat(arr);});return a.concat(d.proj1.bullets).concat(d.proj2.bullets);}
+
+function factLock(bullets){
+  var bad=[];
+  bullets.forEach(function(b){
+    (b.match(/\d[\d,.]*/g)||[]).forEach(function(n){var k=normNum(n);if(!FACT_NUMBERS[k])bad.push({num:n,bullet:b});});
+  });
+  return bad;
+}
+
+function redFlags(d,bullets){
+  var flags=[];
+  function add(ok,msg){flags.push({ok:ok,msg:msg});}
+  add(/Dec 2026/.test(CANDIDATE.edu[0].date),'Graduation shows Dec 2026');
+  var jdT=(typeof CURRENT_JD==='string'?CURRENT_JD:'');var wantCA=/hawthorne|los angeles|, ?CA\b|california|san francisco|bay area/i.test(jdT),wantNY=/new york|nyc|new jersey|, ?NY\b|, ?NJ\b/i.test(jdT);
+  var locOk=wantCA?/, ?CA\b|california/i.test(d.loc||''):wantNY?/new york|ny\b|nyc|nj\b/i.test(d.loc||''):!!(d.loc||'').trim();
+  add(locOk,locOk?'Header location fits this job':'Header location does not match the job ('+(wantCA?'California':'New York')+' role)');
+  var dashHits=bullets.filter(function(b){return /—|–|\s-\s|\s--\s/.test(b);}).length;
+  add(dashHits===0,dashHits?dashHits+' bullet(s) use a dash as punctuation':'No dashes as punctuation');
+  var bw=[];bullets.forEach(function(b){BANNED_WORDS.forEach(function(w){if(new RegExp('\\b'+atsEscape(w)+'\\b','i').test(b))bw.push(w);});});
+  add(bw.length===0,bw.length?'Banned words: '+bw.join(', '):'No stock AI words');
+  var dangling=bullets.filter(function(b){var tok=b.trim().replace(/[.;,]$/,'').split(/\s+/).pop()||'';var last=normKey(tok);return /^\d[\d,.]*[kKmM]?\+$/.test(tok)||PREPS[last]||last==='and';}).length;
+  add(dangling===0,dangling?dangling+' bullet(s) end mid-thought':'Every bullet ends on a complete thought');
+  var leaks=[d.skillLang,d.skillFw,d.skillDb,d.coursework].filter(function(s){return /defensible|JD|studied|matched|\(\d/i.test(s||'');}).length;
+  add(leaks===0,leaks?'Model notes leaked into skills/coursework':'Skills lines are clean lists');
+  var vc={};bullets.forEach(function(b){var v=normKey(firstWord(b));vc[v]=(vc[v]||0)+1;});
+  var over=Object.keys(vc).filter(function(v){return vc[v]>2;});
+  add(over.length===0,over.length?'Verb used 3+ times: '+over.join(', '):'No verb used more than twice');
+  var lens=bullets.map(function(b){return b.trim().split(/\s+/).length;});
+  var long=lens.filter(function(n){return n>24;}).length;
+  add(long===0,long?long+' bullet(s) over 24 words (may wrap to 3 lines)':'Bullet lengths fit');
+  var spread=Math.max.apply(null,lens)-Math.min.apply(null,lens);
+  add(spread>=5,spread>=5?'Bullet lengths vary naturally':'Bullets are all the same length (reads as generated)');
+  var semi=bullets.filter(function(b){return b.indexOf(';')>=0;}).length;
+  add(semi<=1,semi>1?semi+' bullets use semicolons (the "thing; metric" AI skeleton)':'Sentence shapes vary (no semicolon skeleton)');
+  var jargon=bullets.filter(function(b){return (b.match(/\b(?:[A-Z]{2,}[A-Za-z0-9]*|[A-Z][a-z]+[A-Z][A-Za-z]*)\b/g)||[]).length>=4;}).length;
+  add(jargon===0,jargon?jargon+' bullet(s) jargon-heavy (4+ acronyms or tool names)':'Readable: no jargon-stacked bullets');
+  var total=bullets.length;
+  add(total>=12&&total<=15,total+' bullets (one-page target 12 to 15)');
+  return flags;
+}
+
+var CURRENT_JD='';
+function computeATS(d,jd){
+  CURRENT_JD=jd||'';
+  var bullets=allBulletsOf(d);
+  var keywords=atsExtractKeywords(jd,d.company);
+  var corpus=atsResumeCorpus(d);
+  var kw=atsKeywordMatch(keywords,corpus);
+  var mineCorpus=candidateSkillTokens().join(' , ').toLowerCase();
+  var addable=[],gaps=[];
+  kw.misses.forEach(function(k){var al=null;for(var i=0;i<ATS_VOCAB.length;i++){if(ATS_VOCAB[i][0]===k){al=ATS_VOCAB[i];break;}}al=al||[k];var has=al.some(function(a){return atsContains(mineCorpus,a);});(has?addable:gaps).push(k);});
+  var haveTotal=kw.hits.length+addable.length;
+  var coverage=haveTotal?kw.hits.length/haveTotal:1;
+  var fl=factLock(bullets);
+  var flags=redFlags(d,bullets);
+  var passCount=flags.filter(function(f){return f.ok;}).length;
+  var verdict=(fl.length===0&&coverage>=0.75&&passCount===flags.length)?'READY':(fl.length?'FIX FACTS':'REVIEW');
+  return{verdict:verdict,keywords:keywords,kw:kw,addable:addable,gaps:gaps,coverage:coverage,factBad:fl,flags:flags};
+}
+
+function renderATS(s,d){
+  var cls=s.verdict==='READY'?'ats-grade-a':s.verdict==='REVIEW'?'ats-grade-c':'ats-grade-d';
+  var sub=s.verdict==='READY'?'Covers the JD skills you really have, no unverified numbers, no red flags.':s.verdict==='REVIEW'?'No fabricated numbers, but fix the items marked below.':'A bullet contains a number that is not in your fact base. Fix or regenerate before sending.';
+  var pct=Math.round(s.coverage*100);
+  var h='<div class="ats-wrap">';
+  h+='<div class="ats-hero"><div><div class="ats-score-big">'+pct+'<span class="den">%</span></div><div class="ats-grade '+cls+'">'+s.verdict+'</div></div><div class="ats-hero-right"><div class="ats-hero-title">Screen Check</div><div class="ats-hero-sub">Coverage = JD skills you genuinely have that appear on this resume. '+esc(sub)+'</div><div class="ats-alloc">';
+  h+='<div class="ats-alloc-item">AWS <strong>'+d.alloc.exp1+'</strong></div><div class="ats-alloc-item">Imarticus <strong>'+d.alloc.exp2+'</strong></div><div class="ats-alloc-item">Paypoint <strong>'+d.alloc.exp3+'</strong></div><div class="ats-alloc-item">'+esc(CANDIDATE.projects[d.proj1.key].name.split(':')[0])+' <strong>'+d.alloc.proj1+'</strong></div><div class="ats-alloc-item">'+esc(CANDIDATE.projects[d.proj2.key].name.split(':')[0])+' <strong>'+d.alloc.proj2+'</strong></div>';
+  h+='</div>'+(d.reason?'<div class="ats-hero-sub" style="margin-top:10px;font-style:italic;opacity:.75;">"'+esc(d.reason)+'"</div>':'')+'</div></div>';
+  h+='<div class="ats-grid">';
+  function chips(arr,c){return arr.slice(0,20).map(function(k){return '<span class="ats-kw '+c+'">'+esc(k)+'</span>';}).join('');}
+  h+='<div class="ats-card" style="grid-column:1/-1"><div class="ats-card-head"><div class="ats-card-label">JD skills on this resume</div><div class="ats-card-score">'+s.kw.hits.length+'</div></div><div class="ats-kw-chips">'+chips(s.kw.hits,'ats-kw-hit')+'</div>'
+    +(s.addable.length?'<div class="ats-card-body" style="margin-top:12px">You have these but they are not on the page. Add to Must-Use Keywords and regenerate if they matter for this role:</div><div class="ats-kw-chips">'+chips(s.addable,'ats-kw-miss')+'</div>':'')
+    +(s.gaps.length?'<div class="ats-card-body" style="margin-top:12px">Real gaps (not in your background). Do NOT add these; mention a plan to learn them in an interview if asked:</div><div class="ats-kw-chips">'+s.gaps.slice(0,20).map(function(k){return '<span class="ats-kw" style="background:var(--surface2);color:var(--muted);border:1px solid var(--border)">'+esc(k)+'</span>';}).join('')+'</div>':'')
+    +'</div>';
+  h+='<div class="ats-card"><div class="ats-card-head"><div class="ats-card-label">Fact Lock</div><div class="ats-card-score" style="color:'+(s.factBad.length?'#f06b6b':'#5febc4')+'">'+(s.factBad.length?s.factBad.length+' issue(s)':'Clean')+'</div></div><div class="ats-card-body">'
+    +(s.factBad.length?s.factBad.map(function(x){return '<div style="color:#f06b6b;margin-top:4px">✗ "'+esc(x.num)+'" in: '+esc(x.bullet)+'</div>';}).join(''):'Every number in every bullet traces to your verified fact base.')
+    +'</div></div>';
+  h+='<div class="ats-card"><div class="ats-card-head"><div class="ats-card-label">Red Flags</div><div class="ats-card-score">'+s.flags.filter(function(f){return f.ok;}).length+'/'+s.flags.length+'</div></div><div class="ats-card-body">'
+    +s.flags.map(function(f){return '<div style="font-size:12px;color:'+(f.ok?'#5febc4':'#f06b6b')+';margin-top:4px;">'+(f.ok?'✓':'✗')+' '+esc(f.msg)+'</div>';}).join('')
+    +'</div></div>';
+  h+='<div class="ats-card"><div class="ats-card-head"><div class="ats-card-label">Unconfirmed claims (excluded)</div></div><div class="ats-card-body">These appeared on older resumes but do not match your own descriptions. Confirm them before adding back to the fact base:'
+    +CANDIDATE.pendingClaims.map(function(c){return '<div style="margin-top:4px">• '+esc(c)+'</div>';}).join('')+'</div></div>';
+  h+='</div></div>';
+  document.getElementById('aReport').innerHTML=h;
+  document.getElementById('aReport').style.display='block';
+  document.getElementById('aEmpty').style.display='none';
+}
+
+// ─── LINKEDIN ADDITION: parser + renderer ───
+function parseLinkedIn(text){
+  function grab(a,b){var m=text.match(new RegExp(a+'([\\s\\S]*?)'+b));return m?m[1].trim():'';}
+  var rec=grab('RECRUITER_START','RECRUITER_END');
+  var alum=grab('ALUM_START','ALUM_END');
+  if(!rec||!alum){
+    // Fallback: split on the markers loosely, else dump whole text into both
+    var parts=text.split(/ALUM_START/i);
+    if(parts.length===2){
+      rec=parts[0].replace(/RECRUITER_(START|END)/gi,'').trim();
+      alum=parts[1].replace(/ALUM_END/gi,'').trim();
+    }
+  }
+  rec=rec.replace(/^["'\u201c\u201d]+|["'\u201c\u201d]+$/g,'').trim();
+  alum=alum.replace(/^["'\u201c\u201d]+|["'\u201c\u201d]+$/g,'').trim();
+  return {recruiter:rec||text.trim(),alum:alum||text.trim()};
+}
+
+function wordCount(s){return (s||'').trim().split(/\s+/).filter(Boolean).length;}
+
+function renderLinkedIn(data){
+  var rWc=wordCount(data.recruiter);
+  var aWc=wordCount(data.alum);
+  var rOver=rWc>75;
+  var aOver=aWc>75;
+  var html='';
+  html+='<div class="li-card">'
+    + '<div class="li-card-head"><div class="li-card-title">Recruiter message <span class="li-tag li-tag-rec">Recruiter</span></div></div>'
+    + '<div class="li-sub">Cold outreach to a recruiter at '+esc(data.company)+'. Short enough for a connection-request note.</div>'
+    + '<div class="li-msg" id="liMsgRec">'+esc(data.recruiter)+'</div>'
+    + '<div class="li-meta"><div class="li-count'+(rOver?' over':'')+'">'+rWc+' words</div>'
+    + '<button class="li-copy" id="liCopyRec" onclick="copyLinkedIn(\'rec\')">Copy</button></div>'
+    + '</div>';
+  html+='<div class="li-card">'
+    + '<div class="li-card-head"><div class="li-card-title">Alum message <span class="li-tag li-tag-alum">USC Alum</span></div></div>'
+    + '<div class="li-sub">Trojan-to-Trojan note asking for a referral or a recruiter intro at '+esc(data.company)+'.</div>'
+    + '<div class="li-msg" id="liMsgAlum">'+esc(data.alum)+'</div>'
+    + '<div class="li-meta"><div class="li-count'+(aOver?' over':'')+'">'+aWc+' words</div>'
+    + '<button class="li-copy" id="liCopyAlum" onclick="copyLinkedIn(\'alum\')">Copy</button></div>'
+    + '</div>';
+  document.getElementById('lReport').innerHTML=html;
+  document.getElementById('lReport').style.display='flex';
+  document.getElementById('lEmpty').style.display='none';
+  document.getElementById('lb').style.display='inline-flex';
+}
+
+function copyLinkedIn(which){
+  if(!linkedInData)return;
+  var txt=which==='rec'?linkedInData.recruiter:linkedInData.alum;
+  var btnId=which==='rec'?'liCopyRec':'liCopyAlum';
+  var btn=document.getElementById(btnId);
+  function done(){if(btn){btn.textContent='Copied';btn.classList.add('done');setTimeout(function(){btn.textContent='Copy';btn.classList.remove('done');},1600);}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done,function(){fallbackCopy(txt);done();});
+  }else{fallbackCopy(txt);done();}
+}
+function fallbackCopy(txt){
+  var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);
+}
+
+// ─── LINKEDIN ADDITION: generator (separate from generate()) ───
+async function generateLinkedIn(){
+  var key=document.getElementById('apiKey').value.trim();
+  var company=document.getElementById('company').value.trim()||'Company';
+  var title=document.getElementById('jobTitle').value.trim()||'Role';
+  var recName=document.getElementById('recName').value.trim();
+  var alumName=document.getElementById('alumName').value.trim();
+  var jd=document.getElementById('jd').value.trim();
+  if(!key)return setS('API key required','err');
+  if(document.getElementById('company').value.trim()===''&&document.getElementById('jobTitle').value.trim()===''){
+    return setS('Enter a Company and Job Title first','err');
+  }
+  lockBtns();
+  setS('<span class="spin"></span>&nbsp; Writing LinkedIn messages...','info');
+  try{
+    var raw=await callAPI(key,buildLinkedInPrompt(company,title,recName,alumName,jd));
+    var parsed=parseLinkedIn(raw);
+    linkedInData={recruiter:parsed.recruiter,alum:parsed.alum,company:company,title:title};
+    renderLinkedIn(linkedInData);
+    switchTab('linkedin');
+    setS('&#10003; LinkedIn messages ready \u2014 recruiter + alum. Click Copy on either card.','ok');
+  }catch(e){setS('Error: '+e.message,'err');console.error(e);}
+  unlockBtns();
+}
+
+// ═══════════════════════════════════════════════════════════
+// PARSE AI RESPONSE
+// ═══════════════════════════════════════════════════════════
+function parseTailored(text){
+  var m=text.match(/OUTPUT_START([\s\S]*?)OUTPUT_END/);var block=m?m[1]:text;
+  function g(key){var r=block.match(new RegExp('^'+key+':\\s*(.+)$','m'));if(!r)return '';var v=r[1].trim();v=v.replace(/^[\[\{"']+|[\]\}"']+$/g,'').trim();return v;}
+  function gi(key,def){var v=parseInt(g(key),10);return isNaN(v)?def:v;}
+  function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v));}
+  var a1=clamp(gi('ALLOC_EXP1',4),3,4);
+  var a2=2;
+  var a3=clamp(gi('ALLOC_EXP3',3),2,3);
+  var ap1=clamp(gi('ALLOC_PROJ1',3),2,3);
+  var ap2=clamp(gi('ALLOC_PROJ2',2),2,3);
+  var total=a1+a2+a3+ap1+ap2;var guard=0;
+  while(total>15&&guard++<6){if(ap2===3){ap2=2;}else if(ap1===3){ap1=2;}else if(a3===3){a3=2;}else if(a1===4){a1=3;}else break;total=a1+a2+a3+ap1+ap2;}
+  guard=0;while(total<12&&guard++<6){if(a1===3){a1=4;}else if(a3===2){a3=3;}else if(ap1===2){ap1=3;}else if(ap2===2){ap2=3;}else break;total=a1+a2+a3+ap1+ap2;}
+  var validKeys={};Object.keys(CANDIDATE.projects).forEach(function(k){validKeys[k]=1;});
+  var pk1=(g('PROJ1_KEY')||'').toLowerCase();var pk2=(g('PROJ2_KEY')||'').toLowerCase();
+  if(!validKeys[pk1])pk1='bwtree';
+  if(!validKeys[pk2]||pk2===pk1){pk2=['pharma','bwtree','volumetric','artist','resumeforge'].filter(function(k){return k!==pk1;})[0];}
+  function collect(prefix,n){var out=[];for(var i=1;i<=n;i++){var v=g(prefix+'_B'+i);if(v)out.push(v);}return out;}
+  return{alloc:{exp1:a1,exp2:a2,exp3:a3,proj1:ap1,proj2:ap2,total:total},reason:g('ALLOC_REASON'),coursework:g('COURSEWORK'),skillLang:g('SKILL_LANG'),skillFw:g('SKILL_FW'),skillDb:g('SKILL_DB'),exp1:collect('EXP1',a1),exp2:collect('EXP2',a2),exp3:collect('EXP3',a3),proj1:{key:pk1,bullets:collect('PROJ1',ap1)},proj2:{key:pk2,bullets:collect('PROJ2',ap2)}};
+}
+
+// Missing AI bullets are filled from approved defaults that are NOT already used (no duplicates).
+function ensureBullets(aiArr,defaults,target){
+  var out=(aiArr||[]).map(clean).filter(Boolean).slice(0,target);
+  for(var i=0;out.length<target&&i<defaults.length;i++){if(out.indexOf(defaults[i])<0)out.push(defaults[i]);}
+  return out;
+}
+function clean(s){if(!s)return s;var v=String(s);v=v.replace(/^[\[\{"']+|[\]\}"']+$/g,'');v=v.replace(/[\[\]\{\}]/g,'');return v.trim();}
+
+// ═══════════════════════════════════════════════════════════
+// v29 NORMALIZATION: light touch only.
+// v28 chopped words to hit 18 and auto-swapped verbs, which produced truncated
+// bullets ("processing 500k+") and odd verbs ("Mechanized", "Clocked").
+// Now: strip filler adverbs and dash punctuation. The Screen Check flags the rest.
+// ═══════════════════════════════════════════════════════════
+var FILLER={successfully:1,effectively:1,efficiently:1,carefully:1,significantly:1,dramatically:1,seamlessly:1,robustly:1};
+var PREPS={for:1,in:1,on:1,at:1,with:1,as:1,by:1,of:1,to:1,and:1,or:1,using:1,across:1,per:1,throughout:1,within:1,into:1,from:1,under:1,over:1,through:1,via:1};
+function normKey(w){return (w||'').toLowerCase().replace(/[^a-z]/g,'');}
+function firstWord(b){return (b.trim().split(/\s+/)[0]||'');}
+function lightClean(b){
+  var v=clean(b);
+  v=v.replace(/\s*[—–]\s*/g,', ').replace(/\s+--?\s+/g,', ');
+  v=v.split(/\s+/).filter(function(w,i){return i===0||!FILLER[normKey(w)];}).join(' ');
+  v=v.replace(/\s+([;,:.])/g,'$1').replace(/[ ,;:]+$/,'').replace(/\.$/,'');
+  return v;
+}
+function sanitizeSkillLine(s){
+  if(!s)return s;
+  var v=String(s);
+  v=v.replace(/\(([^)]*)\)?/g,function(m,inner){
+    return /[—–;:]|defensible|studied|\bused\b|matched|clearly|listed|\bvia\b|bonus|\bJD\b|^\s*\d+\s/i.test(inner)?' ':m;
+  });
+  v=v.replace(/\s+(?:—|–|--|-)\s+.*$/,'');
+  v=v.replace(/[\[\]\{\}"']/g,' ');
+  var parts=[],depth=0,cur='';
+  for(var i=0;i<v.length;i++){var ch=v[i];if(ch==='(')depth++;else if(ch===')')depth=Math.max(0,depth-1);if(ch===','&&depth===0){parts.push(cur);cur='';}else cur+=ch;}
+  parts.push(cur);
+  var seen={},out=[];
+  parts.forEach(function(t){t=t.replace(/\s+/g,' ').trim();if(!t)return;
+    if(/defensible|studied|matched|\blisted\b|clearly|bonus|\bJD\b|\bvia\b|for stats/i.test(t))return;
+    var k=t.toLowerCase();if(!seen[k]){seen[k]=1;out.push(t);}
+  });
+  return out.join(', ');
+}
+// Coursework: keep only real courses.
+function sanitizeCoursework(s){
+  var allowed={};CANDIDATE.courses.forEach(function(c){allowed[c.toLowerCase()]=c;});
+  var out=sanitizeSkillLine(s||'').split(',').map(function(t){return allowed[t.trim().toLowerCase()];}).filter(Boolean);
+  CANDIDATE.courses.forEach(function(c){if(out.length<4&&out.indexOf(c)<0)out.push(c);});
+  return out.slice(0,4).join(', ');
+}
+function normalizeResumeBullets(d){
+  d.expBullets=d.expBullets.map(function(arr){return arr.map(lightClean);});
+  d.proj1.bullets=d.proj1.bullets.map(lightClean);
+  d.proj2.bullets=d.proj2.bullets.map(lightClean);
+}
+
+// ═══════════════════════════════════════════════════════════
+// GENERATE
+// ═══════════════════════════════════════════════════════════
+async function suggestTrack(){
+  var key=document.getElementById('apiKey').value.trim();
+  var title=document.getElementById('jobTitle').value.trim()||'Role';
+  var jd=document.getElementById('jd').value.trim();
+  if(!key)return setS('API key required','err');
+  if(!jd)return setS('Paste a job description first','err');
+  lockBtns();
+  setS('<span class="spin"></span>&nbsp; Reading the JD and picking a track...','info');
+  try{
+    var raw=await callAPI(key,buildTrackSuggestPrompt(title,jd));
+    function grabKey(k){var m=raw.match(new RegExp('^'+k+':\\s*(.+)$','m'));return m?m[1].trim().toLowerCase().replace(/[^a-z_]/g,''):'';}
+    function grabRaw(k){var m=raw.match(new RegExp('^'+k+':\\s*(.+)$','m'));return m?m[1].trim():'';}
+    var t=grabKey('TRACK');var alt=grabKey('ALT');var why=grabRaw('WHY');
+    if(!TRACK_META[t]){var found='';Object.keys(TRACK_META).forEach(function(k){if(!found&&raw.toLowerCase().indexOf(k)>=0)found=k;});t=found;}
+    if(TRACK_META[t]){
+      selectTrack(t);
+      var altTxt=(TRACK_META[alt]&&alt!==t)?' &nbsp;(alt: '+alt+')':'';
+      setS('&#10003; Track set to <strong>'+t+'</strong>. '+esc(why)+altTxt,'ok');
+    }else{
+      setS('Could not parse a suggestion, pick a track manually','err');
+    }
+  }catch(e){setS('Error: '+e.message,'err');console.error(e);}
+  unlockBtns();
+}
+
+async function generate(type){
+  var key=document.getElementById('apiKey').value.trim();
+  var company=document.getElementById('company').value.trim()||'Company';
+  var title=document.getElementById('jobTitle').value.trim()||'Role';
+  var loc=document.getElementById('location').value.trim()||'New York, NY (Relocating Dec 2026)';
+  var jd=document.getElementById('jd').value.trim();
+  var keywords=document.getElementById('keywords').value.trim();
+  if(!key)return setS('API key required','err');
+  if(!jd)return setS('Paste a job description first','err');
+  if(type==='resume'&&!selectedTrack)return setS('Select a track','err');
+  lockBtns();
+  if(type==='resume'){
+    setS('<span class="spin"></span>&nbsp; Tailoring from the verified fact base...','info');
+    try{
+      var autoKwList=deriveDefensibleJDKeywords(jd,company).slice(0,12);
+      var raw=await callAPI(key,buildTailorPrompt(company,title,loc,jd,selectedTrack,keywords,autoKwList.join(', ')));
+      var parsed=parseTailored(raw);
+      var pool=CANDIDATE.skillPools[selectedTrack]||CANDIDATE.skillPools.sde;
+      var ex=CANDIDATE.experiences;
+      resumeData={
+        loc:loc,company:company,alloc:parsed.alloc,reason:parsed.reason,
+        coursework:sanitizeCoursework(clean(parsed.coursework)),
+        skillLang:sanitizeSkillLine(clean(parsed.skillLang))||pool.lang,
+        skillFw:sanitizeSkillLine(clean(parsed.skillFw))||pool.fw,
+        skillDb:sanitizeSkillLine(clean(parsed.skillDb))||pool.db,
+        expBullets:[ensureBullets(parsed.exp1,ex[0].defaultBullets,parsed.alloc.exp1),ensureBullets(parsed.exp2,ex[1].defaultBullets,parsed.alloc.exp2),ensureBullets(parsed.exp3,ex[2].defaultBullets,parsed.alloc.exp3)],
+        proj1:{key:parsed.proj1.key,bullets:ensureBullets(parsed.proj1.bullets,CANDIDATE.projects[parsed.proj1.key].defaultBullets,parsed.alloc.proj1)},
+        proj2:{key:parsed.proj2.key,bullets:ensureBullets(parsed.proj2.bullets,CANDIDATE.projects[parsed.proj2.key].defaultBullets,parsed.alloc.proj2)}
+      };
+      normalizeResumeBullets(resumeData);
+      var hNote='';
+      var hEl=document.getElementById('humanize');
+      if(!hEl||hEl.checked){
+        setS('<span class="spin"></span>&nbsp; Humanizer pass: rewriting for plain English...','info');
+        var keepKw=autoKwList.concat(keywords?keywords.split(','):[]).map(function(k){return k.trim();}).filter(Boolean).join(', ');
+        try{
+          var hRaw=await callAPI(key,buildHumanizePrompt(resumeData,jd,keepKw));
+          var hr=applyHumanized(resumeData,hRaw,keepKw);
+          hNote=' \u2014 humanized '+hr.changed+' bullet(s)'+(hr.reverted?', kept '+hr.reverted+' original(s) to protect facts':'');
+        }catch(he){hNote=' \u2014 humanizer skipped ('+he.message+')';}
+      }
+      showResume(resumeData,jd);
+      var s=computeATS(resumeData,jd);
+      setS('&#10003; Ready — Screen Check: '+s.verdict+(s.factBad.length?' ('+s.factBad.length+' unverified number(s), see Screen Check tab)':'')+' — coverage '+Math.round(s.coverage*100)+'%'+hNote,s.factBad.length?'err':'ok');
+    }catch(e){setS('Error: '+e.message,'err');console.error(e);}
+  }else{
+    setS('<span class="spin"></span>&nbsp; Writing cover letter...','info');
+    try{
+      coverText=await callAPI(key,buildCoverPrompt(company,title,loc,jd));
+      document.getElementById('cPreview').textContent=coverText;document.getElementById('cPreview').style.display='block';document.getElementById('cEmpty').style.display='none';document.getElementById('cb').style.display='inline-flex';document.getElementById('dlC').disabled=false;switchTab('cover');
+      setS('&#10003; Cover letter ready — click Cover DOCX to download','ok');
+    }catch(e){setS('Error: '+e.message,'err');console.error(e);}
+  }
+  unlockBtns();
+}
+
+function showResume(d,jd){
+  document.getElementById('rPreview').textContent=buildPreviewText(d);
+  document.getElementById('rPreview').style.display='block';document.getElementById('rEmpty').style.display='none';
+  document.getElementById('rb').style.display='inline-flex';document.getElementById('dlR').disabled=false;switchTab('resume');
+  renderATS(computeATS(d,jd||''),d);document.getElementById('ab').style.display='inline-flex';
+}
+
+// v29: the master resume, straight from the fact base. No API call, no AI.
+function loadMaster(){
+  var loc=document.getElementById('location').value.trim();
+  resumeData=masterResumeData(loc);
+  document.getElementById('company').value=document.getElementById('company').value||'';
+  showResume(resumeData,document.getElementById('jd').value.trim());
+  setS('&#10003; Master resume loaded from the verified fact base. Click Resume DOCX to download.','ok');
+}
+
+function eduLeft(e,showGpa){return e.school+'  |  '+e.degree+((showGpa&&e.gpa)?', GPA: '+e.gpa:'');}
+function showUscGpa(){var el=document.getElementById('showUscGpa');return el?el.checked:false;}
+function showBtechGpa(){var el=document.getElementById('showBtechGpa');return el?el.checked:true;}
+
+function buildPreviewText(d){
+  var lines=[];
+  lines.push('DHRUVIN JHAVERI');
+  lines.push(d.loc+'  |  '+CANDIDATE.phone+'  |  '+CANDIDATE.email);
+  lines.push(CANDIDATE.linkedin+'  |  '+CANDIDATE.github);
+  lines.push('');lines.push('EDUCATION');
+  lines.push(eduLeft(CANDIDATE.edu[0],showUscGpa())+'  |  '+CANDIDATE.edu[0].date);
+  lines.push('Relevant Coursework: '+d.coursework);
+  lines.push(eduLeft(CANDIDATE.edu[1],showBtechGpa())+'  |  '+CANDIDATE.edu[1].date);
+  lines.push('');lines.push('TECHNICAL SKILLS');
+  lines.push('Languages: '+d.skillLang);lines.push('Frameworks & Libraries: '+d.skillFw);lines.push('Databases, Cloud & Tools: '+d.skillDb);
+  lines.push('');lines.push('EXPERIENCE');
+  CANDIDATE.experiences.forEach(function(e,i){lines.push(e.title+' | '+e.company+' | '+e.date);lines.push('Tech: '+e.tech);d.expBullets[i].forEach(function(b){lines.push('• '+b);});lines.push('');});
+  lines.push('PROJECTS');
+  [d.proj1,d.proj2].forEach(function(p){var pr=CANDIDATE.projects[p.key];lines.push(pr.name+(pr.url?'    '+pr.url:''));lines.push('Tech: '+pr.stack);p.bullets.forEach(function(b){lines.push('• '+b);});lines.push('');});
+  lines.push('PUBLICATION');
+  lines.push(CANDIDATE.pub.venue+' Paper  |  Co-author    '+CANDIDATE.pub.url);
+  lines.push('"'+CANDIDATE.pub.title+'"');
+  lines.push('\u2022 '+CANDIDATE.pub.desc);
+  lines.push('');lines.push('AWARDS & LEADERSHIP');
+  awardsFor(d).forEach(function(a){lines.push(a.title+'  |  '+a.desc);});
+  return lines.join('\n');
+}
+function awardsFor(d){return CANDIDATE.awards.filter(function(a){return !(a.skipIfProject&&(d.proj1.key===a.skipIfProject||d.proj2.key===a.skipIfProject));});}
+
+// ═══════════════════════════════════════════════════════════
+// DOCX BUILDER (v29: single column, no tables, real hyperlinks)
+// ═══════════════════════════════════════════════════════════
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+var F='<w:rFonts w:ascii="Calibri" w:cs="Calibri" w:eastAsia="Calibri" w:hAnsi="Calibri"/>';
+function mkR(t,o){o=o||{};var sz=o.sz||20;var rp=F+(o.b?'<w:b/><w:bCs/>':'')+(o.i?'<w:i/><w:iCs/>':'')+(o.c?'<w:color w:val="'+o.c+'"/>':'')+'<w:sz w:val="'+sz+'"/><w:szCs w:val="'+sz+'"/>'+(o.u?'<w:u w:val="single"/>':'');return '<w:r><w:rPr>'+rp+'</w:rPr><w:t xml:space="preserve">'+esc(t)+'</w:t></w:r>';}
+
+var DOC_LINKS=[];
+function mkLink(text,url,o){
+  if(!url)return mkR(text,o);
+  if(!/^(https?:|mailto:)/.test(url))url='https://'+url;
+  var id='rIdL'+(DOC_LINKS.length+1);DOC_LINKS.push({id:id,url:url});
+  o=o||{};o.c=o.c||'1f3864';
+  return '<w:hyperlink r:id="'+id+'" w:history="1">'+mkR(text,o)+'</w:hyperlink>';
+}
+
+function sp(b,a,l){l=l||240;return '<w:spacing w:after="'+a+'" w:before="'+b+'" w:line="'+l+'" w:lineRule="auto"/>';}
+var RT='<w:tabs><w:tab w:val="right" w:pos="10800"/></w:tabs>';
+
+function pN(t){return '<w:p><w:pPr>'+sp(0,28)+'<w:jc w:val="center"/></w:pPr>'+mkR(t,{b:true,sz:26})+'</w:p>';}
+function pContact(loc){
+  var sep=mkR('   |   ',{sz:19,c:'888888'});
+  var l1='<w:p><w:pPr>'+sp(0,10)+'<w:jc w:val="center"/></w:pPr>'
+    +mkR(loc,{sz:19})+sep+mkR(CANDIDATE.phone,{sz:19})+sep
+    +mkLink(CANDIDATE.email,'mailto:'+CANDIDATE.email,{sz:19,c:'000000'})+'</w:p>';
+  var l2='<w:p><w:pPr>'+sp(0,70)+'<w:jc w:val="center"/></w:pPr>'
+    +mkLink(CANDIDATE.linkedin,CANDIDATE.linkedin,{sz:19,u:true})+sep
+    +mkLink(CANDIDATE.github,CANDIDATE.github,{sz:19,u:true})+'</w:p>';
+  return l1+l2;
+}
+function pS(t){return '<w:p><w:pPr><w:keepNext/><w:pBdr><w:bottom w:val="single" w:color="1f3864" w:sz="6" w:space="1"/></w:pBdr>'+sp(80,24)+'</w:pPr>'+mkR(t,{b:true,sz:21,c:'1f3864'})+'</w:p>';}
+function pE(l,d){return '<w:p><w:pPr>'+RT+sp(0,18)+'</w:pPr>'+mkR(l,{b:true})+mkR('\t'+d,{})+'</w:p>';}
+function pCr(t){return '<w:p><w:pPr>'+sp(0,28)+'</w:pPr>'+mkR('Relevant Coursework: ',{b:true})+mkR(t||'',{})+'</w:p>';}
+function pSk(l,v){return '<w:p><w:pPr>'+sp(0,18)+'</w:pPr>'+mkR(l+': ',{b:true})+mkR(v||'',{})+'</w:p>';}
+function pXH(ti,co,dt){return '<w:p><w:pPr><w:keepNext/>'+RT+sp(48,14)+'</w:pPr>'+mkR(ti,{b:true})+mkR('  |  '+co,{})+mkR('\t'+dt,{b:true})+'</w:p>';}
+function pT(t){return '<w:p><w:pPr><w:keepNext/>'+sp(0,8)+'</w:pPr>'+mkR('Tech: '+t,{i:true,sz:18,c:'444444'})+'</w:p>';}
+function pB(t){return '<w:p><w:pPr><w:pStyle w:val="ListParagraph"/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr>'+sp(0,20)+'</w:pPr>'+mkR(t,{})+'</w:p>';}
+function pPH(n,s,url){
+  return '<w:p><w:pPr><w:keepNext/>'+RT+sp(52,14)+'</w:pPr>'+mkR(n,{b:true})
+    +(url?mkR('\t',{})+mkLink(url,url,{sz:18,u:true}):'')+'</w:p>'
+    +pT(s);
+}
+function pAw(b,rest){return '<w:p><w:pPr><w:pStyle w:val="ListParagraph"/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr>'+sp(0,20)+'</w:pPr>'+mkR(b,{b:true})+mkR('  |  '+rest,{})+'</w:p>';}
+function pPub(){
+  var p=CANDIDATE.pub;
+  return '<w:p><w:pPr><w:keepNext/>'+RT+sp(40,14)+'</w:pPr>'+mkR(p.venue+' Paper',{b:true})+mkR('  |  Co-author',{})
+    +mkR('\t',{})+mkLink(p.url,p.url,{sz:18,u:true})+'</w:p>'
+    +'<w:p><w:pPr><w:keepNext/>'+sp(0,8)+'</w:pPr>'+mkR('\u201c'+p.title+'\u201d',{i:true,sz:19,c:'444444'})+'</w:p>'
+    +pB(p.desc);
+}
+function buildDocXML(d){
+  DOC_LINKS=[];
+  var NS='xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" '
+       +'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
+       +'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
+       +'xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" '
+       +'mc:Ignorable="w14"';
+  var p=[];
+  p.push('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>');
+  p.push('<w:document '+NS+'><w:body>');
+  p.push(pN(CANDIDATE.name));
+  p.push(pContact(d.loc));
+  p.push(pS('EDUCATION'));
+  p.push(pE(eduLeft(CANDIDATE.edu[0],showUscGpa()),CANDIDATE.edu[0].date));
+  p.push(pCr(d.coursework));
+  p.push(pE(eduLeft(CANDIDATE.edu[1],showBtechGpa()),CANDIDATE.edu[1].date));
+  p.push(pS('TECHNICAL SKILLS'));
+  p.push(pSk('Languages',d.skillLang));p.push(pSk('Frameworks & Libraries',d.skillFw));p.push(pSk('Databases, Cloud & Tools',d.skillDb));
+  p.push(pS('EXPERIENCE'));
+  CANDIDATE.experiences.forEach(function(e,i){p.push(pXH(e.title,e.company,e.date));p.push(pT(e.tech));d.expBullets[i].forEach(function(b){p.push(pB(b));});});
+  p.push(pS('PROJECTS'));
+  [d.proj1,d.proj2].forEach(function(pr){var proj=CANDIDATE.projects[pr.key];p.push(pPH(proj.name,proj.stack,proj.url));pr.bullets.forEach(function(b){p.push(pB(b));});});
+  p.push(pS('PUBLICATION'));
+  p.push(pPub());
+  p.push(pS('AWARDS & LEADERSHIP'));
+  awardsFor(d).forEach(function(a){p.push(pAw(a.title,a.desc));});
+  p.push('<w:sectPr>'
+    +'<w:pgSz w:w="12240" w:h="15840"/>'
+    +'<w:pgMar w:top="432" w:right="720" w:bottom="432" w:left="720" w:header="360" w:footer="360" w:gutter="0"/>'
+    +'</w:sectPr>');
+  p.push('</w:body></w:document>');
+  return p.join('');
+}
+
+function buildDocxZip(docXML,links){
+  links=links||[];
+  var zip=new JSZip();
+  zip.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+  zip.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default ContentType="application/vnd.openxmlformats-package.relationships+xml" Extension="rels"/><Default ContentType="application/xml" Extension="xml"/><Override ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml" PartName="/word/document.xml"/><Override ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml" PartName="/word/styles.xml"/><Override ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml" PartName="/word/numbering.xml"/><Override ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml" PartName="/word/settings.xml"/></Types>');
+  var linkRels=links.map(function(l){return '<Relationship Id="'+l.id+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="'+esc(l.url)+'" TargetMode="External"/>';}).join('');
+  zip.file('word/_rels/document.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>'+linkRels+'</Relationships>');
+  zip.file('word/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Calibri"/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr></w:rPrDefault><w:pPrDefault/></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style><w:style w:type="paragraph" w:styleId="ListParagraph"><w:name w:val="List Paragraph"/><w:basedOn w:val="Normal"/><w:qFormat/></w:style></w:styles>');
+  zip.file('word/numbering.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:numbering xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:abstractNum w:abstractNumId="2"><w:multiLevelType w:val="hybridMultilevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="&#x2022;"/><w:lvlJc w:val="left"/><w:pPr><w:spacing w:after="22"/><w:ind w:left="280" w:hanging="200"/></w:pPr><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr></w:lvl></w:abstractNum><w:num w:numId="2"><w:abstractNumId w:val="2"/></w:num></w:numbering>');
+  zip.file('word/settings.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:compat><w:compatSetting w:val="15" w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word"/></w:compat></w:settings>');
+  zip.file('word/document.xml',docXML);
+  return zip;
+}
+
+async function makeDOCX(docXML,filename,links){
+  if(typeof JSZip==='undefined')throw new Error('JSZip not loaded — reload the page');
+  var content=await buildDocxZip(docXML,links).generateAsync({type:'uint8array'});
+  var blob=new Blob([content],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+  var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},200);
+}
+
+async function downloadResume(){
+  if(!resumeData)return;
+  setS('<span class="spin"></span>&nbsp; Building DOCX...','info');
+  try{
+    var xml=buildDocXML(resumeData);
+    var co=document.getElementById('company').value.trim()||'Master';
+    await makeDOCX(xml,'Dhruvin_Jhaveri_Resume_'+co.replace(/\s+/g,'_')+'.docx',DOC_LINKS);
+    logEntry('resume');setS('&#10003; Resume DOCX downloaded \u2014 logged to Tracker','ok');
+  }catch(e){setS('DOCX error: '+e.message,'err');console.error(e);}
+}
+
+async function downloadCover(){
+  if(!coverText)return;
+  setS('<span class="spin"></span>&nbsp; Building DOCX...','info');
+  try{
+    var F2='<w:rFonts w:ascii="Calibri" w:cs="Calibri" w:hAnsi="Calibri"/>';
+    function rn(t,o){o=o||{};var sz=o.sz||22;var rp=F2+(o.b?'<w:b/><w:bCs/>':'')+(o.c?'<w:color w:val="'+o.c+'"/>':'')+'<w:sz w:val="'+sz+'"/><w:szCs w:val="'+sz+'"/>';return '<w:r><w:rPr>'+rp+'</w:rPr><w:t xml:space="preserve">'+esc(t)+'</w:t></w:r>';}
+    function sp2(b,a,l){l=l||276;return '<w:spacing w:after="'+a+'" w:before="'+b+'" w:line="'+l+'" w:lineRule="auto"/>';}
+    var loc=document.getElementById('location').value.trim()||'New York, NY';
+    var co=document.getElementById('company').value.trim()||'Company';
+    var header='<w:p><w:pPr>'+sp2(0,40)+'<w:jc w:val="center"/></w:pPr>'+rn('DHRUVIN JHAVERI',{b:true,sz:28})+'</w:p>'+'<w:p><w:pPr>'+sp2(0,200)+'<w:jc w:val="center"/></w:pPr>'+rn(loc+'  |  (602) 793-6561  |  '+CANDIDATE.email+'  |  '+CANDIDATE.linkedin,{sz:19,c:'444444'})+'</w:p>';
+    var lines=coverText.split('\n');
+    var body=lines.map(function(line){
+      var t=line.trim();
+      if(!t)return '<w:p><w:pPr><w:spacing w:after="0" w:before="0" w:line="240" w:lineRule="auto"/></w:pPr></w:p>';
+      if(t.match(/^Why I am/i)||t.match(/^Why I fit/i)||t.match(/^Why Dhruvin/i))return '<w:p><w:pPr>'+sp2(80,40)+'</w:pPr>'+rn(t,{b:true,sz:22})+'</w:p>';
+      if(t[0]==='\u2022'||t[0]==='-'){var bt=t.replace(/^[\u2022\-]\s*/,'');var dot=bt.indexOf('. ');var inner=(dot>0)?rn(bt.slice(0,dot+1),{b:true,sz:21})+rn(' '+bt.slice(dot+2),{sz:21}):rn(bt,{sz:21});return '<w:p><w:pPr><w:ind w:left="360" w:hanging="220"/><w:spacing w:after="120" w:line="260" w:lineRule="auto"/></w:pPr><w:r><w:rPr>'+F2+'<w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr><w:t xml:space="preserve">\u2022  </w:t></w:r>'+inner+'</w:p>';}
+      if(t==='Dhruvin Jhaveri')return '<w:p><w:pPr>'+sp2(0,0)+'</w:pPr>'+rn(t,{b:true,sz:22})+'</w:p>';
+      return '<w:p><w:pPr>'+sp2(0,120)+'</w:pPr>'+rn(t,{sz:22})+'</w:p>';
+    }).join('');
+    var docXML='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+header+body+'<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1080" w:right="1080" w:bottom="1080" w:left="1080"/></w:sectPr></w:body></w:document>';
+    await makeDOCX(docXML,'Dhruvin_Jhaveri_CoverLetter_'+co.replace(/\s+/g,'_')+'.docx');
+    logEntry('cover');setS('&#10003; Cover Letter DOCX downloaded \u2014 logged to Tracker','ok');
+  }catch(e){setS('DOCX error: '+e.message,'err');console.error(e);}
+}
+
+// ═══════════════════════════════════════════════════════════
+// TRACKER
+// ═══════════════════════════════════════════════════════════
+var TRACKER_KEY='br_tracker_v1';
+function loadLog(){try{var raw=localStorage.getItem(TRACKER_KEY);return raw?JSON.parse(raw):[];}catch(e){return[];}}
+function saveLog(log){try{localStorage.setItem(TRACKER_KEY,JSON.stringify(log));}catch(e){}}
+function logEntry(type){var co=document.getElementById('company').value.trim()||'Unknown';var title=document.getElementById('jobTitle').value.trim()||'Role';var track=selectedTrack||'n/a';var now=new Date();var date=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');var log=loadLog();log.push({id:Date.now(),date:date,company:co,title:title,track:track,type:type});saveLog(log);updateTrackerBadge(log);}
+function updateTrackerBadge(log){var tb=document.getElementById('tb');if(!tb)return;if(!log)log=loadLog();if(log.length>0){tb.style.display='inline-flex';tb.textContent=log.length;}}
+function renderTracker(){
+  var log=loadLog();var empty=document.getElementById('trackerEmpty');var table=document.getElementById('trackerTable');var tbody=document.getElementById('trackerBody');
+  if(!log.length){empty.style.display='flex';table.style.display='none';document.getElementById('stat-total').textContent='0';document.getElementById('stat-companies').textContent='0';document.getElementById('stat-resumes').textContent='0';document.getElementById('stat-covers').textContent='0';return;}
+  empty.style.display='none';table.style.display='table';
+  var companies=new Set(log.map(function(e){return e.company;})).size;var resumes=log.filter(function(e){return e.type==='resume';}).length;var covers=log.filter(function(e){return e.type==='cover';}).length;
+  document.getElementById('stat-total').textContent=log.length;document.getElementById('stat-companies').textContent=companies;document.getElementById('stat-resumes').textContent=resumes;document.getElementById('stat-covers').textContent=covers;
+  var rows=log.slice().reverse();
+  tbody.innerHTML=rows.map(function(e,i){var pillClass=e.type==='resume'?'pill-r':'pill-c';var pillText=e.type==='resume'?'Resume':'Cover';var trackPill='<span class="pill pill-b">'+e.track+'</span>';return '<tr><td style="color:var(--muted)">'+(log.length-i)+'</td><td style="color:var(--muted);white-space:nowrap">'+e.date+'</td><td><strong>'+esc(e.company)+'</strong></td><td style="color:var(--muted)">'+esc(e.title)+'</td><td>'+trackPill+'</td><td><span class="pill '+pillClass+'">'+pillText+'</span></td><td><button class="del-btn" onclick="deleteEntry('+e.id+')">✕</button></td></tr>';}).join('');
+}
+function deleteEntry(id){var log=loadLog().filter(function(e){return e.id!==id;});saveLog(log);updateTrackerBadge(log);renderTracker();}
+function clearTracker(){if(!confirm('Clear all tracked applications?'))return;saveLog([]);updateTrackerBadge([]);renderTracker();}
+function exportCSV(){
+  var log=loadLog();if(!log.length){setS('Nothing to export yet','err');return;}
+  var rows=[['#','Date','Company','Role','Track','Document']];log.forEach(function(e,i){rows.push([i+1,e.date,e.company,e.title,e.track,e.type==='resume'?'Resume':'Cover Letter']);});
+  var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(',');}).join('\n');
+  var blob=new Blob([csv],{type:'text/csv'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download='BilloRani_Tracker.csv';document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},200);
+  setS('&#10003; CSV exported \u2014 paste into Google Sheets','ok');
+}
+document.addEventListener('DOMContentLoaded',function(){updateTrackerBadge();});
+</script>
+</body>
+</html>
