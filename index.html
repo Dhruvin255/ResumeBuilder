@@ -114,6 +114,18 @@ table.tlog tr:hover td{background:var(--surface2);}
 .li-copy{background:var(--surface2);border:1px solid var(--border2);color:var(--text);font-size:12px;font-weight:500;padding:6px 14px;border-radius:6px;cursor:pointer;transition:all .15s;}
 .li-copy:hover{background:#26263a;}
 .li-copy.done{background:#1a3a32;color:var(--success);border-color:#2a5a4a;}
+/* ─── v32 TAILOR REVIEW ─── */
+.rf-wrap{display:flex;flex-direction:column;gap:12px;}
+.rf-pill{font-family:'DM Mono',monospace;font-size:10px;padding:2px 7px;border-radius:4px;text-transform:uppercase;letter-spacing:.4px;}
+.rf-ok{background:rgba(95,235,196,.14);color:#5febc4;}.rf-mid{background:rgba(255,181,77,.15);color:#ffb54d;}.rf-bad{background:rgba(240,107,107,.15);color:#f06b6b;}
+.rf-ev{font-family:'DM Mono',monospace;font-size:10.5px;padding:1px 6px;border-radius:4px;background:var(--surface2);border:1px solid var(--border2);cursor:help;}
+.rf-line{font-size:12.5px;line-height:1.55;margin-top:8px;}.rf-q{font-size:11.5px;color:var(--muted);margin-top:2px;}
+.rf-note{font-size:12px;color:#ffb54d;margin-top:8px;line-height:1.5;}.rf-good{color:#5febc4;}
+.rf-chg{border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-top:10px;background:var(--surface2);}
+.rf-dis{opacity:.62;}.rf-chk{font-size:12.5px;display:flex;align-items:center;gap:8px;cursor:pointer;}
+.rf-old{font-size:12.5px;color:var(--muted);text-decoration:line-through;margin-top:8px;}
+.rf-new{font-size:13px;margin-top:4px;line-height:1.5;}.rf-meta{font-size:11.5px;color:var(--muted);margin-top:6px;}
+.rf-issue{font-size:11.5px;margin-top:5px;line-height:1.45;}
 @media(max-width:900px){.app{grid-template-columns:1fr;}.sidebar{position:static;height:auto;}}
 </style>
 </head>
@@ -124,12 +136,12 @@ table.tlog tr:hover td{background:var(--surface2);}
 <div class="sidebar">
   <div class="logo">
     <div class="logo-icon">✦</div>
-    <div><div class="logo-text">Billo Rani</div><div class="logo-sub">v31 — Fact-locked, Humanized</div></div>
+    <div><div class="logo-text">Billo Rani</div><div class="logo-sub">v33 · Your R1–R4, evidence-checked</div></div>
   </div>
 
   <div class="field-group">
     <div class="field-label">Anthropic API Key</div>
-    <input type="password" id="apiKey" placeholder="sk-ant-...">
+    <input type="password" id="apiKey" placeholder="sk-ant-..." autocomplete="off">
   </div>
 
   <div class="divider"></div>
@@ -146,16 +158,10 @@ table.tlog tr:hover td{background:var(--surface2);}
 
   <div class="field-group">
     <div class="field-label">Location on Resume</div>
-    <input type="text" id="location" value="New York, NY (Relocating Dec 2026)">
-    <div style="font-size:11px;color:var(--muted);line-height:1.5;">Match the job: "Los Angeles, CA" for LA roles, the NYC line for East Coast roles.</div>
+    <input type="text" id="location" placeholder="Los Angeles, CA (from your base resume)">
+    <div style="font-size:11px;color:var(--muted);line-height:1.5;">Leave blank to keep your base resume's location.</div>
   </div>
 
-  <div class="field-group">
-    <div class="field-label">GPA Display</div>
-    <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text);cursor:pointer;"><input type="checkbox" id="showUscGpa"> Show USC GPA (3.40)</label>
-    <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text);cursor:pointer;margin-top:4px;"><input type="checkbox" id="showBtechGpa" checked> Show B.Tech GPA (3.61)</label>
-    <div style="font-size:11px;color:var(--muted);line-height:1.5;margin-top:2px;">USC GPA is off by default; a sub-3.5 grad GPA is rarely a selling point on a new-grad resume.</div>
-  </div>
 
   <div class="field-group">
     <div class="field-label">Job Description</div>
@@ -163,34 +169,29 @@ table.tlog tr:hover td{background:var(--surface2);}
   </div>
 
   <div class="field-group">
-    <div class="field-label">Track</div>
-    <div class="track-grid">
-      <button class="track-btn" data-track="sde">SDE</button>
-      <button class="track-btn" data-track="backend">Backend</button>
-      <button class="track-btn" data-track="ds_ml">ML / DS</button>
-      <button class="track-btn" data-track="ai_eng">AI / LLM</button>
-      <button class="track-btn" data-track="analytics">Analytics</button>
-      <button class="track-btn" data-track="dataeng">Data Eng</button>
-      <button class="track-btn" data-track="business">Business</button>
-      <button class="track-btn" data-track="quant">Quant</button>
-      <button class="track-btn" data-track="platform">Platform / Infra</button>
-      <button class="track-btn" data-track="applied_sci">Applied Sci</button>
-      <button class="track-btn" data-track="fullstack">Full-Stack</button>
+    <div class="field-label">Smart Tailor</div>
+    <select id="rfMode">
+      <option value="LIGHT">LIGHT: reorder, approved wording only</option>
+      <option value="SMART" selected>SMART: evidence-backed edits (default)</option>
+      <option value="DEEP">DEEP: whole evidence bank (specialist roles)</option>
+    </select>
+    <select id="rfBase"><option value="auto">Auto: recommend the best approved base</option></select>
+    <select id="rfSponsor">
+      <option value="unknown" selected>Sponsorship need: not confirmed</option>
+      <option value="needs">I will need sponsorship now or later</option>
+      <option value="no">I will not need sponsorship</option>
+    </select>
+    <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text);cursor:pointer;"><input type="checkbox" id="rfCover"> Also draft a cover letter (same call)</label>
+    <div style="font-size:11px;color:var(--muted);line-height:1.5;">One API call per job; repeats are cached. Exact reuse of approved bullets is preselected; every new wording needs your tick.</div>
+    <div style="display:flex;gap:6px;margin-top:4px;">
+      <label class="btn btn-secondary" style="font-size:11px;padding:6px 10px;cursor:pointer;">Import data<input type="file" accept=".json,application/json" style="display:none" onchange="rfImportFile(this)"></label>
+      <button class="btn btn-secondary" style="font-size:11px;padding:6px 10px;" onclick="rfExportData()">Export data</button>
+      <button class="btn btn-secondary" style="font-size:11px;padding:6px 10px;" onclick="rfResetData()">Reset</button>
     </div>
-    <button class="btn btn-secondary" onclick="suggestTrack()" style="margin-top:8px;font-size:12px;padding:8px 12px;justify-content:center;width:100%;">✨ Suggest track from JD</button>
-    <div style="font-size:11px;color:var(--muted);line-height:1.5;">Reads the JD and auto-selects the best-fit track. Reserve AI / LLM for roles that actually build LLM systems.</div>
   </div>
 
-  <div class="field-group">
-    <div class="field-label">Must-Use Keywords (Optional)</div>
-    <textarea id="keywords" placeholder="e.g., dbt, BigQuery, Airflow, Kafka, Spark..." style="min-height:80px;"></textarea>
-    <div style="font-size:11px;color:var(--muted);line-height:1.5;margin-top:-6px;">Comma-separated. Used only if they are in your fact base (used or familiar tech); anything else is skipped, never faked.</div>
-  </div>
 
-  <div class="field-group">
-    <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text);cursor:pointer;"><input type="checkbox" id="humanize" checked> Humanizer pass (plain English, facts locked)</label>
-    <div style="font-size:11px;color:var(--muted);line-height:1.5;">Second API call that rewrites bullets so a person understands them on the first read. Any rewrite that changes a number or drops a JD keyword is thrown out.</div>
-  </div>
+
 
   <!-- ─── LINKEDIN ADDITION (sidebar inputs, optional) ─── -->
   <div class="divider"></div>
@@ -208,37 +209,37 @@ table.tlog tr:hover td{background:var(--surface2);}
 <!-- ─── MAIN ─── -->
 <div class="main">
   <div class="toolbar">
-    <button class="btn btn-primary" onclick="generate('resume')"><span>◎</span> Generate Resume</button>
-    <button class="btn btn-secondary" onclick="loadMaster()"><span>★</span> Master Resume</button>
-    <button class="btn btn-secondary" onclick="generate('cover')"><span>✉</span> Cover Letter</button>
+    <button class="btn btn-primary" onclick="rfSmartTailor()"><span>⚖</span> Smart Tailor</button>
+    <button class="btn btn-secondary" onclick="rfLoadBase()"><span>★</span> Base Resume</button>
     <button class="btn btn-secondary" onclick="generateLinkedIn()"><span>in</span> LinkedIn DMs</button>
     <div style="flex:1"></div>
     <button class="btn btn-green" id="dlR" onclick="downloadResume()" disabled><span>↓</span> Resume DOCX</button>
+    <button class="btn btn-green" id="dlP" onclick="rfPrintPDF()" disabled><span>↓</span> Resume PDF</button>
     <button class="btn btn-green" id="dlC" onclick="downloadCover()" disabled><span>↓</span> Cover DOCX</button>
   </div>
 
   <div class="status" id="status"><div class="sdot"></div><span id="smsg"></span></div>
 
   <div class="tabs">
-    <div class="tab active" data-tab="resume" onclick="switchTab('resume')">Resume <span class="badge" id="rb" style="display:none">✓</span></div>
+    <div class="tab active" data-tab="review" onclick="switchTab('review')">Tailor Review <span class="badge" id="vb" style="display:none">✓</span></div>
+    <div class="tab" data-tab="resume" onclick="switchTab('resume')">Resume <span class="badge" id="rb" style="display:none">✓</span></div>
     <div class="tab" data-tab="cover" onclick="switchTab('cover')">Cover Letter <span class="badge" id="cb" style="display:none">✓</span></div>
-    <div class="tab" data-tab="ats" onclick="switchTab('ats')">Screen Check <span class="badge" id="ab" style="display:none">✓</span></div>
     <div class="tab" data-tab="linkedin" onclick="switchTab('linkedin')">LinkedIn <span class="badge" id="lb" style="display:none">✓</span></div>
     <div class="tab" data-tab="tracker" onclick="switchTab('tracker')">Tracker <span class="badge" id="tb" style="display:none" id="tcnt">0</span></div>
   </div>
 
   <div class="content">
-    <div id="resumeTab">
-      <div class="empty" id="rEmpty"><div class="empty-icon">◎</div><div class="empty-title">No resume yet</div><div class="empty-sub">Paste a JD, pick a track, click Generate</div></div>
+    <div id="resumeTab" style="display:none">
+      <div class="empty" id="rEmpty"><div class="empty-icon">◎</div><div class="empty-title">No resume yet</div><div class="empty-sub">Run Smart Tailor, or click Base Resume to load an approved base unchanged</div></div>
       <div id="rPreview" class="preview" style="display:none"></div>
     </div>
-    <div id="coverTab" style="display:none">
-      <div class="empty" id="cEmpty"><div class="empty-icon">✉</div><div class="empty-title">No cover letter yet</div><div class="empty-sub">Click Cover Letter after generating a resume</div></div>
-      <div id="cPreview" class="preview" style="display:none"></div>
+    <div id="reviewTab">
+      <div class="empty" id="vEmpty"><div class="empty-icon">⚖</div><div class="empty-title">No tailoring yet</div><div class="empty-sub">Paste a JD and click Smart Tailor. Nothing new reaches the resume without your approval.</div></div>
+      <div id="vReport" style="display:none"></div>
     </div>
-    <div id="atsTab" style="display:none">
-      <div class="empty" id="aEmpty"><div class="empty-icon">◉</div><div class="empty-title">No screen check yet</div><div class="empty-sub">Generate a resume or load the master; the check runs automatically</div></div>
-      <div id="aReport" style="display:none"></div>
+    <div id="coverTab" style="display:none">
+      <div class="empty" id="cEmpty"><div class="empty-icon">✉</div><div class="empty-title">No cover letter yet</div><div class="empty-sub">Tick "Also draft a cover letter" before Smart Tailor</div></div>
+      <div id="cPreview" class="preview" style="display:none"></div>
     </div>
     <!-- ─── LINKEDIN ADDITION (new tab panel) ─── -->
     <div id="linkedinTab" style="display:none">
@@ -266,46 +267,19 @@ table.tlog tr:hover td{background:var(--surface2);}
   </div>
 </div>
 </div>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>.rf-score{font-size:12px;color:var(--muted);margin-left:14px}.rf-score b{font-size:17px;color:var(--text);margin-right:3px}details.ats-card summary{cursor:pointer}</style>
 <script>
 'use strict';
-
-// ═══════════════════════════════════════════════════════════
-// STATE
-// ═══════════════════════════════════════════════════════════
-var selectedTrack = null;
-var resumeData = null;
-var coverText  = null;
-var linkedInData = null; // ─── LINKEDIN ADDITION ───
-
-function selectTrack(key){
-  document.querySelectorAll('.track-btn').forEach(function(x){x.classList.toggle('active',x.dataset.track===key);});
-  selectedTrack = key;
-}
-document.querySelectorAll('.track-btn').forEach(function(b){
-  b.onclick = function(){ selectTrack(b.dataset.track); };
-});
-
-var TRACK_META = {
-  sde:"General software engineering across the stack, CS fundamentals, backend-leaning",
-  backend:"Server-side services, APIs, databases, distributed backends",
-  ds_ml:"Data science and ML modeling, analysis, experimentation",
-  ai_eng:"Building LLM/GenAI products: RAG, fine-tuning, vector DBs, agents",
-  analytics:"Analytics and BI, dashboards, SQL-heavy insight work",
-  dataeng:"Data engineering: pipelines, ETL, warehouses, Spark/Kafka/dbt/Airflow",
-  business:"Business and product-facing analytical roles, stakeholder work",
-  quant:"Quantitative finance, risk, trading, statistical modeling",
-  platform:"Platform, infra, SRE, DevOps: cloud, Kubernetes, reliability, distributed systems",
-  applied_sci:"Applied scientist, research-leaning ML with publications and experimentation",
-  fullstack:"Full-stack product engineering (React/Node/TS front-to-back), client-facing, forward-deployed, 0-1 products"
-};
+var coverText = null;
+var linkedInData = null;
+var BANNED_WORDS=['leverage','leveraged','utilize','seamless','robust','cutting-edge','spearheaded','orchestrated','pioneered','holistic','synergy'];
 
 function switchTab(n){
   document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('active',t.dataset.tab===n);});
   document.getElementById('resumeTab').style.display   = n==='resume'?'block':'none';
+  document.getElementById('reviewTab').style.display   = n==='review'?'block':'none';
   document.getElementById('coverTab').style.display    = n==='cover'?'block':'none';
-  document.getElementById('atsTab').style.display      = n==='ats'?'block':'none';
   document.getElementById('linkedinTab').style.display = n==='linkedin'?'block':'none'; // ─── LINKEDIN ADDITION ───
   document.getElementById('trackerTab').style.display  = n==='tracker'?'block':'none';
   if(n==='tracker') renderTracker();
@@ -314,412 +288,13 @@ function setS(msg,type){var s=document.getElementById('status');s.className='sta
 function lockBtns(){document.querySelectorAll('.btn').forEach(function(b){b.disabled=true;});}
 function unlockBtns(){
   document.querySelectorAll('.btn').forEach(function(b){
-    if(b.id==='dlR'&&!resumeData)return;
+    if((b.id==='dlR'||b.id==='dlP')&&!RF_FINAL)return;
     if(b.id==='dlC'&&!coverText)return;
     b.disabled=false;
   });
 }
 
-// ═══════════════════════════════════════════════════════════
-// CANDIDATE DATA
-// ═══════════════════════════════════════════════════════════
-var CANDIDATE = {
-  name: "DHRUVIN JHAVERI",
-  phone: "(602) 793-6561",
-  email: "djhaveri99@gmail.com",
-  linkedin: "https://www.linkedin.com/in/dhruvinjhaveri",
-  github: "https://github.com/Dhruvin255",
 
-  edu: [
-    { school: "University of Southern California, Los Angeles, CA", degree: "M.S. Computer Science (Data Science)", gpa: "3.40", date: "Expected Dec 2026" },
-    { school: "NMIMS University, Mumbai, India", degree: "B.Tech. Computer Engineering", gpa: "3.61", date: "May 2024" }
-  ],
-
-  // v29: coursework he actually took. The model may only pick from this list.
-  courses: ["Analysis of Algorithms", "Database Systems", "Machine Learning", "Web Technologies", "Multimedia Systems", "Optimization"],
-
-  // v29 FACT BASE. usedTech = used in a job or project (safe anywhere). familiarTech = coursework level (skills line only, never bullets).
-  usedTech: "C++, C++17, Python, SQL, Java, JavaScript, TypeScript, Solidity, Node.js, Express, React, REST APIs, JWT, XGBoost, scikit-learn, Pandas, NumPy, BERT, NLP, Selenium, Tableau, Qlik Sense, PostgreSQL, MongoDB, Amazon Redshift, Redshift Serverless, AWS, Amazon S3, AWS EC2, AWS CLI, GCP, Docker, Git, Linux, Ethereum, Web3.js, Truffle, MapReduce, Concurrency, Multithreading, Distributed Systems, Low Latency, ThreadSanitizer, Machine Learning, ETL, Android, 3D Mesh Processing, Voxelization, Image Registration, Medical Imaging, Data Pipelines, Performance Optimization",
-  familiarTech: "PyTorch, TensorFlow, Hugging Face, Flask, Django, FastAPI, Redis, Kubernetes, Kafka, Spark, Airflow, Snowflake, R, Go, LangChain, CI/CD, GitHub Actions, Statistics, A/B Testing",
-
-  skillPools: {
-    sde:        { lang:"C++, Python, Java, SQL, JavaScript, TypeScript", fw:"Node.js, Express, React, REST APIs, XGBoost, scikit-learn, Pandas", db:"PostgreSQL, MongoDB, Amazon Redshift, AWS (S3, EC2), Docker, Git, Linux" },
-    backend:    { lang:"C++, Python, Java, SQL, JavaScript, TypeScript", fw:"Node.js, Express, REST APIs, JWT, Pandas, Selenium", db:"PostgreSQL, MongoDB, Amazon Redshift, AWS (S3, EC2), Docker, GCP, Linux" },
-    ds_ml:      { lang:"Python, SQL, C++, Java", fw:"XGBoost, scikit-learn, Pandas, NumPy, BERT, PyTorch", db:"PostgreSQL, Amazon Redshift, MongoDB, AWS (S3, EC2), Tableau, Docker" },
-    analytics:  { lang:"Python, SQL, JavaScript", fw:"Pandas, NumPy, scikit-learn, XGBoost, Tableau, Qlik Sense", db:"PostgreSQL, Amazon Redshift, MongoDB, AWS (S3, EC2), Excel" },
-    dataeng:    { lang:"Python, SQL, C++, Java", fw:"Pandas, NumPy, ETL, Selenium, MapReduce", db:"Amazon Redshift, Amazon S3, PostgreSQL, MongoDB, AWS EC2, Docker, Linux" },
-    business:   { lang:"Python, SQL", fw:"Tableau, Qlik Sense, Pandas, scikit-learn, XGBoost", db:"PostgreSQL, Amazon Redshift, AWS, Excel" },
-    quant:      { lang:"Python, C++, SQL, Java", fw:"XGBoost, scikit-learn, Pandas, NumPy", db:"PostgreSQL, Amazon Redshift, AWS (S3, EC2), Linux" },
-    ai_eng:     { lang:"Python, SQL, JavaScript, C++", fw:"BERT, NLP, scikit-learn, Pandas, Node.js, Anthropic API", db:"PostgreSQL, MongoDB, AWS (S3, EC2), Docker, Git" },
-    platform:   { lang:"C++, Python, SQL, Java", fw:"Concurrency, Distributed Systems, ThreadSanitizer, Node.js", db:"Amazon Redshift, AWS (S3, EC2, CLI), PostgreSQL, Docker, Linux, Git" },
-    applied_sci:{ lang:"Python, SQL, C++", fw:"BERT, XGBoost, scikit-learn, NumPy, Pandas", db:"AWS (S3, EC2), PostgreSQL, Docker" },
-    fullstack:  { lang:"JavaScript, TypeScript, Python, SQL, Java", fw:"React, Node.js, Express, REST APIs, JWT, Web3.js", db:"PostgreSQL, MongoDB, AWS (S3, EC2), GCP, Docker, Git" }
-  },
-
-  // Reverse chronological. Every number below is verified; the fact lock only allows these numbers.
-  experiences: [
-    {
-      key: "aws",
-      title: "Software Development Engineer Intern",
-      company: "Amazon Web Services (Redshift Serverless), Santa Clara, CA",
-      date: "May – Aug 2025",
-      tech: "C++, SQL, Amazon Redshift Serverless, Amazon S3, AWS CLI",
-      facts: "Extended the existing C++ Redshift Serverless scaling codebase. Built a latency-aware workload scaling framework that adjusts compute (RPUs) based on SLO compliance. Designed auto-resizing logic for Serverless clusters using GUC-based configuration. Built a persistent workload history layer on S3 so scaling decisions use data across runs. Result: 35% better query performance stability (queries consistently meeting latency targets) across benchmark customer workloads.",
-      defaultBullets: [
-        "Wrote C++ in the Redshift Serverless scaling engine so clusters add or remove compute to meet latency targets",
-        "Made query performance 35% more stable across benchmark customer workloads, so fewer queries spiked past latency goals",
-        "Added cluster auto-resizing that engineers tune through configuration flags (GUCs) instead of hardcoded thresholds",
-        "Stored workload history in Amazon S3 so scaling decisions use past runs, not just the spike happening right now"
-      ]
-    },
-    {
-      key: "imarticus",
-      title: "Product Enablement Intern",
-      company: "Imarticus Learning, Mumbai, India",
-      date: "Jan – Apr 2024",
-      tech: "Python, BERT, NLP, Selenium",
-      facts: "Built an NLP system using a BERT transformer model to evaluate 5,000+ monthly IVR call transcripts for quality and compliance at 92% accuracy. Automated call data collection for customer experience analytics, cutting manual effort by roughly 90%.",
-      defaultBullets: [
-        "Built a BERT model that scores customer call transcripts for quality and compliance, 92% accurate on 5,000+ calls a month",
-        "Automated call data collection with Python and Selenium, cutting the team's manual work by about 90%"
-      ]
-    },
-    {
-      key: "paypoint",
-      title: "Data Analyst Intern",
-      company: "Paypoint India, Mumbai, India",
-      date: "Apr – Jul 2023",
-      tech: "Python, XGBoost, scikit-learn, SQL, PostgreSQL, MongoDB, Node.js, Tableau, Qlik Sense, AWS EC2",
-      facts: "Trained an XGBoost credit risk model (RFE feature selection, GridSearchCV tuning) with 94% validation accuracy. Built a Node.js and Express REST API backed by PostgreSQL and MongoDB, deployed on AWS EC2, that the business used to score 1,000+ loan applications daily. Built Tableau and Qlik Sense dashboards that turned model outputs into KPIs for risk and product teams.",
-      defaultBullets: [
-        "Trained an XGBoost loan default model that hit 94% accuracy on held-out data after feature selection and tuning",
-        "Shipped the Node.js API that ran the model on 1,000+ loan applications a day, hosted on AWS",
-        "Turned model scores into Tableau and Qlik Sense dashboards the risk and product teams used to track lending"
-      ]
-    }
-  ],
-
-  projects: {
-    bwtree: {
-      name: "Latch-Free Bw-Tree Index for PostgreSQL 16",
-      stack: "C++17, PostgreSQL, Concurrency, ThreadSanitizer",
-      url: "https://github.com/Dhruvin255/Bwtree",
-      defaultBullets: [
-        "Built a latch-free Bw-tree index in C++17 where threads update nodes through 8 compare-and-swap points instead of locks",
-        "Plugged it into PostgreSQL 16 as a new index type that ordinary SQL queries can use, verified with SQL test oracles",
-        "Kept p99 latency near 9\u00b5s at 16 threads on write-heavy loads, versus 37\u00b5s for a sharded hash map"
-      ]
-    },
-    pharma: {
-      name: "PharmaChain: Blockchain Supply Chain Platform",
-      stack: "Ethereum, Solidity, Node.js, Web3.js",
-      url: "https://github.com/Dhruvin255/PharmaChain",
-      defaultBullets: [
-        "Wrote Ethereum smart contracts plus an off-chain data layer that made drug shipments 95% more traceable",
-        "Made contracts 25% more efficient on-chain by writing tests first and tightening code before deployment",
-        "Added MetaMask wallet login and live Web3.js event updates, then deployed with Truffle"
-      ]
-    },
-    artist: {
-      name: "Full-Stack Artist Search Application",
-      stack: "Node.js, Express, React, Android, JWT, GCP",
-      url: "",
-      defaultBullets: [
-        "Built 13 REST API endpoints in Node.js and Express with JWT auth, serving React web and Android clients on GCP",
-        "Added MapReduce adjacency-graph caching for similar-artist recommendations, cutting duplicate upstream API calls 50%",
-        "Shipped React web and Android interfaces from shared reusable Bootstrap and Jetpack components"
-      ]
-    },
-    resumeforge: {
-      name: "ResumeForge: Resume Generation Tool on the Anthropic API",
-      stack: "JavaScript, HTML, Anthropic API",
-      url: "https://github.com/Dhruvin255/ResumeBuilder",
-      defaultBullets: [
-        "Shipped a single-file JavaScript tool on the Anthropic API that tailors resumes, cover letters, and outreach messages",
-        "Wrote a fact lock that rejects any generated metric missing from a verified source list, blocking fabricated claims",
-        "Iterated through 30 versions driven by daily use, adding a humanizer pass, DOCX export, and an application tracker"
-      ]
-    }
-  },
-
-  pub: {
-    title: "Enhancing Toxic Comment Classification: A Deep Learning Approach with Pre-trained Language Models",
-    venue: "IEEE ICISAA 2024",
-    url: "https://ieeexplore.ieee.org/document/10829297",
-    desc: "Fine-tuned BERT to flag several kinds of toxic comments at once, reaching an F1 score of 0.91"
-  },
-
-  awards: [
-    { title: "2nd Place, Study Australia Entrepreneurship Challenge", desc: "PharmaChain; Harvard-recognized program; AUD 4,000 prize" },
-    { title: "Co-Founder, GDSC Competitive Coding Department", desc: "Grew it from zero to 200+ members and mentored 45+ students" }
-  ],
-
-  // v29: claims that appeared on earlier resumes but do NOT match Dhruvin's own descriptions. Never used until he confirms them.
-  pendingClaims: [
-    "AWS: CI/CD regression pipelines across 12 nodes, 99.8% uptime",
-    "AWS: p99 latency cut 23% by tuning lock-free ring buffers",
-    "Paypoint: loan default rate cut 18%, 12 KPIs, 500k+ records daily ETL",
-    "Imarticus: 50k+ daily learner events, content tagging, 4 engineering hours, 5 product managers",
-    "PharmaChain: AUD 10,000 prize (fact base says AUD 4,000), 4 supplier tiers",
-    "Artist app: 172ms P95 under 10k concurrent users",
-    "ACM SemiCode national finalist; GDSC 40+ competitions",
-    "Volumetric skull implant dataset: the Mendeley page lists Dhiren Oswal, Yugal Khanter and Parikshit Mahalle as authors. Confirm your role before restoring the project (it is kept in HELD_PROJECTS)"
-  ]
-};
-
-// v31: projects on hold until a fact is confirmed. Move back into CANDIDATE.projects to use.
-var HELD_PROJECTS = {
-    volumetric: {
-      name: "Volumetric Implants: Cranial Reconstruction Dataset",
-      stack: "Python, 3D Mesh Processing, Voxelization, Image Registration",
-      url: "",
-      defaultBullets: [
-        "Wrote a Python pipeline that turns 3D skull meshes into voxel volumes, making 961 training pairs from 29 CT scans",
-        "Grew the training set 33x by warping each scan with affine and non-rigid registration",
-        "Published it on Mendeley Data (DOI 10.17632/ywnjr7gnty.1) for surgical AI and implant design research"
-      ]
-    }
-};
-
-// Every number that may legally appear in a bullet. Built from the fact base above.
-var FACT_NUMBERS = (function(){
-  var src = [];
-  CANDIDATE.experiences.forEach(function(e){ src.push(e.facts, e.tech, e.title, e.company); src = src.concat(e.defaultBullets); });
-  Object.keys(CANDIDATE.projects).forEach(function(k){ var p = CANDIDATE.projects[k]; src.push(p.name, p.stack); src = src.concat(p.defaultBullets); });
-  src.push(CANDIDATE.pub.title, CANDIDATE.pub.desc, CANDIDATE.pub.venue);
-  CANDIDATE.awards.forEach(function(a){ src.push(a.title, a.desc); });
-  var set = {};
-  src.join(' ').replace(/\d[\d,.]*/g, function(m){ set[normNum(m)] = 1; return m; });
-  return set;
-})();
-function normNum(s){ return String(s).replace(/,/g,'').replace(/\.$/,''); }
-
-function masterResumeData(loc){
-  var ex = CANDIDATE.experiences;
-  return {
-    loc: loc || 'New York, NY (Relocating Dec 2026)', company: 'Master',
-    alloc: { exp1: 4, exp2: 2, exp3: 3, proj1: 3, proj2: 3 },
-    reason: 'Master resume built from the verified fact base (no AI).',
-    coursework: 'Analysis of Algorithms, Database Systems, Machine Learning, Web Technologies',
-    skillLang: 'C++, Python, SQL, Java, JavaScript, TypeScript',
-    skillFw: 'Node.js, Express, React, REST APIs, XGBoost, scikit-learn, Pandas, BERT',
-    skillDb: 'PostgreSQL, MongoDB, Amazon Redshift, AWS (S3, EC2), GCP, Docker, Git, Linux',
-    expBullets: [ex[0].defaultBullets.slice(), ex[1].defaultBullets.slice(), ex[2].defaultBullets.slice()],
-    proj1: { key: 'bwtree', bullets: CANDIDATE.projects.bwtree.defaultBullets.slice() },
-    proj2: { key: 'pharma', bullets: CANDIDATE.projects.pharma.defaultBullets.slice() }
-  };
-}
-
-// ═══════════════════════════════════════════════════════════
-// PROMPTS
-// ═══════════════════════════════════════════════════════════
-function buildTailorPrompt(company, title, loc, jd, track, mustUseKeywords, autoKeywords){
-  var pool = CANDIDATE.skillPools[track] || CANDIDATE.skillPools.sde;
-
-  var expLines = CANDIDATE.experiences.map(function(e,i){
-    return 'EXP'+(i+1)+' ('+e.title+' @ '+e.company+', '+e.date+'):\n'
-      + '  Verified facts: '+e.facts+'\n'
-      + '  Tech actually used: '+e.tech+'\n'
-      + '  Approved bullets (reorder, re-emphasize, or reword for this JD; keep every fact true):\n'
-      + e.defaultBullets.map(function(b){return '    - '+b;}).join('\n');
-  }).join('\n\n');
-
-  var projBlock = Object.keys(CANDIDATE.projects).map(function(key){
-    var p = CANDIDATE.projects[key];
-    return 'PROJECT ['+key+']: '+p.name+'\n'
-      + '  Stack: '+p.stack+'\n'
-      + '  Approved bullets:\n'
-      + p.defaultBullets.map(function(b){return '    - '+b;}).join('\n');
-  }).join('\n\n');
-
-  var keywordsHint = '';
-  if(mustUseKeywords && mustUseKeywords.trim()){
-    keywordsHint = '\n\nUSER KEYWORDS: '+mustUseKeywords+'\n'
-      + 'Include each one ONLY if it appears in USED TECH or FAMILIAR TECH below. Used tech may go in bullets or skills; familiar tech goes in the skills line only. Silently skip any keyword he does not have. Never fabricate usage.\n';
-  }
-  var autoKwHint = '';
-  if(autoKeywords && autoKeywords.trim()){
-    autoKwHint = '\n\nJD SKILLS HE GENUINELY HAS: '+autoKeywords+'\n'
-      + 'Prefer these over generic pool items in the skills lines, within the caps. Use the JD’s exact spelling (e.g. "PostgreSQL" vs "Postgres") when it names the same tool.\n';
-  }
-
-  return 'You are tailoring Dhruvin Jhaveri’s resume to one job. A recruiter will skim it for about 30 seconds and a hiring engineer may grill him on every line, so every claim must be true and every line must be easy to defend out loud.\n\n'
-    + 'ROLE: '+title+' at '+company+'\nTRACK: '+track+keywordsHint+autoKwHint+'\n\n'
-    + 'JOB DESCRIPTION:\n'+jd+'\n\n'
-
-    + '==== FACT BASE (the only source of truth) ====\n'
-    + expLines + '\n\n'
-    + 'USED TECH (safe in bullets and skills): '+CANDIDATE.usedTech+'\n'
-    + 'FAMILIAR TECH (skills line only, never in a bullet): '+CANDIDATE.familiarTech+'\n\n'
-
-    + '==== STEP 1: ALLOCATE ====\n'
-    + '  EXP1 (AWS, flagship): 3 or 4 bullets, default 4.\n'
-    + '  EXP2 (Imarticus): exactly 2 bullets.\n'
-    + '  EXP3 (Paypoint): 2 or 3 bullets.\n'
-    + '  PROJ1 and PROJ2: 2 or 3 bullets each.\n'
-    + '  Total bullets: 12 to 15.\n\n'
-
-    + '==== STEP 2: PICK 2 PROJECTS ====\n'
-    + projBlock + '\n\n'
-    + '  bwtree: systems, databases, backend, infra, C++, low latency, finance engineering. Strongest SDE project.\n'
-    + '  pharma: backend, full-stack, product, blockchain. Live deployed project.\n'
-    + '  artist: full-stack, web, mobile.\n'
-    + '  resumeforge: AI/LLM product, developer tools, JavaScript.\n'
-    + '  PROJ1 is the more JD-relevant one. Pick two that tell different stories.\n\n'
-
-    + '==== STEP 3: WRITE BULLETS ====\n'
-    + 'F1 FACTS LOCKED: Use only facts from the fact base. Never add a number, percentage, team size, user count, dollar amount, or scale that is not already in that role’s facts or approved bullets. A post-check rejects any unknown number.\n'
-    + 'F2 NO SKILL INFLATION: A technology may appear in a bullet only if it is in that role’s "Tech actually used" or the project stack.\n'
-    + 'F3 MIRROR THE JD HONESTLY: When a JD term names something he really did (e.g. JD says "auto-scaling" or "REST APIs"), use the JD’s wording. Never stretch a fact to fit a term.\n'
-    + 'F4 PLAIN ENGLISH (most important): A smart engineer from a different team must understand each bullet on the FIRST read. Say what he built or did, and why it mattered or what changed. One idea per bullet. Explain or drop jargon: at most 2 acronyms per bullet unless the JD uses them. No noun stacks (never 4+ nouns in a row like "S3 workload history scaling analytics"). No semicolons. Lengths VARY between 9 and 24 words.\n'
-    + 'F5 VERBS: Plain verbs a person would say out loud (Built, Wrote, Made, Added, Cut, Trained, Shipped, Turned, Kept, Plugged). No opening verb more than twice. Never Engineered, Architected, Spearheaded, Leveraged. A real number is welcome, but a bullet without a number is fine; never force one.\n'
-    + 'F6 HUMAN VOICE: No dashes as punctuation (no em dash, en dash, or " - " joining clauses; hyphens inside words like latch-free are fine). Banned: leverage, utilize, seamless, robust, cutting-edge, spearheaded, orchestrated, pioneered, holistic, comprehensive, meticulous, significantly, successfully, dramatically, various, numerous, empower, synergy, cross-functional, end-to-end. Write the way he would explain the work to another engineer.\n'
-    + 'F7 COMPLETE SENTENCES: Every bullet must end on a complete thought. Never end on a dangling number, preposition, or "and".\n\n'
-
-    + '==== STEP 4: SKILLS AND COURSEWORK ====\n'
-    + 'SKILL_LANG: 4 to 6 items. SKILL_FW: 5 to 8 items. SKILL_DB: 5 to 8 items. Draw from USED TECH first, then at most 2 FAMILIAR TECH items total and only if the JD asks for them. Start from this track default and swap toward the JD:\n'
-    + '  Languages: '+pool.lang+'\n  Frameworks: '+pool.fw+'\n  Databases & Cloud: '+pool.db+'\n'
-    + 'COURSEWORK: exactly 4 from this list only: '+CANDIDATE.courses.join(', ')+'\n\n'
-
-    + '==== OUTPUT FORMAT (strict, plain text values, no brackets, no quotes, no notes) ====\n'
-    + 'OUTPUT_START\n'
-    + 'ALLOC_EXP1: <3 or 4>\nALLOC_EXP2: 2\nALLOC_EXP3: <2 or 3>\nALLOC_PROJ1: <2 or 3>\nALLOC_PROJ2: <2 or 3>\n'
-    + 'PROJ1_KEY: <bwtree|pharma|artist|resumeforge>\nPROJ2_KEY: <different key>\n'
-    + 'ALLOC_REASON: <one sentence>\n'
-    + 'COURSEWORK: <4 comma-separated>\nSKILL_LANG: <comma-separated>\nSKILL_FW: <comma-separated>\nSKILL_DB: <comma-separated>\n'
-    + 'EXP1_B1: <bullet>\nEXP1_B2: <bullet>\nEXP1_B3: <bullet>\nEXP1_B4: <bullet, omit line if ALLOC_EXP1=3>\n'
-    + 'EXP2_B1: <bullet>\nEXP2_B2: <bullet>\n'
-    + 'EXP3_B1: <bullet>\nEXP3_B2: <bullet>\nEXP3_B3: <bullet, omit line if ALLOC_EXP3=2>\n'
-    + 'PROJ1_B1: <bullet>\nPROJ1_B2: <bullet>\nPROJ1_B3: <bullet, omit line if ALLOC_PROJ1=2>\n'
-    + 'PROJ2_B1: <bullet>\nPROJ2_B2: <bullet>\nPROJ2_B3: <bullet, omit line if ALLOC_PROJ2=2>\n'
-    + 'OUTPUT_END\n\n'
-    + 'Skill and coursework lines are ONLY comma lists. A parenthesis is allowed only as a grouping like AWS (S3, EC2). No counts, no justifications.\n'
-    + 'Before outputting, check: every number exists in the fact base; no tech outside each role’s list; no verb used 3+ times; lengths vary; no dashes as punctuation; no banned words; every bullet ends on a complete thought.';
-}
-
-
-// ═══════════════════════════════════════════════════════════
-// v30 HUMANIZER PASS
-// Adapted for resume bullets from blader/humanizer (MIT; patterns from Wikipedia's
-// "Signs of AI writing"), plus a plain-English readability test.
-// Facts are locked: a rewritten bullet that changes any number, drops a JD keyword,
-// or lands outside 6-28 words is thrown out and the original is kept.
-// ═══════════════════════════════════════════════════════════
-function buildHumanizePrompt(d, jd, keepKw){
-  var lines=[];
-  d.expBullets.forEach(function(arr,i){arr.forEach(function(b,j){lines.push('EXP'+(i+1)+'_B'+(j+1)+': '+b);});});
-  d.proj1.bullets.forEach(function(b,j){lines.push('PROJ1_B'+(j+1)+': '+b);});
-  d.proj2.bullets.forEach(function(b,j){lines.push('PROJ2_B'+(j+1)+': '+b);});
-  var facts=CANDIDATE.experiences.map(function(e,i){return 'EXP'+(i+1)+' '+e.title+' @ '+e.company+': '+e.facts;}).join('\n');
-  return 'You are a blunt human editor. These resume bullets were drafted by an AI and read like it: dense, jargon-stacked, and built on the same skeleton. Rewrite them so a busy engineer understands each one on the first read, and so it sounds like the candidate explaining his work to a friend at a career fair.\n\n'
-    + 'BULLETS:\n'+lines.join('\n')+'\n\n'
-    + 'FACTS FOR CONTEXT (add nothing beyond these):\n'+facts+'\n\n'
-    + (keepKw?'KEYWORDS THAT MUST STAY SOMEWHERE IN THE BULLETS (the job asks for them): '+keepKw+'\n\n':'')
-    + 'FIX THESE AI TELLS:\n'
-    + '1. Noun stacks and jargon soup ("GUC config and S3 workload history for persistent SQL scaling analytics"). Unpack them into plain words. Keep a technical term only if it is a real tool name or a JD keyword, and say what it did.\n'
-    + '2. Skeleton by rule: "Verb thing; metric result" over and over. Vary the shape. Some bullets lead with the problem, some with the result, some just say what was built.\n'
-    + '3. Inflation: pivotal, drove, enabled, empowered, robust, seamless, leveraged, spearheaded, end-to-end, cutting-edge, comprehensive. Say what actually happened.\n'
-    + '4. Staging: phrases that announce importance instead of stating a fact. Delete them.\n'
-    + '5. Stacked qualifiers and filler tails ("in production at scale across environments"). Keep only what is true and load-bearing.\n'
-    + '6. Dashes and semicolons joining clauses. Use a comma or a second short clause.\n\n'
-    + 'HARD RULES:\n'
-    + '- Keep every number EXACTLY as written. Add no new numbers, tools, users, team sizes, or claims.\n'
-    + '- Do not change what was done or who did it. Never upgrade "built" to "led".\n'
-    + '- Start each bullet with a plain past-tense verb; no opening verb more than twice.\n'
-    + '- 9 to 24 words each, and the lengths should differ.\n'
-    + '- Read each bullet aloud in your head. If you would not say it to a person, rewrite it.\n\n'
-    + 'Then ask yourself: "What still makes these read as AI-generated?" Fix that, and output only the final version.\n\n'
-    + 'OUTPUT the same keys, one per line, between HUMAN_START and HUMAN_END. No commentary.\nHUMAN_START\n'
-    + lines.map(function(l){return l.split(':')[0]+': <rewritten>';}).join('\n')+'\nHUMAN_END';
-}
-
-function applyHumanized(d, raw, keepKw){
-  var m=raw.match(/HUMAN_START([\s\S]*?)HUMAN_END/);var block=m?m[1]:raw;
-  function g(key){var r=block.match(new RegExp('^'+key+':\\s*(.+)$','m'));return r?lightClean(r[1].trim()):'';}
-  var kws=(keepKw||'').split(',').map(function(k){return k.trim().toLowerCase();}).filter(Boolean);
-  var reverted=0, changed=0;
-  function accept(oldB,newB){
-    if(!newB||/<rewritten>/.test(newB))return oldB;
-    var oldNums=(oldB.match(/\d[\d,.]*/g)||[]).map(normNum).sort().join('|');
-    var newNums=(newB.match(/\d[\d,.]*/g)||[]).map(normNum).sort().join('|');
-    if(oldNums!==newNums){reverted++;return oldB;}
-    var lost=kws.some(function(k){return atsContains(oldB.toLowerCase(),k)&&!atsContains(newB.toLowerCase(),k);});
-    if(lost){reverted++;return oldB;}
-    var wc=newB.split(/\s+/).length; if(wc<6||wc>28){reverted++;return oldB;}
-    if(newB!==oldB)changed++;
-    return newB;
-  }
-  d.expBullets=d.expBullets.map(function(arr,i){return arr.map(function(b,j){return accept(b,g('EXP'+(i+1)+'_B'+(j+1)));});});
-  d.proj1.bullets=d.proj1.bullets.map(function(b,j){return accept(b,g('PROJ1_B'+(j+1)));});
-  d.proj2.bullets=d.proj2.bullets.map(function(b,j){return accept(b,g('PROJ2_B'+(j+1)));});
-  return {changed:changed,reverted:reverted};
-}
-
-function buildTrackSuggestPrompt(title, jd){
-  var meta = Object.keys(TRACK_META).map(function(k){return '  '+k+': '+TRACK_META[k];}).join('\n');
-  return 'You are a pragmatic technical recruiter choosing which resume angle best fits a job posting. '
-    + 'Pick the SINGLE best track based on what the role actually rewards day to day, not on buzzwords or the company mission.\n\n'
-    + 'ROLE TITLE: '+title+'\n\n'
-    + 'JOB DESCRIPTION:\n'+jd+'\n\n'
-    + 'AVAILABLE TRACKS (key: what the track foregrounds on the resume):\n'+meta+'\n\n'
-    + 'RULES:\n'
-    + '  - Choose the track whose skill emphasis matches the CORE work described in the JD.\n'
-    + '  - Reserve ai_eng ONLY for roles whose actual job is building LLM/GenAI systems (RAG, fine-tuning, agents, vector search, prompt/eval pipelines named in the requirements). A company merely being an "AI company" does NOT make it an ai_eng role.\n'
-    + '  - Forward-deployed, client-facing, solutions, or "0-1 product" engineering roles that list React/JavaScript/SQL are fullstack, not ai_eng.\n'
-    + '  - Prefer the most specific fitting track over a generic one (e.g. platform over sde for infra/SRE work).\n'
-    + '  - Weigh the concrete tools named in the JD (languages, libraries, cloud, data tools) and pick the track whose default skill emphasis best covers them.\n\n'
-    + 'OUTPUT EXACTLY this and nothing else:\n'
-    + 'TRACK: <one key from the list above>\n'
-    + 'ALT: <one different key, the runner-up>\n'
-    + 'WHY: <one sentence under 25 words on why TRACK fits the core of this JD>';
-}
-
-function buildCoverPrompt(company, title, loc, jd){
-  return 'Write a cover letter for Dhruvin Jhaveri applying to '+title+' at '+company+' ('+loc+').\n\n'
-    + '════ VERIFIED FACTS (use ONLY these; never add a number that is not here) ════\n'
-    + 'MS Computer Science (Data Science), USC Viterbi. Graduates December 16, 2026; can start January 2027.\n'
-    + 'Moved from Mumbai to Los Angeles in 2024 for USC. Moved to Santa Clara in summer 2025 for the AWS internship. Relocating to the New York City area after graduation.\n'
-    + 'Amazon Web Services, Redshift Serverless, SDE Intern: extended the C++ scaling codebase with a latency-aware auto-scaling framework that adjusts compute based on SLO compliance; improved query performance stability 35% across benchmark customer workloads; added a persistent S3 workload history layer.\n'
-    + 'Imarticus Learning (Mumbai), Product Enablement Intern: BERT NLP classifier scoring 5,000+ monthly IVR call transcripts at 92% accuracy; automated call data collection, cutting manual effort about 90%.\n'
-    + 'Paypoint India (Mumbai), Data Analyst Intern: XGBoost credit risk model at 94% validation accuracy; Node.js REST API on AWS EC2 scoring 1,000+ loan applications daily; Tableau and Qlik Sense dashboards for risk and product teams.\n'
-    + 'PharmaChain: Ethereum supply chain platform, started as a side project, 2nd place at the Study Australia Entrepreneurship Challenge (AUD 4,000).\n'
-    + 'Bw-tree: latch-free C++17 index plugged into PostgreSQL 16, ~9\u00b5s p99 vs ~37\u00b5s for a sharded hash map at 16 threads (only for systems/database/low-latency roles).\n'
-    + 'ResumeForge: his own Anthropic API tool for resumes and cover letters, iterated through 29 versions because he uses it daily.\n'
-    + 'Co-founded a GDSC competitive coding department, grew it to 200+ members, mentored 45+ students.\n'
-    + 'IEEE ICISAA 2024 publication: BERT toxic comment classifier, F1 0.91.\n\n'
-    + '════ JOB DESCRIPTION ════\n'
-    + jd+'\n\n'
-    + '════ STRUCTURE ════\n'
-    + 'Dear '+company+' Hiring Team,\n\n'
-    + '1. STORY OPENER (2 to 4 sentences): a short, concrete story from his REAL journey (Mumbai to Los Angeles, the Santa Clara move, or the upcoming New York move) and ONE lesson about how he works. Do not invent details (people, weather, objects, emotions).\n'
-    + '2. BRIDGE (2 to 3 sentences): tie the story to something specific about '+company+' taken from the JD. Then name the '+title+' role.\n'
-    + '3. "Why I fit:" then 3 or 4 bullets. Each bullet = a short bold first-person claim ending in a period, then ONE sentence of proof from a DIFFERENT experience. Cover: problem solving, learning new stacks fast, building for the people who use it, going past the brief.\n'
-    + '4. CLOSE (1 to 2 sentences): "I finish my MS in Computer Science at USC on December 16, 2026 and can start in January 2027." plus one line tied to '+company+'.\n'
-    + 'Best,\nDhruvin Jhaveri\n\n'
-    + '════ EXAMPLE (match this voice, not this content) ════\n'
-    + '---\nDear Canonical Hiring Team,\n\n'
-    + 'In 2024 I left Mumbai for Los Angeles to start my master’s at USC. A year later I was in Santa Clara, writing C++ for Amazon Web Services in a codebase I had never seen before. Two moves, two new worlds, and the same lesson both times: you belong somewhere faster when you stop waiting to feel ready and start solving the problem in front of you.\n\n'
-    + 'Canonical runs on that idea. Your engineers are spread across the globe, meet at sprints twice a year, and ship software that has to work on machines they will never touch. That is the kind of team I want to grow up in, and why I am applying for the Graduate Software Engineer role.\n\n'
-    + 'Why I fit:\n'
-    + '- I fix what breaks under load. At AWS I built a latency-aware scaling framework for Redshift Serverless that made query performance 35% more stable.\n'
-    + '- I pick up new stacks fast. Python at Paypoint, BERT at Imarticus, Solidity for PharmaChain, C++ at AWS. Four stacks, each shipped.\n'
-    + '- I build for the people using it. At Imarticus I automated call data collection and cut the team’s manual work by about 90%.\n'
-    + '- I go past the brief. PharmaChain started as a side project and took 2nd place at the Study Australia Entrepreneurship Challenge.\n\n'
-    + 'I finish my MS in Computer Science at USC on December 16, 2026 and can start in January 2027. I would love to bring that problem solving habit to Ubuntu and its users.\n\n'
-    + 'Best,\nDhruvin Jhaveri\n---\n\n'
-    + '════ HUMANIZER RULES (hard) ════\n'
-    + '  - NO dashes as punctuation: never an em dash, en dash, " -- ", or " - " joining clauses. Hyphens inside compound words are fine. Bullets start with "- ".\n'
-    + '  - BANNED: "I am excited to", "I am thrilled", "I am writing to", "I would love the opportunity", "I am confident that", "passionate", "passion for", "leverage", "utilize", "seamless", "robust", "cutting-edge", "synergy", "spearheaded", "dynamic", "unique opportunity", "team player", "hit the ground running", "fast-paced", "detail-oriented", "delve", "testament".\n'
-    + '  - Vary sentence length. One fragment is fine. Human, excitable professional tone.\n'
-    + '  - Do NOT mention chess, competitive programming, LeetCode, or contests.\n'
-    + '  - Every claim about '+company+' must come from the JD. No generic praise.\n'
-    + '  - No visa, OPT, sponsorship, salary, or travel commitments.\n'
-    + '  - If a sentence could be sent to any company, rewrite it.\n\n'
-    + 'LENGTH: 230 to 270 words.\n'
-    + 'OUTPUT: Letter text only, starting at "Dear". No preamble, no explanation.';
-}
-
-// ─── LINKEDIN ADDITION: prompt builder for the two DMs ───
 function buildLinkedInPrompt(company, title, recName, alumName, jd){
   var rec = recName && recName.trim() ? recName.trim() : '';
   var alum = alumName && alumName.trim() ? alumName.trim() : '';
@@ -727,7 +302,7 @@ function buildLinkedInPrompt(company, title, recName, alumName, jd){
 
   return 'You are writing two cold LinkedIn messages whose ONLY job is to get a reply. Not to impress, not to summarize a resume. Get a reply. A reply happens when the reader thinks "this person is worth 30 seconds, and answering is easy."\n\n'
 
-    + 'CANDIDATE: Dhruvin Jhaveri. Graduating USC M.S. Computer Science (Data Science) on December 16, 2026, available from January 2027. Last summer: SDE intern at AWS Redshift, where he built a C++ auto-scaling framework for a serverless database. Before that: an XGBoost credit-risk model at a fintech, and a BERT NLP pipeline that scored customer call transcripts. He co-founded a student tech department and grew it from nothing to 200+ members.\n\n'
+    + 'CANDIDATE: Dhruvin Jhaveri. Graduating USC M.S. Computer Science on December 16, 2026, available from January 2027. Last summer: SDE intern on Amazon Web Services Redshift Serverless, where he extended the C++ autoscaling engine that adjusts compute capacity to query latency targets. Before that: an XGBoost credit-risk model at PayPoint India and a BERT and spaCy NLP pipeline for call transcripts at Imarticus Learning. Projects: a latch-free C++ Bw-Tree index integrated into PostgreSQL 16, and a Java 21 video codec validated with 234 JUnit tests. GDSC competitive coding leadership. Use no other facts or numbers.\n\n'
 
     + 'TARGET COMPANY: '+company+'\n'
     + 'TARGET ROLE: '+title+'\n'
@@ -741,7 +316,7 @@ function buildLinkedInPrompt(company, title, recName, alumName, jd){
           + 'BEFORE writing, silently pull from the JD above:\n'
           + '  1. The single most concrete thing this team builds or the hardest problem they own.\n'
           + '  2. One specific technology, domain, or scope detail that a generic applicant would NOT mention.\n'
-          + '  3. The honest overlap with what Dhruvin has actually done (Redshift / distributed systems / ML / data pipelines / scaling). Pick the STRONGEST genuine link, even if it is partial.\n'
+          + '  3. The honest overlap with what Dhruvin has actually done (Redshift / distributed systems / ML / data pipelines / scaling). Pick the STRONGEST genuine link, even if it is partial, and describe it no more strongly than the facts above.\n'
           + 'Use that overlap as the spine of each message. The reader should feel you understood THEIR work, not pasted a template. If the JD is thin or vague, anchor on the company and role name instead and do not fake specificity.\n\n'
         : 'No job description was provided. Anchor on the company and role name. Keep the hook honest and do not invent specifics about their team.\n\n')
 
@@ -789,9 +364,7 @@ function buildLinkedInPrompt(company, title, recName, alumName, jd){
     + 'ALUM_END';
 }
 
-// ═══════════════════════════════════════════════════════════
-// API CALL
-// ═══════════════════════════════════════════════════════════
+
 async function callAPI(key, prompt){
   var res = await fetch('https://api.anthropic.com/v1/messages',{
     method:'POST',
@@ -812,9 +385,7 @@ async function callAPI(key, prompt){
   return d.content[0].text.trim();
 }
 
-// ═══════════════════════════════════════════════════════════
-// ATS SCORING
-// ═══════════════════════════════════════════════════════════
+
 var ATS_VOCAB = [
   ['python'],['java','java8','java11','java17'],['c++','cpp'],['c#','csharp','c-sharp'],['c '],
   ['javascript','js','ecmascript'],['typescript','ts'],['go','golang'],['rust'],['scala'],
@@ -869,7 +440,7 @@ var ATS_VOCAB = [
   ['concurrency','multithreading','multi-threading','threading'],
   ['async','asynchronous'],['real time','real-time','realtime'],['low latency'],
   ['throughput'],['performance optimization','performance tuning'],
-  ['agile'],['scrum'],['kanban'],['tdd','test driven development','test-driven development'],
+  ['data structures','data structure'],['algorithms','algorithm'],['junit'],['pytest'],['automated testing','test automation','automated tests'],['agile'],['scrum'],['kanban'],['tdd','test driven development','test-driven development'],
   ['unit testing','unit tests'],['integration testing','integration tests'],
   ['code review','code reviews'],['pair programming'],['refactoring'],
   ['design patterns'],['oop','object oriented','object-oriented'],
@@ -890,7 +461,7 @@ var ATS_VOCAB = [
   ['web3','web3.js'],['truffle'],['metamask'],['defi'],['dapp','dapps'],
   ['authentication','auth'],['authorization'],['encryption'],['ssl','tls'],
   ['security','cybersecurity'],['penetration testing','pen testing'],
-  ['ios','swift'],['android','kotlin'],['react native'],['flutter'],
+  ['ios'],['android'],['react native'],['flutter'],
   ['linux'],['unix'],['windows'],['macos'],['bash'],['zsh']
 ];
 
@@ -902,124 +473,7 @@ function atsEscape(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function atsContains(text,term){var pat=atsEscape(term);var re=new RegExp('(^|[^a-z0-9+#.])'+pat+'(?=$|[^a-z0-9+#.])','i');return re.test(text);}
 function atsStripContext(jd,company){var text=(jd||'').toLowerCase();if(company){var co=company.toLowerCase();var tokens=co.split(/\s+/).filter(function(t){return t.length>1;});text=text.split(co).join(' ');tokens.forEach(function(t){if(t.length<2)return;var isTech=false;for(var i=0;i<ATS_VOCAB.length;i++){if(ATS_VOCAB[i][0]===t){isTech=true;break;}}if(!isTech){text=text.replace(new RegExp('\\b'+atsEscape(t)+'\\b','gi'),' ');}});}return text;}
 function atsStripIndustry(keywords){var drop={};ATS_INDUSTRY_WORDS.forEach(function(w){drop[w.toLowerCase()]=1;});return keywords.filter(function(k){return !drop[k];});}
-function atsExtractKeywords(jd,company){var lc=atsStripContext(jd,company);var found={};ATS_VOCAB.forEach(function(entry){var canon=entry[0];for(var i=0;i<entry.length;i++){if(atsContains(lc,entry[i])){found[canon]=(found[canon]||0)+1;break;}}});var kws=Object.keys(found).sort(function(a,b){return found[b]-found[a];});return atsStripIndustry(kws);}
-function atsResumeCorpus(d){var parts=[d.coursework,d.skillLang,d.skillFw,d.skillDb];d.expBullets.forEach(function(arr){parts=parts.concat(arr);});parts=parts.concat(d.proj1.bullets).concat(d.proj2.bullets);CANDIDATE.experiences.forEach(function(e){parts.push(e.tech);parts.push(e.title);parts.push(e.company);});parts.push(CANDIDATE.projects[d.proj1.key].stack);parts.push(CANDIDATE.projects[d.proj2.key].stack);parts.push(CANDIDATE.projects[d.proj1.key].name);parts.push(CANDIDATE.projects[d.proj2.key].name);parts.push(CANDIDATE.pub.title);parts.push(CANDIDATE.pub.desc);return parts.join(' ').toLowerCase();}
-function atsKeywordMatch(canonicalKeywords,resumeCorpus){var hits=[],misses=[];var aliasMap={};ATS_VOCAB.forEach(function(entry){aliasMap[entry[0]]=entry;});canonicalKeywords.forEach(function(canon){var aliases=aliasMap[canon]||[canon];var found=false;for(var i=0;i<aliases.length;i++){if(atsContains(resumeCorpus,aliases[i])){found=true;break;}}(found?hits:misses).push(canon);});return{hits:hits,misses:misses,pct:canonicalKeywords.length?hits.length/canonicalKeywords.length:0};}
 
-function candidateSkillTokens(){
-  return (CANDIDATE.usedTech+', '+CANDIDATE.familiarTech).split(',').map(function(t){return t.trim();}).filter(Boolean);
-}
-// JD keywords Dhruvin genuinely has (used or familiar tech). Feeds the prompt; never forces anything in.
-function deriveDefensibleJDKeywords(jd,company){
-  var jdCanon=atsExtractKeywords(jd,company);
-  var corpus=candidateSkillTokens().join(' , ').toLowerCase();
-  var out=[];
-  jdCanon.forEach(function(canon){
-    var aliases=null;
-    for(var i=0;i<ATS_VOCAB.length;i++){if(ATS_VOCAB[i][0]===canon){aliases=ATS_VOCAB[i];break;}}
-    aliases=aliases||[canon];
-    for(var a=0;a<aliases.length;a++){if(atsContains(corpus,aliases[a])){out.push(canon);break;}}
-  });
-  return out;
-}
-
-// ═══════════════════════════════════════════════════════════
-// SCREEN CHECK (v29): replaces the old 0-100 "ATS score".
-// Recruiters never see a match score. What matters: real coverage of the JD,
-// zero fabricated numbers, and no red flags a human spots in 30 seconds.
-// ═══════════════════════════════════════════════════════════
-var BANNED_WORDS=['leverage','leveraged','leveraging','utilize','utilized','seamless','seamlessly','robust','cutting-edge','state-of-the-art','spearheaded','orchestrated','pioneered','holistic','comprehensive','meticulous','significantly','successfully','dramatically','various','numerous','empower','empowered','synergy','cross-functional','end-to-end'];
-
-function allBulletsOf(d){var a=[];d.expBullets.forEach(function(arr){a=a.concat(arr);});return a.concat(d.proj1.bullets).concat(d.proj2.bullets);}
-
-function factLock(bullets){
-  var bad=[];
-  bullets.forEach(function(b){
-    (b.match(/\d[\d,.]*/g)||[]).forEach(function(n){var k=normNum(n);if(!FACT_NUMBERS[k])bad.push({num:n,bullet:b});});
-  });
-  return bad;
-}
-
-function redFlags(d,bullets){
-  var flags=[];
-  function add(ok,msg){flags.push({ok:ok,msg:msg});}
-  add(/Dec 2026/.test(CANDIDATE.edu[0].date),'Graduation shows Dec 2026');
-  var jdT=(typeof CURRENT_JD==='string'?CURRENT_JD:'');var wantCA=/hawthorne|los angeles|, ?CA\b|california|san francisco|bay area/i.test(jdT),wantNY=/new york|nyc|new jersey|, ?NY\b|, ?NJ\b/i.test(jdT);
-  var locOk=wantCA?/, ?CA\b|california/i.test(d.loc||''):wantNY?/new york|ny\b|nyc|nj\b/i.test(d.loc||''):!!(d.loc||'').trim();
-  add(locOk,locOk?'Header location fits this job':'Header location does not match the job ('+(wantCA?'California':'New York')+' role)');
-  var dashHits=bullets.filter(function(b){return /—|–|\s-\s|\s--\s/.test(b);}).length;
-  add(dashHits===0,dashHits?dashHits+' bullet(s) use a dash as punctuation':'No dashes as punctuation');
-  var bw=[];bullets.forEach(function(b){BANNED_WORDS.forEach(function(w){if(new RegExp('\\b'+atsEscape(w)+'\\b','i').test(b))bw.push(w);});});
-  add(bw.length===0,bw.length?'Banned words: '+bw.join(', '):'No stock AI words');
-  var dangling=bullets.filter(function(b){var tok=b.trim().replace(/[.;,]$/,'').split(/\s+/).pop()||'';var last=normKey(tok);return /^\d[\d,.]*[kKmM]?\+$/.test(tok)||PREPS[last]||last==='and';}).length;
-  add(dangling===0,dangling?dangling+' bullet(s) end mid-thought':'Every bullet ends on a complete thought');
-  var leaks=[d.skillLang,d.skillFw,d.skillDb,d.coursework].filter(function(s){return /defensible|JD|studied|matched|\(\d/i.test(s||'');}).length;
-  add(leaks===0,leaks?'Model notes leaked into skills/coursework':'Skills lines are clean lists');
-  var vc={};bullets.forEach(function(b){var v=normKey(firstWord(b));vc[v]=(vc[v]||0)+1;});
-  var over=Object.keys(vc).filter(function(v){return vc[v]>2;});
-  add(over.length===0,over.length?'Verb used 3+ times: '+over.join(', '):'No verb used more than twice');
-  var lens=bullets.map(function(b){return b.trim().split(/\s+/).length;});
-  var long=lens.filter(function(n){return n>24;}).length;
-  add(long===0,long?long+' bullet(s) over 24 words (may wrap to 3 lines)':'Bullet lengths fit');
-  var spread=Math.max.apply(null,lens)-Math.min.apply(null,lens);
-  add(spread>=5,spread>=5?'Bullet lengths vary naturally':'Bullets are all the same length (reads as generated)');
-  var semi=bullets.filter(function(b){return b.indexOf(';')>=0;}).length;
-  add(semi<=1,semi>1?semi+' bullets use semicolons (the "thing; metric" AI skeleton)':'Sentence shapes vary (no semicolon skeleton)');
-  var jargon=bullets.filter(function(b){return (b.match(/\b(?:[A-Z]{2,}[A-Za-z0-9]*|[A-Z][a-z]+[A-Z][A-Za-z]*)\b/g)||[]).length>=4;}).length;
-  add(jargon===0,jargon?jargon+' bullet(s) jargon-heavy (4+ acronyms or tool names)':'Readable: no jargon-stacked bullets');
-  var total=bullets.length;
-  add(total>=12&&total<=15,total+' bullets (one-page target 12 to 15)');
-  return flags;
-}
-
-var CURRENT_JD='';
-function computeATS(d,jd){
-  CURRENT_JD=jd||'';
-  var bullets=allBulletsOf(d);
-  var keywords=atsExtractKeywords(jd,d.company);
-  var corpus=atsResumeCorpus(d);
-  var kw=atsKeywordMatch(keywords,corpus);
-  var mineCorpus=candidateSkillTokens().join(' , ').toLowerCase();
-  var addable=[],gaps=[];
-  kw.misses.forEach(function(k){var al=null;for(var i=0;i<ATS_VOCAB.length;i++){if(ATS_VOCAB[i][0]===k){al=ATS_VOCAB[i];break;}}al=al||[k];var has=al.some(function(a){return atsContains(mineCorpus,a);});(has?addable:gaps).push(k);});
-  var haveTotal=kw.hits.length+addable.length;
-  var coverage=haveTotal?kw.hits.length/haveTotal:1;
-  var fl=factLock(bullets);
-  var flags=redFlags(d,bullets);
-  var passCount=flags.filter(function(f){return f.ok;}).length;
-  var verdict=(fl.length===0&&coverage>=0.75&&passCount===flags.length)?'READY':(fl.length?'FIX FACTS':'REVIEW');
-  return{verdict:verdict,keywords:keywords,kw:kw,addable:addable,gaps:gaps,coverage:coverage,factBad:fl,flags:flags};
-}
-
-function renderATS(s,d){
-  var cls=s.verdict==='READY'?'ats-grade-a':s.verdict==='REVIEW'?'ats-grade-c':'ats-grade-d';
-  var sub=s.verdict==='READY'?'Covers the JD skills you really have, no unverified numbers, no red flags.':s.verdict==='REVIEW'?'No fabricated numbers, but fix the items marked below.':'A bullet contains a number that is not in your fact base. Fix or regenerate before sending.';
-  var pct=Math.round(s.coverage*100);
-  var h='<div class="ats-wrap">';
-  h+='<div class="ats-hero"><div><div class="ats-score-big">'+pct+'<span class="den">%</span></div><div class="ats-grade '+cls+'">'+s.verdict+'</div></div><div class="ats-hero-right"><div class="ats-hero-title">Screen Check</div><div class="ats-hero-sub">Coverage = JD skills you genuinely have that appear on this resume. '+esc(sub)+'</div><div class="ats-alloc">';
-  h+='<div class="ats-alloc-item">AWS <strong>'+d.alloc.exp1+'</strong></div><div class="ats-alloc-item">Imarticus <strong>'+d.alloc.exp2+'</strong></div><div class="ats-alloc-item">Paypoint <strong>'+d.alloc.exp3+'</strong></div><div class="ats-alloc-item">'+esc(CANDIDATE.projects[d.proj1.key].name.split(':')[0])+' <strong>'+d.alloc.proj1+'</strong></div><div class="ats-alloc-item">'+esc(CANDIDATE.projects[d.proj2.key].name.split(':')[0])+' <strong>'+d.alloc.proj2+'</strong></div>';
-  h+='</div>'+(d.reason?'<div class="ats-hero-sub" style="margin-top:10px;font-style:italic;opacity:.75;">"'+esc(d.reason)+'"</div>':'')+'</div></div>';
-  h+='<div class="ats-grid">';
-  function chips(arr,c){return arr.slice(0,20).map(function(k){return '<span class="ats-kw '+c+'">'+esc(k)+'</span>';}).join('');}
-  h+='<div class="ats-card" style="grid-column:1/-1"><div class="ats-card-head"><div class="ats-card-label">JD skills on this resume</div><div class="ats-card-score">'+s.kw.hits.length+'</div></div><div class="ats-kw-chips">'+chips(s.kw.hits,'ats-kw-hit')+'</div>'
-    +(s.addable.length?'<div class="ats-card-body" style="margin-top:12px">You have these but they are not on the page. Add to Must-Use Keywords and regenerate if they matter for this role:</div><div class="ats-kw-chips">'+chips(s.addable,'ats-kw-miss')+'</div>':'')
-    +(s.gaps.length?'<div class="ats-card-body" style="margin-top:12px">Real gaps (not in your background). Do NOT add these; mention a plan to learn them in an interview if asked:</div><div class="ats-kw-chips">'+s.gaps.slice(0,20).map(function(k){return '<span class="ats-kw" style="background:var(--surface2);color:var(--muted);border:1px solid var(--border)">'+esc(k)+'</span>';}).join('')+'</div>':'')
-    +'</div>';
-  h+='<div class="ats-card"><div class="ats-card-head"><div class="ats-card-label">Fact Lock</div><div class="ats-card-score" style="color:'+(s.factBad.length?'#f06b6b':'#5febc4')+'">'+(s.factBad.length?s.factBad.length+' issue(s)':'Clean')+'</div></div><div class="ats-card-body">'
-    +(s.factBad.length?s.factBad.map(function(x){return '<div style="color:#f06b6b;margin-top:4px">✗ "'+esc(x.num)+'" in: '+esc(x.bullet)+'</div>';}).join(''):'Every number in every bullet traces to your verified fact base.')
-    +'</div></div>';
-  h+='<div class="ats-card"><div class="ats-card-head"><div class="ats-card-label">Red Flags</div><div class="ats-card-score">'+s.flags.filter(function(f){return f.ok;}).length+'/'+s.flags.length+'</div></div><div class="ats-card-body">'
-    +s.flags.map(function(f){return '<div style="font-size:12px;color:'+(f.ok?'#5febc4':'#f06b6b')+';margin-top:4px;">'+(f.ok?'✓':'✗')+' '+esc(f.msg)+'</div>';}).join('')
-    +'</div></div>';
-  h+='<div class="ats-card"><div class="ats-card-head"><div class="ats-card-label">Unconfirmed claims (excluded)</div></div><div class="ats-card-body">These appeared on older resumes but do not match your own descriptions. Confirm them before adding back to the fact base:'
-    +CANDIDATE.pendingClaims.map(function(c){return '<div style="margin-top:4px">• '+esc(c)+'</div>';}).join('')+'</div></div>';
-  h+='</div></div>';
-  document.getElementById('aReport').innerHTML=h;
-  document.getElementById('aReport').style.display='block';
-  document.getElementById('aEmpty').style.display='none';
-}
-
-// ─── LINKEDIN ADDITION: parser + renderer ───
 function parseLinkedIn(text){
   function grab(a,b){var m=text.match(new RegExp(a+'([\\s\\S]*?)'+b));return m?m[1].trim():'';}
   var rec=grab('RECRUITER_START','RECRUITER_END');
@@ -1100,304 +554,14 @@ async function generateLinkedIn(){
     linkedInData={recruiter:parsed.recruiter,alum:parsed.alum,company:company,title:title};
     renderLinkedIn(linkedInData);
     switchTab('linkedin');
-    setS('&#10003; LinkedIn messages ready \u2014 recruiter + alum. Click Copy on either card.','ok');
+    var liIssues=rfFreeTextIssues(parsed.recruiter+' '+parsed.alum);
+    setS(liIssues.length?'LinkedIn drafts need a check: '+esc(liIssues.join('; ')):'&#10003; LinkedIn drafts ready. Not evidence-mapped like the resume, so read before sending.',liIssues.length?'err':'ok');
   }catch(e){setS('Error: '+e.message,'err');console.error(e);}
   unlockBtns();
 }
 
-// ═══════════════════════════════════════════════════════════
-// PARSE AI RESPONSE
-// ═══════════════════════════════════════════════════════════
-function parseTailored(text){
-  var m=text.match(/OUTPUT_START([\s\S]*?)OUTPUT_END/);var block=m?m[1]:text;
-  function g(key){var r=block.match(new RegExp('^'+key+':\\s*(.+)$','m'));if(!r)return '';var v=r[1].trim();v=v.replace(/^[\[\{"']+|[\]\}"']+$/g,'').trim();return v;}
-  function gi(key,def){var v=parseInt(g(key),10);return isNaN(v)?def:v;}
-  function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v));}
-  var a1=clamp(gi('ALLOC_EXP1',4),3,4);
-  var a2=2;
-  var a3=clamp(gi('ALLOC_EXP3',3),2,3);
-  var ap1=clamp(gi('ALLOC_PROJ1',3),2,3);
-  var ap2=clamp(gi('ALLOC_PROJ2',2),2,3);
-  var total=a1+a2+a3+ap1+ap2;var guard=0;
-  while(total>15&&guard++<6){if(ap2===3){ap2=2;}else if(ap1===3){ap1=2;}else if(a3===3){a3=2;}else if(a1===4){a1=3;}else break;total=a1+a2+a3+ap1+ap2;}
-  guard=0;while(total<12&&guard++<6){if(a1===3){a1=4;}else if(a3===2){a3=3;}else if(ap1===2){ap1=3;}else if(ap2===2){ap2=3;}else break;total=a1+a2+a3+ap1+ap2;}
-  var validKeys={};Object.keys(CANDIDATE.projects).forEach(function(k){validKeys[k]=1;});
-  var pk1=(g('PROJ1_KEY')||'').toLowerCase();var pk2=(g('PROJ2_KEY')||'').toLowerCase();
-  if(!validKeys[pk1])pk1='bwtree';
-  if(!validKeys[pk2]||pk2===pk1){pk2=['pharma','bwtree','volumetric','artist','resumeforge'].filter(function(k){return k!==pk1;})[0];}
-  function collect(prefix,n){var out=[];for(var i=1;i<=n;i++){var v=g(prefix+'_B'+i);if(v)out.push(v);}return out;}
-  return{alloc:{exp1:a1,exp2:a2,exp3:a3,proj1:ap1,proj2:ap2,total:total},reason:g('ALLOC_REASON'),coursework:g('COURSEWORK'),skillLang:g('SKILL_LANG'),skillFw:g('SKILL_FW'),skillDb:g('SKILL_DB'),exp1:collect('EXP1',a1),exp2:collect('EXP2',a2),exp3:collect('EXP3',a3),proj1:{key:pk1,bullets:collect('PROJ1',ap1)},proj2:{key:pk2,bullets:collect('PROJ2',ap2)}};
-}
 
-// Missing AI bullets are filled from approved defaults that are NOT already used (no duplicates).
-function ensureBullets(aiArr,defaults,target){
-  var out=(aiArr||[]).map(clean).filter(Boolean).slice(0,target);
-  for(var i=0;out.length<target&&i<defaults.length;i++){if(out.indexOf(defaults[i])<0)out.push(defaults[i]);}
-  return out;
-}
-function clean(s){if(!s)return s;var v=String(s);v=v.replace(/^[\[\{"']+|[\]\}"']+$/g,'');v=v.replace(/[\[\]\{\}]/g,'');return v.trim();}
-
-// ═══════════════════════════════════════════════════════════
-// v29 NORMALIZATION: light touch only.
-// v28 chopped words to hit 18 and auto-swapped verbs, which produced truncated
-// bullets ("processing 500k+") and odd verbs ("Mechanized", "Clocked").
-// Now: strip filler adverbs and dash punctuation. The Screen Check flags the rest.
-// ═══════════════════════════════════════════════════════════
-var FILLER={successfully:1,effectively:1,efficiently:1,carefully:1,significantly:1,dramatically:1,seamlessly:1,robustly:1};
-var PREPS={for:1,in:1,on:1,at:1,with:1,as:1,by:1,of:1,to:1,and:1,or:1,using:1,across:1,per:1,throughout:1,within:1,into:1,from:1,under:1,over:1,through:1,via:1};
-function normKey(w){return (w||'').toLowerCase().replace(/[^a-z]/g,'');}
-function firstWord(b){return (b.trim().split(/\s+/)[0]||'');}
-function lightClean(b){
-  var v=clean(b);
-  v=v.replace(/\s*[—–]\s*/g,', ').replace(/\s+--?\s+/g,', ');
-  v=v.split(/\s+/).filter(function(w,i){return i===0||!FILLER[normKey(w)];}).join(' ');
-  v=v.replace(/\s+([;,:.])/g,'$1').replace(/[ ,;:]+$/,'').replace(/\.$/,'');
-  return v;
-}
-function sanitizeSkillLine(s){
-  if(!s)return s;
-  var v=String(s);
-  v=v.replace(/\(([^)]*)\)?/g,function(m,inner){
-    return /[—–;:]|defensible|studied|\bused\b|matched|clearly|listed|\bvia\b|bonus|\bJD\b|^\s*\d+\s/i.test(inner)?' ':m;
-  });
-  v=v.replace(/\s+(?:—|–|--|-)\s+.*$/,'');
-  v=v.replace(/[\[\]\{\}"']/g,' ');
-  var parts=[],depth=0,cur='';
-  for(var i=0;i<v.length;i++){var ch=v[i];if(ch==='(')depth++;else if(ch===')')depth=Math.max(0,depth-1);if(ch===','&&depth===0){parts.push(cur);cur='';}else cur+=ch;}
-  parts.push(cur);
-  var seen={},out=[];
-  parts.forEach(function(t){t=t.replace(/\s+/g,' ').trim();if(!t)return;
-    if(/defensible|studied|matched|\blisted\b|clearly|bonus|\bJD\b|\bvia\b|for stats/i.test(t))return;
-    var k=t.toLowerCase();if(!seen[k]){seen[k]=1;out.push(t);}
-  });
-  return out.join(', ');
-}
-// Coursework: keep only real courses.
-function sanitizeCoursework(s){
-  var allowed={};CANDIDATE.courses.forEach(function(c){allowed[c.toLowerCase()]=c;});
-  var out=sanitizeSkillLine(s||'').split(',').map(function(t){return allowed[t.trim().toLowerCase()];}).filter(Boolean);
-  CANDIDATE.courses.forEach(function(c){if(out.length<4&&out.indexOf(c)<0)out.push(c);});
-  return out.slice(0,4).join(', ');
-}
-function normalizeResumeBullets(d){
-  d.expBullets=d.expBullets.map(function(arr){return arr.map(lightClean);});
-  d.proj1.bullets=d.proj1.bullets.map(lightClean);
-  d.proj2.bullets=d.proj2.bullets.map(lightClean);
-}
-
-// ═══════════════════════════════════════════════════════════
-// GENERATE
-// ═══════════════════════════════════════════════════════════
-async function suggestTrack(){
-  var key=document.getElementById('apiKey').value.trim();
-  var title=document.getElementById('jobTitle').value.trim()||'Role';
-  var jd=document.getElementById('jd').value.trim();
-  if(!key)return setS('API key required','err');
-  if(!jd)return setS('Paste a job description first','err');
-  lockBtns();
-  setS('<span class="spin"></span>&nbsp; Reading the JD and picking a track...','info');
-  try{
-    var raw=await callAPI(key,buildTrackSuggestPrompt(title,jd));
-    function grabKey(k){var m=raw.match(new RegExp('^'+k+':\\s*(.+)$','m'));return m?m[1].trim().toLowerCase().replace(/[^a-z_]/g,''):'';}
-    function grabRaw(k){var m=raw.match(new RegExp('^'+k+':\\s*(.+)$','m'));return m?m[1].trim():'';}
-    var t=grabKey('TRACK');var alt=grabKey('ALT');var why=grabRaw('WHY');
-    if(!TRACK_META[t]){var found='';Object.keys(TRACK_META).forEach(function(k){if(!found&&raw.toLowerCase().indexOf(k)>=0)found=k;});t=found;}
-    if(TRACK_META[t]){
-      selectTrack(t);
-      var altTxt=(TRACK_META[alt]&&alt!==t)?' &nbsp;(alt: '+alt+')':'';
-      setS('&#10003; Track set to <strong>'+t+'</strong>. '+esc(why)+altTxt,'ok');
-    }else{
-      setS('Could not parse a suggestion, pick a track manually','err');
-    }
-  }catch(e){setS('Error: '+e.message,'err');console.error(e);}
-  unlockBtns();
-}
-
-async function generate(type){
-  var key=document.getElementById('apiKey').value.trim();
-  var company=document.getElementById('company').value.trim()||'Company';
-  var title=document.getElementById('jobTitle').value.trim()||'Role';
-  var loc=document.getElementById('location').value.trim()||'New York, NY (Relocating Dec 2026)';
-  var jd=document.getElementById('jd').value.trim();
-  var keywords=document.getElementById('keywords').value.trim();
-  if(!key)return setS('API key required','err');
-  if(!jd)return setS('Paste a job description first','err');
-  if(type==='resume'&&!selectedTrack)return setS('Select a track','err');
-  lockBtns();
-  if(type==='resume'){
-    setS('<span class="spin"></span>&nbsp; Tailoring from the verified fact base...','info');
-    try{
-      var autoKwList=deriveDefensibleJDKeywords(jd,company).slice(0,12);
-      var raw=await callAPI(key,buildTailorPrompt(company,title,loc,jd,selectedTrack,keywords,autoKwList.join(', ')));
-      var parsed=parseTailored(raw);
-      var pool=CANDIDATE.skillPools[selectedTrack]||CANDIDATE.skillPools.sde;
-      var ex=CANDIDATE.experiences;
-      resumeData={
-        loc:loc,company:company,alloc:parsed.alloc,reason:parsed.reason,
-        coursework:sanitizeCoursework(clean(parsed.coursework)),
-        skillLang:sanitizeSkillLine(clean(parsed.skillLang))||pool.lang,
-        skillFw:sanitizeSkillLine(clean(parsed.skillFw))||pool.fw,
-        skillDb:sanitizeSkillLine(clean(parsed.skillDb))||pool.db,
-        expBullets:[ensureBullets(parsed.exp1,ex[0].defaultBullets,parsed.alloc.exp1),ensureBullets(parsed.exp2,ex[1].defaultBullets,parsed.alloc.exp2),ensureBullets(parsed.exp3,ex[2].defaultBullets,parsed.alloc.exp3)],
-        proj1:{key:parsed.proj1.key,bullets:ensureBullets(parsed.proj1.bullets,CANDIDATE.projects[parsed.proj1.key].defaultBullets,parsed.alloc.proj1)},
-        proj2:{key:parsed.proj2.key,bullets:ensureBullets(parsed.proj2.bullets,CANDIDATE.projects[parsed.proj2.key].defaultBullets,parsed.alloc.proj2)}
-      };
-      normalizeResumeBullets(resumeData);
-      var hNote='';
-      var hEl=document.getElementById('humanize');
-      if(!hEl||hEl.checked){
-        setS('<span class="spin"></span>&nbsp; Humanizer pass: rewriting for plain English...','info');
-        var keepKw=autoKwList.concat(keywords?keywords.split(','):[]).map(function(k){return k.trim();}).filter(Boolean).join(', ');
-        try{
-          var hRaw=await callAPI(key,buildHumanizePrompt(resumeData,jd,keepKw));
-          var hr=applyHumanized(resumeData,hRaw,keepKw);
-          hNote=' \u2014 humanized '+hr.changed+' bullet(s)'+(hr.reverted?', kept '+hr.reverted+' original(s) to protect facts':'');
-        }catch(he){hNote=' \u2014 humanizer skipped ('+he.message+')';}
-      }
-      showResume(resumeData,jd);
-      var s=computeATS(resumeData,jd);
-      setS('&#10003; Ready — Screen Check: '+s.verdict+(s.factBad.length?' ('+s.factBad.length+' unverified number(s), see Screen Check tab)':'')+' — coverage '+Math.round(s.coverage*100)+'%'+hNote,s.factBad.length?'err':'ok');
-    }catch(e){setS('Error: '+e.message,'err');console.error(e);}
-  }else{
-    setS('<span class="spin"></span>&nbsp; Writing cover letter...','info');
-    try{
-      coverText=await callAPI(key,buildCoverPrompt(company,title,loc,jd));
-      document.getElementById('cPreview').textContent=coverText;document.getElementById('cPreview').style.display='block';document.getElementById('cEmpty').style.display='none';document.getElementById('cb').style.display='inline-flex';document.getElementById('dlC').disabled=false;switchTab('cover');
-      setS('&#10003; Cover letter ready — click Cover DOCX to download','ok');
-    }catch(e){setS('Error: '+e.message,'err');console.error(e);}
-  }
-  unlockBtns();
-}
-
-function showResume(d,jd){
-  document.getElementById('rPreview').textContent=buildPreviewText(d);
-  document.getElementById('rPreview').style.display='block';document.getElementById('rEmpty').style.display='none';
-  document.getElementById('rb').style.display='inline-flex';document.getElementById('dlR').disabled=false;switchTab('resume');
-  renderATS(computeATS(d,jd||''),d);document.getElementById('ab').style.display='inline-flex';
-}
-
-// v29: the master resume, straight from the fact base. No API call, no AI.
-function loadMaster(){
-  var loc=document.getElementById('location').value.trim();
-  resumeData=masterResumeData(loc);
-  document.getElementById('company').value=document.getElementById('company').value||'';
-  showResume(resumeData,document.getElementById('jd').value.trim());
-  setS('&#10003; Master resume loaded from the verified fact base. Click Resume DOCX to download.','ok');
-}
-
-function eduLeft(e,showGpa){return e.school+'  |  '+e.degree+((showGpa&&e.gpa)?', GPA: '+e.gpa:'');}
-function showUscGpa(){var el=document.getElementById('showUscGpa');return el?el.checked:false;}
-function showBtechGpa(){var el=document.getElementById('showBtechGpa');return el?el.checked:true;}
-
-function buildPreviewText(d){
-  var lines=[];
-  lines.push('DHRUVIN JHAVERI');
-  lines.push(d.loc+'  |  '+CANDIDATE.phone+'  |  '+CANDIDATE.email);
-  lines.push(CANDIDATE.linkedin+'  |  '+CANDIDATE.github);
-  lines.push('');lines.push('EDUCATION');
-  lines.push(eduLeft(CANDIDATE.edu[0],showUscGpa())+'  |  '+CANDIDATE.edu[0].date);
-  lines.push('Relevant Coursework: '+d.coursework);
-  lines.push(eduLeft(CANDIDATE.edu[1],showBtechGpa())+'  |  '+CANDIDATE.edu[1].date);
-  lines.push('');lines.push('TECHNICAL SKILLS');
-  lines.push('Languages: '+d.skillLang);lines.push('Frameworks & Libraries: '+d.skillFw);lines.push('Databases, Cloud & Tools: '+d.skillDb);
-  lines.push('');lines.push('EXPERIENCE');
-  CANDIDATE.experiences.forEach(function(e,i){lines.push(e.title+' | '+e.company+' | '+e.date);lines.push('Tech: '+e.tech);d.expBullets[i].forEach(function(b){lines.push('• '+b);});lines.push('');});
-  lines.push('PROJECTS');
-  [d.proj1,d.proj2].forEach(function(p){var pr=CANDIDATE.projects[p.key];lines.push(pr.name+(pr.url?'    '+pr.url:''));lines.push('Tech: '+pr.stack);p.bullets.forEach(function(b){lines.push('• '+b);});lines.push('');});
-  lines.push('PUBLICATION');
-  lines.push(CANDIDATE.pub.venue+' Paper  |  Co-author    '+CANDIDATE.pub.url);
-  lines.push('"'+CANDIDATE.pub.title+'"');
-  lines.push('\u2022 '+CANDIDATE.pub.desc);
-  lines.push('');lines.push('AWARDS & LEADERSHIP');
-  awardsFor(d).forEach(function(a){lines.push(a.title+'  |  '+a.desc);});
-  return lines.join('\n');
-}
-function awardsFor(d){return CANDIDATE.awards.filter(function(a){return !(a.skipIfProject&&(d.proj1.key===a.skipIfProject||d.proj2.key===a.skipIfProject));});}
-
-// ═══════════════════════════════════════════════════════════
-// DOCX BUILDER (v29: single column, no tables, real hyperlinks)
-// ═══════════════════════════════════════════════════════════
-function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-
-var F='<w:rFonts w:ascii="Calibri" w:cs="Calibri" w:eastAsia="Calibri" w:hAnsi="Calibri"/>';
-function mkR(t,o){o=o||{};var sz=o.sz||20;var rp=F+(o.b?'<w:b/><w:bCs/>':'')+(o.i?'<w:i/><w:iCs/>':'')+(o.c?'<w:color w:val="'+o.c+'"/>':'')+'<w:sz w:val="'+sz+'"/><w:szCs w:val="'+sz+'"/>'+(o.u?'<w:u w:val="single"/>':'');return '<w:r><w:rPr>'+rp+'</w:rPr><w:t xml:space="preserve">'+esc(t)+'</w:t></w:r>';}
-
-var DOC_LINKS=[];
-function mkLink(text,url,o){
-  if(!url)return mkR(text,o);
-  if(!/^(https?:|mailto:)/.test(url))url='https://'+url;
-  var id='rIdL'+(DOC_LINKS.length+1);DOC_LINKS.push({id:id,url:url});
-  o=o||{};o.c=o.c||'1f3864';
-  return '<w:hyperlink r:id="'+id+'" w:history="1">'+mkR(text,o)+'</w:hyperlink>';
-}
-
-function sp(b,a,l){l=l||240;return '<w:spacing w:after="'+a+'" w:before="'+b+'" w:line="'+l+'" w:lineRule="auto"/>';}
-var RT='<w:tabs><w:tab w:val="right" w:pos="10800"/></w:tabs>';
-
-function pN(t){return '<w:p><w:pPr>'+sp(0,28)+'<w:jc w:val="center"/></w:pPr>'+mkR(t,{b:true,sz:26})+'</w:p>';}
-function pContact(loc){
-  var sep=mkR('   |   ',{sz:19,c:'888888'});
-  var l1='<w:p><w:pPr>'+sp(0,10)+'<w:jc w:val="center"/></w:pPr>'
-    +mkR(loc,{sz:19})+sep+mkR(CANDIDATE.phone,{sz:19})+sep
-    +mkLink(CANDIDATE.email,'mailto:'+CANDIDATE.email,{sz:19,c:'000000'})+'</w:p>';
-  var l2='<w:p><w:pPr>'+sp(0,70)+'<w:jc w:val="center"/></w:pPr>'
-    +mkLink(CANDIDATE.linkedin,CANDIDATE.linkedin,{sz:19,u:true})+sep
-    +mkLink(CANDIDATE.github,CANDIDATE.github,{sz:19,u:true})+'</w:p>';
-  return l1+l2;
-}
-function pS(t){return '<w:p><w:pPr><w:keepNext/><w:pBdr><w:bottom w:val="single" w:color="1f3864" w:sz="6" w:space="1"/></w:pBdr>'+sp(80,24)+'</w:pPr>'+mkR(t,{b:true,sz:21,c:'1f3864'})+'</w:p>';}
-function pE(l,d){return '<w:p><w:pPr>'+RT+sp(0,18)+'</w:pPr>'+mkR(l,{b:true})+mkR('\t'+d,{})+'</w:p>';}
-function pCr(t){return '<w:p><w:pPr>'+sp(0,28)+'</w:pPr>'+mkR('Relevant Coursework: ',{b:true})+mkR(t||'',{})+'</w:p>';}
-function pSk(l,v){return '<w:p><w:pPr>'+sp(0,18)+'</w:pPr>'+mkR(l+': ',{b:true})+mkR(v||'',{})+'</w:p>';}
-function pXH(ti,co,dt){return '<w:p><w:pPr><w:keepNext/>'+RT+sp(48,14)+'</w:pPr>'+mkR(ti,{b:true})+mkR('  |  '+co,{})+mkR('\t'+dt,{b:true})+'</w:p>';}
-function pT(t){return '<w:p><w:pPr><w:keepNext/>'+sp(0,8)+'</w:pPr>'+mkR('Tech: '+t,{i:true,sz:18,c:'444444'})+'</w:p>';}
-function pB(t){return '<w:p><w:pPr><w:pStyle w:val="ListParagraph"/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr>'+sp(0,20)+'</w:pPr>'+mkR(t,{})+'</w:p>';}
-function pPH(n,s,url){
-  return '<w:p><w:pPr><w:keepNext/>'+RT+sp(52,14)+'</w:pPr>'+mkR(n,{b:true})
-    +(url?mkR('\t',{})+mkLink(url,url,{sz:18,u:true}):'')+'</w:p>'
-    +pT(s);
-}
-function pAw(b,rest){return '<w:p><w:pPr><w:pStyle w:val="ListParagraph"/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr>'+sp(0,20)+'</w:pPr>'+mkR(b,{b:true})+mkR('  |  '+rest,{})+'</w:p>';}
-function pPub(){
-  var p=CANDIDATE.pub;
-  return '<w:p><w:pPr><w:keepNext/>'+RT+sp(40,14)+'</w:pPr>'+mkR(p.venue+' Paper',{b:true})+mkR('  |  Co-author',{})
-    +mkR('\t',{})+mkLink(p.url,p.url,{sz:18,u:true})+'</w:p>'
-    +'<w:p><w:pPr><w:keepNext/>'+sp(0,8)+'</w:pPr>'+mkR('\u201c'+p.title+'\u201d',{i:true,sz:19,c:'444444'})+'</w:p>'
-    +pB(p.desc);
-}
-function buildDocXML(d){
-  DOC_LINKS=[];
-  var NS='xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" '
-       +'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
-       +'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
-       +'xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" '
-       +'mc:Ignorable="w14"';
-  var p=[];
-  p.push('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>');
-  p.push('<w:document '+NS+'><w:body>');
-  p.push(pN(CANDIDATE.name));
-  p.push(pContact(d.loc));
-  p.push(pS('EDUCATION'));
-  p.push(pE(eduLeft(CANDIDATE.edu[0],showUscGpa()),CANDIDATE.edu[0].date));
-  p.push(pCr(d.coursework));
-  p.push(pE(eduLeft(CANDIDATE.edu[1],showBtechGpa()),CANDIDATE.edu[1].date));
-  p.push(pS('TECHNICAL SKILLS'));
-  p.push(pSk('Languages',d.skillLang));p.push(pSk('Frameworks & Libraries',d.skillFw));p.push(pSk('Databases, Cloud & Tools',d.skillDb));
-  p.push(pS('EXPERIENCE'));
-  CANDIDATE.experiences.forEach(function(e,i){p.push(pXH(e.title,e.company,e.date));p.push(pT(e.tech));d.expBullets[i].forEach(function(b){p.push(pB(b));});});
-  p.push(pS('PROJECTS'));
-  [d.proj1,d.proj2].forEach(function(pr){var proj=CANDIDATE.projects[pr.key];p.push(pPH(proj.name,proj.stack,proj.url));pr.bullets.forEach(function(b){p.push(pB(b));});});
-  p.push(pS('PUBLICATION'));
-  p.push(pPub());
-  p.push(pS('AWARDS & LEADERSHIP'));
-  awardsFor(d).forEach(function(a){p.push(pAw(a.title,a.desc));});
-  p.push('<w:sectPr>'
-    +'<w:pgSz w:w="12240" w:h="15840"/>'
-    +'<w:pgMar w:top="432" w:right="720" w:bottom="432" w:left="720" w:header="360" w:footer="360" w:gutter="0"/>'
-    +'</w:sectPr>');
-  p.push('</w:body></w:document>');
-  return p.join('');
-}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 
 function buildDocxZip(docXML,links){
   links=links||[];
@@ -1420,16 +584,6 @@ async function makeDOCX(docXML,filename,links){
   var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},200);
 }
 
-async function downloadResume(){
-  if(!resumeData)return;
-  setS('<span class="spin"></span>&nbsp; Building DOCX...','info');
-  try{
-    var xml=buildDocXML(resumeData);
-    var co=document.getElementById('company').value.trim()||'Master';
-    await makeDOCX(xml,'Dhruvin_Jhaveri_Resume_'+co.replace(/\s+/g,'_')+'.docx',DOC_LINKS);
-    logEntry('resume');setS('&#10003; Resume DOCX downloaded \u2014 logged to Tracker','ok');
-  }catch(e){setS('DOCX error: '+e.message,'err');console.error(e);}
-}
 
 async function downloadCover(){
   if(!coverText)return;
@@ -1438,9 +592,9 @@ async function downloadCover(){
     var F2='<w:rFonts w:ascii="Calibri" w:cs="Calibri" w:hAnsi="Calibri"/>';
     function rn(t,o){o=o||{};var sz=o.sz||22;var rp=F2+(o.b?'<w:b/><w:bCs/>':'')+(o.c?'<w:color w:val="'+o.c+'"/>':'')+'<w:sz w:val="'+sz+'"/><w:szCs w:val="'+sz+'"/>';return '<w:r><w:rPr>'+rp+'</w:rPr><w:t xml:space="preserve">'+esc(t)+'</w:t></w:r>';}
     function sp2(b,a,l){l=l||276;return '<w:spacing w:after="'+a+'" w:before="'+b+'" w:line="'+l+'" w:lineRule="auto"/>';}
-    var loc=document.getElementById('location').value.trim()||'New York, NY';
+    var loc=document.getElementById('location').value.trim()||RF.data.contact.location;
     var co=document.getElementById('company').value.trim()||'Company';
-    var header='<w:p><w:pPr>'+sp2(0,40)+'<w:jc w:val="center"/></w:pPr>'+rn('DHRUVIN JHAVERI',{b:true,sz:28})+'</w:p>'+'<w:p><w:pPr>'+sp2(0,200)+'<w:jc w:val="center"/></w:pPr>'+rn(loc+'  |  (602) 793-6561  |  '+CANDIDATE.email+'  |  '+CANDIDATE.linkedin,{sz:19,c:'444444'})+'</w:p>';
+    var header='<w:p><w:pPr>'+sp2(0,40)+'<w:jc w:val="center"/></w:pPr>'+rn('DHRUVIN JHAVERI',{b:true,sz:28})+'</w:p>'+'<w:p><w:pPr>'+sp2(0,200)+'<w:jc w:val="center"/></w:pPr>'+rn(loc+'  |  '+RF.data.contact.phone+'  |  '+RF.data.contact.email+'  |  '+RF.data.contact.linkedin,{sz:19,c:'444444'})+'</w:p>';
     var lines=coverText.split('\n');
     var body=lines.map(function(line){
       var t=line.trim();
@@ -1456,13 +610,14 @@ async function downloadCover(){
   }catch(e){setS('DOCX error: '+e.message,'err');console.error(e);}
 }
 
+
 // ═══════════════════════════════════════════════════════════
 // TRACKER
 // ═══════════════════════════════════════════════════════════
 var TRACKER_KEY='br_tracker_v1';
 function loadLog(){try{var raw=localStorage.getItem(TRACKER_KEY);return raw?JSON.parse(raw):[];}catch(e){return[];}}
 function saveLog(log){try{localStorage.setItem(TRACKER_KEY,JSON.stringify(log));}catch(e){}}
-function logEntry(type){var co=document.getElementById('company').value.trim()||'Unknown';var title=document.getElementById('jobTitle').value.trim()||'Role';var track=selectedTrack||'n/a';var now=new Date();var date=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');var log=loadLog();log.push({id:Date.now(),date:date,company:co,title:title,track:track,type:type});saveLog(log);updateTrackerBadge(log);}
+function logEntry(type){var co=document.getElementById('company').value.trim()||'Unknown';var title=document.getElementById('jobTitle').value.trim()||'Role';var track=(RF_FINAL&&RF_FINAL.doc.rid)||'n/a';var now=new Date();var date=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');var log=loadLog();log.push({id:Date.now(),date:date,company:co,title:title,track:track,type:type});saveLog(log);updateTrackerBadge(log);}
 function updateTrackerBadge(log){var tb=document.getElementById('tb');if(!tb)return;if(!log)log=loadLog();if(log.length>0){tb.style.display='inline-flex';tb.textContent=log.length;}}
 function renderTracker(){
   var log=loadLog();var empty=document.getElementById('trackerEmpty');var table=document.getElementById('trackerTable');var tbody=document.getElementById('trackerBody');
@@ -1482,7 +637,984 @@ function exportCSV(){
   var blob=new Blob([csv],{type:'text/csv'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download='BilloRani_Tracker.csv';document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},200);
   setS('&#10003; CSV exported \u2014 paste into Google Sheets','ok');
 }
-document.addEventListener('DOMContentLoaded',function(){updateTrackerBadge();});
+
+
+</script>
+<script>
+'use strict';
+// ═══════════════════════════════════════════════════════════
+// RESUMEFORGE v33: evidence-constrained tailoring on your approved R1–R4.
+// The model proposes. Code classifies every change as EXACT, REWRITE or BLOCKED.
+// You approve rewrites one by one. All exports go through one final validator.
+// Lexical checks reduce risk; they do not guarantee factual accuracy.
+// ═══════════════════════════════════════════════════════════
+var RF_VERSION = 'v33', RF_RULES_VERSION = 'rules-4', RF_VALIDATOR_VERSION = 'val-4', RF_MODEL = 'claude-sonnet-4-6';
+var RF_DATA_KEY = 'rf_data_import_v1', RF_CACHE_KEY = 'rf_tailor_cache_v2';
+var RF_DEFAULT_DATA = {"format": "resumeforge-import/1", "content_version": "2026-12-08.2", "contact": {"name": "DHRUVIN JHAVERI", "location": "Los Angeles, CA", "phone": "(602) 793-6561", "email": "djhaveri99@gmail.com", "linkedin": "https://www.linkedin.com/in/dhruvinjhaveri", "github": "https://github.com/Dhruvin255"}, "roles": {"aws": {"company": "Amazon Web Services", "title": "SDE Intern, Redshift Serverless", "dates": "May – Aug 2025"}, "imarticus": {"company": "Imarticus Learning", "title": "Product Enablement Intern", "dates": "Jan – May 2024"}, "paypoint": {"company": "PayPoint India", "title": "Data Analyst Intern", "dates": "Apr – Jul 2023"}}, "projects": {"bwtree": {"name": "Bw-Tree"}, "layercodec": {"name": "Layer Codec"}, "resumeforge": {"name": "ResumeForge"}, "toxic": {"name": "Toxic Comment Classification"}}, "education": {"usc": {"school": "University of Southern California", "degree": "M.S. Computer Science", "date": "Dec 2026"}, "nmims": {"school": "NMIMS University", "degree": "B.Tech. Computer Engineering, GPA: 3.61/4.0", "date": "May 2024"}}, "bases": {"R1": {"label": "Systems and Infrastructure", "status": "APPROVED", "source": "Dhruvin_Jhaveri_R1_Systems.docx", "sections": [{"type": "experience", "heading": "EXPERIENCE", "entries": [{"key": "aws", "bullets": ["Extended the C++ autoscaling engine to adjust Redshift Serverless compute capacity based on query latency targets.", "Designed configurable scaling thresholds so engineers could tune resizing behavior without changing source code.", "Persisted workload history to Amazon S3 to inform scaling decisions using past query behavior."]}, {"key": "imarticus", "bullets": ["Automated telephony data collection with Python and Selenium, reducing manual processing time by 90%."]}, {"key": "paypoint", "bullets": ["Developed a Node.js REST API to serve model predictions and tested backend functionality on AWS EC2."]}]}, {"type": "projects", "heading": "ENGINEERING PROJECTS", "entries": [{"key": "bwtree", "header": "Bw-Tree | Concurrent Database Index", "date": "2026", "bullets": ["Implemented a latch-free C++ index using atomic compare-and-swap delta updates and epoch-based memory reclamation.", "Integrated the index into PostgreSQL 16 through its native index access method interface and IndexAmRoutine callbacks.", "Developed SQL correctness checks, multithreaded stress tests and YCSB-style workload benchmarks; used ThreadSanitizer to investigate races."]}, {"key": "layercodec", "header": "Layer Codec | Concurrent Video Processing", "date": "2026", "bullets": ["Designed a Java 21 video codec with a self-contained binary format and three selectable compression modes.", "Built a bounded-memory parallel decoder with ordered frame delivery, frame caching and real-time HD playback.", "Validated the codec and player with 234 JUnit tests, including serial/parallel decoding equivalence and reference-frame consistency."]}, {"key": "resumeforge", "header": "ResumeForge | LLM-Powered Application Tool", "date": "", "bullets": ["Built a JavaScript application using the Anthropic API to generate tailored resumes, cover letters and outreach messages.", "Implemented numerical claim validation against source evidence, DOCX export and application tracking."]}]}, {"type": "education", "heading": "EDUCATION", "entries": [{"key": "usc", "coursework": ["Database Systems", "Analysis of Algorithms", "Modern Data Management and Processing"]}, {"key": "nmims"}]}, {"type": "lines", "heading": "RESEARCH & LEADERSHIP", "lines": ["IEEE ICISAA 2024: Co-authored research evaluating BERT, GRU and LSTM for toxic comment classification.", "Study Australia Entrepreneurship Challenge: Runner-up | GDSC: Competitive coding leadership."]}, {"type": "skills", "heading": "TECHNICAL SKILLS", "line": "C++, Java, Python, SQL | PostgreSQL, AWS, Linux, Git, JUnit"}]}, "R2": {"label": "General SWE and Backend", "status": "APPROVED", "source": "Dhruvin_Jhaveri_R2_SWE.pdf (text extraction)", "sections": [{"type": "experience", "heading": "EXPERIENCE", "entries": [{"key": "aws", "bullets": ["Extended the C++ autoscaling engine to adjust cloud database compute capacity based on query latency targets.", "Designed configurable scaling thresholds so engineers could tune resizing behavior without changing source code.", "Persisted workload history to Amazon S3 to inform scaling decisions using past query behavior."]}, {"key": "imarticus", "bullets": ["Developed a BERT and spaCy NLP pipeline to evaluate IVR call transcripts for service quality and compliance.", "Automated telephony data collection with Python and Selenium, reducing manual processing time by 90%."]}, {"key": "paypoint", "bullets": ["Built an XGBoost credit-risk model using recursive feature elimination and GridSearchCV hyperparameter tuning.", "Developed a Node.js REST API to serve model predictions, tested the backend on AWS EC2 and built lending-risk dashboards."]}]}, {"type": "projects", "heading": "ENGINEERING PROJECTS", "entries": [{"key": "bwtree", "header": "Bw-Tree | Concurrent Database Index", "date": "2026", "bullets": ["Implemented a latch-free C++ index using atomic compare-and-swap delta updates and epoch-based memory reclamation.", "Integrated the index into PostgreSQL 16 as a native access method; evaluated correctness with SQL reference results, multithreaded stress tests and benchmarks."]}, {"key": "layercodec", "header": "Layer Codec | Motion-Adaptive Video Compression", "date": "2026", "bullets": ["Designed a Java 21 video codec with a custom binary format, motion-based segmentation and independently configurable foreground and background compression.", "Built a bounded-memory parallel decoder with ordered frame delivery and real-time HD playback.", "Validated the codec and player with 234 JUnit tests, including serial/parallel decoding equivalence and malformed-file rejection."]}, {"key": "resumeforge", "header": "ResumeForge | LLM-Powered Application Tool", "date": "", "bullets": ["Built a JavaScript application using the Anthropic API to generate tailored resumes, cover letters and outreach messages.", "Implemented numerical claim validation against source evidence, DOCX export and application tracking."]}]}, {"type": "education", "heading": "EDUCATION", "entries": [{"key": "usc", "coursework": ["Database Systems", "Analysis of Algorithms", "Web Technologies", "Modern Data Management and Processing"]}, {"key": "nmims"}]}, {"type": "lines", "heading": "RESEARCH & LEADERSHIP", "lines": ["IEEE ICISAA 2024: Co-authored research evaluating BERT, GRU and LSTM for toxic comment classification.", "Study Australia Entrepreneurship Challenge: Runner-up | GDSC: Competitive coding leadership."]}, {"type": "skills", "heading": "TECHNICAL SKILLS", "line": "C++, Java, Python, SQL, JavaScript | AWS, PostgreSQL, Node.js, MongoDB, Git, Linux, LLM APIs"}]}, "R3": {"label": "Multimedia and Algorithms", "status": "APPROVED", "source": "Dhruvin_Jhaveri_R3_Multimedia.docx", "sections": [{"type": "experience", "heading": "EXPERIENCE", "entries": [{"key": "aws", "bullets": ["Extended the C++ autoscaling engine to adjust Redshift Serverless compute capacity based on query latency targets.", "Designed configurable scaling thresholds so engineers could tune resizing behavior without changing source code."]}, {"key": "imarticus", "bullets": ["Automated telephony data collection with Python and Selenium, reducing manual processing time by 90%."]}, {"key": "paypoint", "bullets": ["Developed a Node.js REST API to serve model predictions and tested backend functionality on AWS EC2."]}]}, {"type": "projects", "heading": "ENGINEERING PROJECTS", "entries": [{"key": "layercodec", "header": "Layer Codec | Motion-Adaptive Video Compression", "date": "2026", "bullets": ["Designed a Java 21 codec with a custom binary format, 8×8 DCT and independently configurable foreground and background quantization.", "Separated camera motion from independent object motion using hierarchical block matching, RANSAC homography, region growing and temporal voting.", "Implemented run-length coding and motion-compensated prediction; the latter reduced file size by 36–51% versus baseline within 0.3 dB PSNR across four test clips.", "Built a bounded-memory parallel decoder with ordered frame delivery and real-time HD playback.", "Validated the codec and player with 234 JUnit tests; rejected experimental prediction and segmentation strategies when benchmarks exposed regressions."]}, {"key": "bwtree", "header": "Bw-Tree | Concurrent Database Index", "date": "2026", "bullets": ["Implemented a latch-free C++ index using atomic compare-and-swap delta updates and epoch-based memory reclamation.", "Developed SQL correctness checks, multithreaded stress tests and YCSB-style workload benchmarks; used ThreadSanitizer to investigate races."]}, {"key": "resumeforge", "header": "ResumeForge | LLM-Powered Application Tool", "date": "", "bullets": ["Integrated the Anthropic API with numerical claim validation and document export."]}]}, {"type": "education", "heading": "EDUCATION", "entries": [{"key": "usc", "coursework": ["Multimedia Systems Design", "Analysis of Algorithms", "Database Systems", "Foundations of Artificial Intelligence"]}, {"key": "nmims"}]}, {"type": "lines", "heading": "RESEARCH & LEADERSHIP", "lines": ["IEEE ICISAA 2024: Co-authored research evaluating BERT, GRU and LSTM for toxic comment classification.", "Study Australia Entrepreneurship Challenge: Runner-up | GDSC: Competitive coding leadership."]}, {"type": "skills", "heading": "TECHNICAL SKILLS", "line": "Java, C++, Python, SQL | FFmpeg, Gradle, JUnit, Linux, Git, OpenCV"}]}, "R4": {"label": "Applied AI and Data", "status": "APPROVED", "source": "Dhruvin_Jhaveri_R4_AI_Data.docx", "sections": [{"type": "experience", "heading": "EXPERIENCE", "entries": [{"key": "aws", "bullets": ["Extended the C++ autoscaling engine to adjust Redshift Serverless compute capacity based on query latency targets.", "Persisted workload history to Amazon S3 to inform scaling decisions using past query behavior."]}, {"key": "imarticus", "bullets": ["Developed a BERT and spaCy NLP pipeline to evaluate IVR call transcripts for service quality and compliance.", "Automated telephony data collection with Python and Selenium, reducing manual processing time by 90%.", "Developed Node.js API functionality and MongoDB-backed reporting workflows."]}, {"key": "paypoint", "bullets": ["Built an XGBoost credit-risk model using recursive feature elimination and GridSearchCV hyperparameter tuning.", "Developed a Node.js REST API to serve model predictions and tested backend functionality on AWS EC2.", "Built analytical dashboards to monitor lending and risk metrics."]}]}, {"type": "projects", "heading": "ENGINEERING PROJECTS", "entries": [{"key": "toxic", "header": "Toxic Comment Classification | IEEE ICISAA 2024", "date": "2024", "bullets": ["Co-authored research comparing BERT, GRU and LSTM architectures for toxic comment classification.", "Evaluated multi-label text classification using accuracy and F1 score."]}, {"key": "resumeforge", "header": "ResumeForge | LLM-Powered Application Tool", "date": "", "bullets": ["Built a JavaScript application using the Anthropic API to generate tailored resumes, cover letters and outreach messages.", "Implemented numerical claim validation against source evidence, DOCX export and application tracking."]}, {"key": "layercodec", "header": "Layer Codec | Motion-Adaptive Video Compression", "date": "2026", "bullets": ["Implemented motion-based foreground segmentation with hierarchical block matching, RANSAC homography and temporal voting without pretrained detectors.", "Built a parallel Java decoder and validated the codec and player with 234 JUnit tests."]}]}, {"type": "education", "heading": "EDUCATION", "entries": [{"key": "usc", "coursework": ["Foundations of Artificial Intelligence", "Information Retrieval and Web Search", "Database Systems"]}, {"key": "nmims"}]}, {"type": "lines", "heading": "RECOGNITION & LEADERSHIP", "lines": ["Study Australia Entrepreneurship Challenge: Runner-up | GDSC: Competitive coding leadership."]}, {"type": "skills", "heading": "TECHNICAL SKILLS", "line": "Python, SQL, Java, C++ | BERT, XGBoost, scikit-learn, PyTorch, AWS, Node.js, MongoDB, LLM APIs"}]}}, "alternatives": [], "evidence": [{"id": "E-IMA-V1", "entry": "imarticus", "status": "VERIFIED", "text": "Automated telephony data collection, reducing manual processing time by approximately 90%.", "bases": [], "source": "Career HQ approved metric"}, {"id": "E-LCD-V1", "entry": "layercodec", "status": "VERIFIED", "text": "Validated the codec and player with 234 automated JUnit tests.", "bases": [], "source": "Career HQ approved metric"}, {"id": "E-LCD-V2", "entry": "layercodec", "status": "VERIFIED", "text": "Motion-compensated prediction produced 36–51% smaller encoded files than the codec's own baseline across four test clips.", "bases": [], "source": "Career HQ approved metric"}, {"id": "E-LCD-V3", "entry": "layercodec", "status": "VERIFIED", "text": "Motion-compensated prediction kept PSNR within 0.3 dB of baseline.", "bases": [], "source": "Career HQ approved metric"}, {"id": "E-BWT-V1", "entry": "bwtree", "status": "VERIFIED", "text": "The Bw-Tree index passed 14/14 correctness tests.", "bases": [], "source": "Candidate-supplied, Career HQ approved"}, {"id": "E-AWS-H1", "entry": "aws", "status": "CONFLICT", "text": "35% more stable query performance across benchmark workloads.", "bases": [], "note": "Candidate later said he remembers no specific AWS metrics."}, {"id": "E-IMA-H1", "entry": "imarticus", "status": "UNVERIFIED", "text": "BERT model at 92% accuracy on 5,000+ monthly IVR transcripts.", "bases": [], "note": "Blocked pending confirmation."}, {"id": "E-PAY-H1", "entry": "paypoint", "status": "UNVERIFIED", "text": "XGBoost credit-risk model at 94% validation accuracy.", "bases": [], "note": "Blocked pending confirmation."}, {"id": "E-PAY-H2", "entry": "paypoint", "status": "UNVERIFIED", "text": "Node.js API deployed on AWS EC2 scoring 1,000+ loan applications daily for the business.", "bases": [], "note": "Keep 'tested on AWS EC2' until deployment and business usage are confirmed."}, {"id": "E-BWT-H1", "entry": "bwtree", "status": "UNVERIFIED", "text": "p99 latency about 9µs versus 37µs for a sharded hash map at 16 threads, write-heavy.", "bases": [], "note": "Blocked pending confirmation."}, {"id": "E-BWT-H2", "entry": "bwtree", "status": "UNVERIFIED", "text": "Threads update nodes through 8 compare-and-swap points.", "bases": [], "note": "Not yet ruled on by Career HQ."}, {"id": "E-TOX-H1", "entry": "toxic", "status": "UNVERIFIED", "text": "IEEE ICISAA 2024 paper reported an F1 score of 0.91.", "bases": [], "note": "Blocked pending confirmation."}, {"id": "E-LDR-H1", "entry": "leadership", "status": "UNVERIFIED", "text": "Study Australia Entrepreneurship Challenge: 2nd place, AUD 4,000 prize.", "bases": [], "note": "Award amount blocked pending confirmation."}, {"id": "E-LDR-H2", "entry": "leadership", "status": "UNVERIFIED", "text": "GDSC: grew the competitive coding department to 200+ members and mentored 45+ students.", "bases": [], "note": "Blocked pending confirmation."}, {"id": "E-AWS-H2", "entry": "aws", "status": "UNVERIFIED", "text": "p99 latency cut 23% by tuning lock-free ring buffers; CI/CD across 12 nodes at 99.8% uptime.", "bases": [], "note": "Old resume claim; never confirmed."}, {"id": "E-PAY-H3", "entry": "paypoint", "status": "UNVERIFIED", "text": "Loan default rate cut 18%, 12 KPIs, 500k+ records daily ETL.", "bases": [], "note": "Old resume claim; never confirmed."}, {"id": "E-OLD-H1", "entry": "legacy", "status": "UNVERIFIED", "text": "PharmaChain and Full-Stack Artist Search projects.", "bases": [], "note": "Not in any approved resume; details unconfirmed."}], "confirmed": [{"fact": "Imarticus Learning dates", "value": "Jan 2024 to May 2024 (supersedes all April 2024 references)"}, {"fact": "PayPoint EC2 wording", "value": "tested on AWS EC2 (no production deployment inferred)"}, {"fact": "Default location", "value": "Los Angeles, CA"}]};
+
+// ─── utilities ───
+function rfEsc(s){ return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function rfWords(t){ return String(t || '').trim().split(/\s+/).filter(Boolean).length; }
+function rfNums(t){ return (String(t || '').match(/\d+(?:[.,]\d+)*/g) || []).map(function(n){ return n.replace(/,/g, ''); }); }
+function rfFnv(s){ var h = 2166136261; for(var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); }
+function rfClone(o){ return JSON.parse(JSON.stringify(o)); }
+function rfStr(v){ return typeof v === 'string' ? v.trim() : ''; }
+function rfArr(v){ return Array.isArray(v) ? v : []; }
+function rfStrArr(v){ return rfArr(v).filter(function(x){ return typeof x === 'string'; }).map(function(x){ return x.trim(); }).filter(Boolean); }
+var RF_STOP = {}; 'a an the and or of to for in on at by with from into using use used via as so that this these those its it their them his her was were be been is are has have had not no can could would should will also than then over under per across within without based both each such which while where when who whom whose'.split(' ').forEach(function(w){ RF_STOP[w] = 1; });
+function rfStem(w){ w = w.toLowerCase().replace(/[^a-z0-9+#]/g, ''); return w.replace(/(ations?|ings?|edly|ed|es|s|e|ly)$/, '').slice(0, 7); }
+function rfTokens(t){ return String(t || '').toLowerCase().match(/[a-z][a-z0-9+#\-]*/g) || []; }
+
+// ─── data: import, index, versions ───
+var RF = { data:null, idx:null, version:'' };
+function rfLoadData(){
+  var stored = null;
+  try{ stored = JSON.parse(localStorage.getItem(RF_DATA_KEY) || 'null'); }catch(e){ stored = null; }
+  rfSetData(stored && stored.format === 'resumeforge-import/1' ? stored : rfClone(RF_DEFAULT_DATA));
+}
+function rfSetData(d){ RF.data = d; RF.idx = rfBuildIndex(d); RF.version = rfFnv(JSON.stringify(d)); }
+
+var RF_PFX = { aws:'AWS', imarticus:'IMA', paypoint:'PAY', bwtree:'BWT', layercodec:'LCD', resumeforge:'RFG', toxic:'TOX', usc:'USC', nmims:'NMI' };
+function rfPfx(k){ return RF_PFX[k] || k.replace(/[^a-z]/gi, '').slice(0, 3).toUpperCase(); }
+
+function rfBuildIndex(d){
+  var ix = { bullets:{}, byText:{}, evidence:{}, variants:{}, skills:{}, courses:{}, bases:{}, entryKind:{} };
+  var counters = {};
+  function addBullet(entry, text, src){
+    var k = entry + '\u0001' + text;
+    if(ix.byText[k]){ var b0 = ix.bullets[ix.byText[k]]; if(b0.sources.indexOf(src) < 0) b0.sources.push(src); return b0.id; }
+    counters[entry] = (counters[entry] || 0) + 1;
+    var id = 'B-' + rfPfx(entry) + '-' + counters[entry], eid = 'E-' + rfPfx(entry) + '-' + counters[entry];
+    ix.bullets[id] = { id:id, entry:entry, text:text, sources:[src], evidence:eid };
+    ix.evidence[eid] = { id:eid, entry:entry, text:text, status:'VERIFIED', origin:'approved bullet ' + id, bullet:id, inclusion:ix.bullets[id].sources };
+    ix.byText[k] = id; return id;
+  }
+  Object.keys(d.roles || {}).forEach(function(k){ ix.entryKind[k] = 'role'; });
+  Object.keys(d.projects || {}).forEach(function(k){ ix.entryKind[k] = 'project'; });
+  Object.keys(d.bases || {}).forEach(function(rid){
+    var B = d.bases[rid], out = { id:rid, label:B.label || rid, status:B.status || 'DRAFT', source:B.source || '', available:!!(B.sections && B.sections.length), sections:[], version:rfFnv(JSON.stringify(B)) };
+    rfArr(B.sections).forEach(function(s){
+      var S = { type:s.type, heading:s.heading };
+      if(s.type === 'experience' || s.type === 'projects'){
+        S.entries = rfArr(s.entries).map(function(e){
+          var ids = rfArr(e.bullets).map(function(t){ return addBullet(e.key, t, rid); });
+          var ent = { key:e.key, header:e.header, date:e.date, bullets:ids };
+          if(s.type === 'projects'){
+            var vid = 'P-' + rfPfx(e.key) + '-' + rid;
+            ix.variants[vid] = { id:vid, key:e.key, header:e.header, date:e.date || '', bullets:ids.slice(), base:rid };
+          }
+          return ent;
+        });
+      } else if(s.type === 'education'){
+        S.entries = rfArr(s.entries).map(function(e){ rfArr(e.coursework).forEach(function(c){ ix.courses[c] = 1; }); return { key:e.key, coursework:rfArr(e.coursework).slice() }; });
+      } else if(s.type === 'skills'){
+        S.line = s.line || ''; rfSkillItems(S.line).forEach(function(it){ ix.skills[it.toLowerCase()] = it; });
+      } else { S.lines = rfArr(s.lines).slice(); }
+      out.sections.push(S);
+    });
+    ix.bases[rid] = out;
+  });
+  rfArr(d.alternatives).forEach(function(a){ if(a && a.entry && a.text) addBullet(a.entry, a.text, 'ALT'); });
+  // Verification (status) and editorial inclusion (bases) are separate: absence from a base is not falsity.
+  rfArr(d.evidence).concat(rfArr(d.unverified).map(function(u, i){ return { id:'E-OLD-U' + (i + 1), entry:'legacy', text:u.text, status:u.status || 'UNVERIFIED' }; })).forEach(function(e, i){
+    if(!e || !e.entry || !e.text) return;
+    var id = e.id || ('E-' + rfPfx(e.entry) + '-X' + (i + 1));
+    var st = String(e.status || 'VERIFIED').toUpperCase(); if(['VERIFIED','UNVERIFIED','CONFLICT'].indexOf(st) < 0) st = 'UNVERIFIED';
+    ix.evidence[id] = { id:id, entry:e.entry, text:e.text, status:st, origin:'imported evidence', inclusion:rfArr(e.bases), note:e.note || '', source:e.source || '' };
+  });
+  return ix;
+}
+function rfSkillItems(line){ return String(line || '').split(/[|,]/).map(function(s){ return s.trim(); }).filter(Boolean); }
+function rfVerified(id){ var e = RF.idx.evidence[id]; return !!(e && e.status === 'VERIFIED'); }
+function rfBaseUsable(rid){ var b = RF.idx.bases[rid]; return !!(b && b.available && b.status === 'APPROVED'); }
+var RF_BASE_LABELS = { R1:'Systems and Infrastructure', R2:'General SWE and Backend', R3:'Multimedia and Algorithms', R4:'Applied AI and Data' };
+
+// ─── document model (rendered resume) ───
+var RF_IID = 0;
+function rfInst(bulletId, changeId, text, evidence, cls){ return { iid:'I-' + (++RF_IID), bulletId:bulletId || null, changeId:changeId || null, text:text, evidence:evidence || [], cls:cls }; }
+function rfDocFromBase(rid){
+  var B = RF.idx.bases[rid], d = RF.data;
+  var doc = { rid:rid, baseVersion:B.version, sections:[] };
+  B.sections.forEach(function(s){
+    var S = { type:s.type, heading:s.heading };
+    if(s.type === 'experience'){
+      S.entries = s.entries.map(function(e){ var r = d.roles[e.key]; return { key:e.key, header:r.company + ' | ' + r.title, date:r.dates, items:e.bullets.map(function(id){ var b = RF.idx.bullets[id]; return rfInst(id, null, b.text, [b.evidence], 'EXACT'); }) }; });
+    } else if(s.type === 'projects'){
+      S.entries = s.entries.map(function(e){ return { key:e.key, header:e.header, date:e.date || '', items:e.bullets.map(function(id){ var b = RF.idx.bullets[id]; return rfInst(id, null, b.text, [b.evidence], 'EXACT'); }) }; });
+    } else if(s.type === 'education'){
+      S.entries = s.entries.map(function(e){ var x = d.education[e.key]; return { key:e.key, header:x.school + ' | ' + x.degree, date:x.date, coursework:e.coursework.slice() }; });
+    } else if(s.type === 'skills'){ S.line = s.line; S.baseLine = s.line; }
+    else { S.lines = s.lines.slice(); }
+    doc.sections.push(S);
+  });
+  return doc;
+}
+function rfSection(doc, type){ return doc.sections.filter(function(s){ return s.type === type; })[0]; }
+function rfFindEntry(doc, key){
+  for(var i = 0; i < doc.sections.length; i++){ var s = doc.sections[i]; if(s.entries){ for(var j = 0; j < s.entries.length; j++){ if(s.entries[j].key === key && s.entries[j].items) return { section:s, entry:s.entries[j], index:j }; } } }
+  return null;
+}
+function rfFindItem(entry, ref){ for(var i = 0; i < entry.items.length; i++){ var it = entry.items[i]; if(it.changeId === ref || it.bulletId === ref) return i; } return -1; }
+function rfAllItems(doc){ var a = []; doc.sections.forEach(function(s){ (s.entries || []).forEach(function(e){ (e.items || []).forEach(function(it){ a.push({ entry:e.key, item:it }); }); }); }); return a; }
+
+// ─── tech detection ───
+var RF_TECH = {
+  'Python':['python'], 'Java':['java'], 'C++':['c++','cpp'], 'C#':['c#','csharp'], 'JavaScript':['javascript'], 'TypeScript':['typescript'],
+  'Go':['golang','Go'], 'Rust':['Rust'], 'Scala':['scala'], 'Ruby':['Ruby'], 'PHP':['php'], 'Swift':['Swift'], 'Kotlin':['kotlin'], 'SQL':['sql'],
+  'Node.js':['node.js','nodejs'], 'Express':['Express','express.js'], 'React':['React','react.js','reactjs'], 'Django':['django'], 'Flask':['flask'],
+  'FastAPI':['fastapi'], 'Spring Boot':['spring boot','spring framework'], 'GraphQL':['graphql'], 'gRPC':['grpc'], 'PyTorch':['pytorch'],
+  'TensorFlow':['tensorflow'], 'scikit-learn':['scikit-learn','sklearn'], 'XGBoost':['xgboost'], 'Hugging Face':['hugging face','huggingface'],
+  'BERT':['bert'], 'spaCy':['spacy'], 'LangChain':['langchain'], 'Pandas':['pandas'], 'NumPy':['numpy'], 'Spark':['spark','pyspark'], 'Hadoop':['hadoop'],
+  'Kafka':['kafka'], 'Airflow':['airflow'], 'dbt':['dbt'], 'Tableau':['tableau'], 'Power BI':['power bi','powerbi'], 'PostgreSQL':['postgresql','postgres'],
+  'MySQL':['mysql'], 'MongoDB':['mongodb'], 'Redis':['redis'], 'Cassandra':['cassandra'], 'DynamoDB':['dynamodb'], 'Elasticsearch':['elasticsearch'],
+  'BigQuery':['bigquery'], 'Snowflake':['snowflake'], 'Redshift':['redshift'], 'Databricks':['databricks'], 'AWS':['aws','amazon web services'],
+  'EC2':['ec2'], 'S3':['s3'], 'AWS Lambda':['aws lambda'], 'GCP':['gcp','google cloud'], 'Azure':['azure'], 'Docker':['docker'], 'Kubernetes':['kubernetes','k8s'],
+  'Terraform':['terraform'], 'Jenkins':['jenkins'], 'GitHub Actions':['github actions'], 'Selenium':['selenium'], 'JUnit':['junit'], 'pytest':['pytest'],
+  'Linux':['linux'], 'Android':['android'], 'iOS':['ios'], 'ThreadSanitizer':['threadsanitizer'], 'Git':['git'], 'FFmpeg':['ffmpeg'], 'OpenCV':['opencv'],
+  'Gradle':['gradle'], 'Anthropic API':['anthropic api'], 'Solidity':['solidity'], 'Ethereum':['ethereum']
+};
+function rfTechIn(text, name){
+  return RF_TECH[name].some(function(a){ var cs = a !== a.toLowerCase(); return new RegExp('(^|[^A-Za-z0-9+#.])' + rfEsc(a) + '(?=$|[^A-Za-z0-9+#])', cs ? '' : 'i').test(text); });
+}
+function rfTechFound(text){ return Object.keys(RF_TECH).filter(function(n){ return rfTechIn(text, n); }); }
+function rfVerifiedCorpus(){ return Object.keys(RF.idx.evidence).filter(rfVerified).map(function(id){ return RF.idx.evidence[id].text; }).join(' \n '); }
+
+// ─── text checks (shared by bullets, final revalidation and cover-letter claims) ───
+var RF_CLAIM_RULES = [
+  { re:/fault[- ]?toleran\w*/i, need:/\bfault[- ]?toleran/i, msg:'Fault tolerance is not in the cited evidence (scaling or autoscaling does not imply it).' },
+  { re:/\bhigh(?:ly)?[- ]availab\w*/i, need:/high(?:ly)?[- ]availab/i, msg:'High availability is not in the cited evidence.' },
+  { re:/\bunit[- ]?test\w*/i, need:/\bunit[- ]?test/i, msg:'"Unit tests" is not in the cited evidence. Do not relabel automated tests.' },
+  { re:/\bproduction\b|\bprod\b/i, need:/\bproduction\b/i, msg:'Production claim not in evidence. A tested or prototype system must not become production.' },
+  { re:/\bdeploy\w*/i, need:/\bdeploy/i, msg:'Deployment claim not in the cited evidence.' },
+  { re:/\bintern(?:ship)?s?\b/i, need:null, msg:'Titles and internships come only from the fixed header.' },
+  { re:/\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+(?:19|20)\d{2}\b/i, need:null, msg:'Dates belong to the fixed header, not to a bullet.' }
+];
+var RF_OWNERSHIP = ['architected','architect','designed','led','owned','operated','launched','managed','drove','pioneered','founded','spearheaded','headed','directed','oversaw','orchestrated'];
+var RF_OUTCOME = ['improved','increased','reduced','cut','boosted','accelerated','optimized','optimised','eliminated','prevented','saved','enhanced','achieved','doubled','tripled','halved','minimized','maximized','lowered','raised','grew','sped','scaled'];
+var RF_ABSOLUTE = ['eliminated','eliminating','guaranteed','guarantee','zero','every','always','never','fully','completely','entire','entirely'];
+var RF_SCOPE = ['query execution','execution engine','database engine','storage engine','query optimizer','throughput','transaction','hallucination','customers','users','millions','enterprise','mission-critical','at scale','large-scale','platform','end-to-end','distributed system'];
+var RF_GENERIC_OK = { built:1, developed:1, implemented:1, wrote:1, added:1, created:1, made:1, used:1, worked:1, support:1, supporting:1, helped:1, through:1, including:1 };
+
+function rfCheckText(text, evidenceIds, entryKey, ctx, opts){
+  opts = opts || {};
+  var issues = [];
+  function hit(level, msg, review){ issues.push({ level:level, msg:msg, review:!!review }); }
+  var ids = rfStrArr(evidenceIds);
+  if(!ids.length) hit('block', 'No evidence IDs cited.');
+  ids.forEach(function(id){
+    var e = RF.idx.evidence[id];
+    if(!e) hit('block', 'Evidence ' + id + ' does not exist.');
+    else if(e.status !== 'VERIFIED') hit('block', id + ' is ' + e.status + '.');
+    else if(entryKey && e.entry !== entryKey) hit('block', 'Cites ' + id + ' from ' + e.entry + ' inside ' + entryKey + '.');
+  });
+  var corpus = ids.filter(rfVerified).map(function(id){ return RF.idx.evidence[id].text; });
+  var owners = entryKey ? [entryKey] : ids.filter(rfVerified).map(function(id){ return RF.idx.evidence[id].entry; });
+  owners.forEach(function(k){ var f = RF.data.roles[k]; if(f) corpus.push(f.company + ' ' + f.title); var p = RF.data.projects[k]; if(p) corpus.push(p.name); });
+  corpus = corpus.join(' \n ');
+  var lc = corpus.toLowerCase(), tl = String(text).toLowerCase();
+  var have = {}; rfNums(corpus).forEach(function(n){ have[n] = 1; });
+  var badN = rfNums(text).filter(function(n){ return !have[n]; });
+  if(badN.length) hit('block', 'Number(s) not in the cited evidence: ' + badN.join(', '));
+  var badT = rfTechFound(text).filter(function(n){ return !rfTechIn(corpus, n); });
+  if(badT.length) hit('block', 'Technology not in the cited evidence: ' + badT.join(', '));
+  RF_CLAIM_RULES.forEach(function(r){ if(r.re.test(text) && !(r.need && r.need.test(corpus))) hit('block', r.msg); });
+  var stems = {}; rfTokens(corpus).forEach(function(w){ stems[rfStem(w)] = 1; });
+  var toks = rfTokens(text);
+  var own = toks.filter(function(w){ return RF_OWNERSHIP.indexOf(w) >= 0 && !stems[rfStem(w)]; });
+  if(own.length) hit('block', 'Ownership or scope escalation ("' + own.join('", "') + '") not supported by the cited evidence.');
+  var out = toks.filter(function(w){ return RF_OUTCOME.indexOf(w) >= 0 && !stems[rfStem(w)]; });
+  if(out.length) hit('block', 'Outcome claim ("' + out.join('", "') + '") not stated in the cited evidence.');
+  var abs = toks.filter(function(w){ return RF_ABSOLUTE.indexOf(w) >= 0 && lc.indexOf(w) < 0; });
+  if(abs.length) hit('block', 'Absolute claim ("' + abs.join('", "') + '") not in the cited evidence.');
+  var scope = RF_SCOPE.filter(function(s){ return tl.indexOf(s) >= 0 && lc.indexOf(s) < 0; });
+  if(scope.length) hit('block', 'Changes scope ("' + scope.join('", "') + '") beyond the cited evidence.');
+  if(entryKey){
+    Object.keys(RF.data.roles).forEach(function(k){ if(k !== entryKey && RF.idx.entryKind[entryKey] === 'role' && new RegExp('\\b' + rfEsc(RF.data.roles[k].company.split(' ')[0]) + '\\b', 'i').test(text)) hit('block', 'Mentions another employer.'); });
+  }
+  if(ctx && ctx.company && ctx.company.length > 2 && new RegExp('\\b' + rfEsc(ctx.company) + '\\b', 'i').test(text) && !opts.allowCompany) hit('block', 'Names the target company in a bullet.');
+  var novel = toks.filter(function(w){ return w.length > 3 && !RF_STOP[w] && !RF_GENERIC_OK[w] && !stems[rfStem(w)]; });
+  novel = novel.filter(function(w, i){ return novel.indexOf(w) === i; });
+  if(novel.length) hit('warn', 'New wording not in the cited evidence: ' + novel.slice(0, 8).join(', ') + '. Confirm the meaning is unchanged.', true);
+  if(!opts.cover){
+    if(/[—–]\s|\s[—–]|\s--?\s/.test(text)) hit('block', 'Dash used as punctuation.');
+    var wc = rfWords(text); if(wc < 9 || wc > 26) hit('warn', wc + ' words (your bullets run about 12 to 20).');
+  }
+  return issues;
+}
+
+// ─── change classification: EXACT, REWRITE or BLOCKED ───
+function rfSanitizeResult(raw){
+  var r = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+  var cl = r.cover_letter;
+  var cover = typeof cl === 'string' ? { text:cl, claims:[] } : (cl && typeof cl === 'object') ? { text:rfStr(cl.text), claims:rfArr(cl.claims).filter(function(c){ return c && typeof c === 'object'; }).map(function(c){ return { quote:rfStr(c.quote), evidence_ids:rfStrArr(c.evidence_ids) }; }) } : null;
+  return {
+    eligibility:rfArr(r.eligibility).filter(function(e){ return e && typeof e === 'object'; }).map(function(e){ return { type:rfStr(e.type), status:rfStr(e.status).toUpperCase(), jd_text:rfStr(e.jd_text), note:rfStr(e.note) }; }),
+    requirements:rfArr(r.requirements).filter(function(q){ return q && typeof q === 'object'; }).map(function(q, i){ return { id:rfStr(q.id) || 'Q' + (i + 1), category:rfStr(q.category), text:rfStr(q.text), alignment:rfStr(q.alignment).toUpperCase(), evidence_ids:rfStrArr(q.evidence_ids), note:rfStr(q.note) }; }),
+    selected_resume:rfStr(r.selected_resume).toUpperCase(), selection_reason:rfStr(r.selection_reason),
+    no_change_recommended:r.no_change_recommended === true,
+    changes:rfArr(r.changes).filter(function(c){ return c && typeof c === 'object' && !Array.isArray(c); }).map(function(c){
+      return { action:rfStr(c.action), entry:rfStr(c.entry), target_id:rfStr(c.target_id), after_id:rfStr(c.after_id), source_bullet_id:rfStr(c.source_bullet_id),
+               proposed:rfStr(c.proposed), project_variant:rfStr(c.project_variant), after_project:rfStr(c.after_project), skills_line:rfStr(c.skills_line),
+               coursework:rfStrArr(c.coursework), evidence_ids:rfStrArr(c.evidence_ids), requirement_ids:rfStrArr(c.requirement_ids), reason:rfStr(c.reason) };
+    }),
+    unsupported:rfArr(r.unsupported).filter(function(g){ return g && typeof g === 'object'; }).map(function(g){ return { requirement_id:rfStr(g.requirement_id), text:rfStr(g.text), why:rfStr(g.why) }; }),
+    cover_letter:cover, warnings:rfStrArr(r.warnings)
+  };
+}
+
+// Applies one change to a doc in place. Returns '' on success or a reason.
+function rfApplyOne(doc, c){
+  var a = c.action;
+  if(a === 'skills'){ var sk = rfSection(doc, 'skills'); if(!sk) return 'No skills section.'; sk.line = c._skills; return ''; }
+  if(a === 'coursework'){ var ed = rfSection(doc, 'education'); var e0 = ed && ed.entries.filter(function(e){ return e.coursework && e.coursework.length; })[0]; if(!e0) return 'No coursework line.'; e0.coursework = c._courses.slice(); return ''; }
+  if(a === 'add_project'){
+    var ps = rfSection(doc, 'projects'), v = RF.idx.variants[c.project_variant];
+    if(!ps || !v) return 'Unknown project variant.';
+    if(rfFindEntry(doc, v.key)) return 'Project already on the resume.';
+    var pos = 0;
+    if(c.after_project && c.after_project !== 'START'){ var pe = ps.entries.map(function(e){ return e.key; }).indexOf(c.after_project); if(pe < 0) return 'Insertion anchor project "' + c.after_project + '" not found.'; pos = pe + 1; }
+    ps.entries.splice(pos, 0, { key:v.key, header:v.header, date:v.date, addedBy:c.id, items:v.bullets.map(function(id){ var b = RF.idx.bullets[id]; return rfInst(id, null, b.text, [b.evidence], 'EXACT'); }) });
+    return '';
+  }
+  if(a === 'remove_project'){
+    var ps2 = rfSection(doc, 'projects'); var ri = ps2 ? ps2.entries.map(function(e){ return e.key; }).indexOf(c.entry) : -1;
+    if(ri < 0) return 'Project "' + c.entry + '" not on the resume.';
+    if(ps2.entries.length <= 2) return 'At least two projects must remain.';
+    ps2.entries.splice(ri, 1); return '';
+  }
+  var f = rfFindEntry(doc, c.entry); if(!f) return 'Entry "' + c.entry + '" not on the resume.';
+  var items = f.entry.items;
+  function anchorPos(){
+    if(!c.after_id || c.after_id === 'START') return c.after_id === 'START' ? 0 : -2;
+    var k = rfFindItem(f.entry, c.after_id); return k < 0 ? -1 : k + 1;
+  }
+  if(a === 'remove'){ var t = rfFindItem(f.entry, c.target_id); if(t < 0) return 'Target ' + c.target_id + ' not present.'; if(items.length <= 1) return 'Would leave ' + c.entry + ' empty.'; items.splice(t, 1); return ''; }
+  if(a === 'move'){ var m = rfFindItem(f.entry, c.target_id); if(m < 0) return 'Target ' + c.target_id + ' not present.'; var it = items.splice(m, 1)[0]; var p = anchorPos(); if(p < 0){ items.splice(m, 0, it); return 'Insertion anchor ' + (c.after_id || '(missing)') + ' not present.'; } items.splice(p, 0, it); return ''; }
+  var inst = (c.v && c.v.cls === 'EXACT') ? rfInst(c.source_bullet_id, c.id, RF.idx.bullets[c.source_bullet_id].text, [RF.idx.bullets[c.source_bullet_id].evidence], 'EXACT') : rfInst(null, c.id, c._text, c.evidence_ids.slice(), 'REWRITE');
+  if(a === 'replace'){ var r = rfFindItem(f.entry, c.target_id); if(r < 0) return 'Target ' + c.target_id + ' not present.'; items[r] = inst; return ''; }
+  if(a === 'add'){ var q = anchorPos(); if(q < 0) return 'Insertion anchor ' + (c.after_id || '(missing)') + ' not present.'; items.splice(q, 0, inst); return ''; }
+  return 'Unknown action.';
+}
+
+function rfClassify(c, sim, ctx, prior){
+  var issues = [], deps = [];
+  function hit(level, msg, review){ issues.push({ level:level, msg:msg, review:!!review }); }
+  var a = c.action, cls = 'EXACT';
+  var known = ['replace','add','remove','move','add_project','remove_project','skills','coursework'];
+  if(known.indexOf(a) < 0){ hit('block', 'Unknown action "' + a + '".'); return { cls:'BLOCKED', issues:issues, deps:deps }; }
+  // references to earlier changes (Cn) create dependencies
+  [c.target_id, c.after_id].forEach(function(ref){
+    if(/^C\d+$/.test(ref || '')){
+      var p = prior[ref];
+      if(!p) hit('block', 'Refers to ' + ref + ', which does not precede this change.');
+      else if(p.v.cls === 'BLOCKED') hit('block', 'Depends on ' + ref + ', which is blocked.');
+      else deps.push(ref);
+    }
+  });
+  var ent = c.entry && rfFindEntry(sim, c.entry);
+  if(ent && ent.entry.addedBy && deps.indexOf(ent.entry.addedBy) < 0) deps.push(ent.entry.addedBy);
+
+  if(a === 'skills'){
+    var keep = [], removed = [];
+    var groups = c.skills_line.split('|').map(function(g){ return g.split(',').map(function(s){ return s.trim(); }).filter(Boolean); });
+    var out = groups.map(function(g){ return g.filter(function(it){ var ok = !!RF.idx.skills[it.toLowerCase()]; (ok ? keep : removed).push(it); return ok; }); }).filter(function(g){ return g.length; });
+    if(removed.length) hit('warn', 'Removed skills not in any approved resume: ' + removed.join(', '));
+    if(keep.length < 4){ hit('block', 'Fewer than 4 supported skills left.'); return { cls:'BLOCKED', issues:issues, deps:deps }; }
+    c._skills = out.map(function(g){ return g.join(', '); }).join(' | ');
+    return { cls:'EXACT', issues:issues, deps:deps };
+  }
+  if(a === 'coursework'){
+    var ok = c.coursework.filter(function(x){ return RF.idx.courses[x]; }), bad = c.coursework.filter(function(x){ return !RF.idx.courses[x]; });
+    if(bad.length) hit('warn', 'Removed courses not in an approved resume: ' + bad.join(', '));
+    if(ok.length < 2){ hit('block', 'Fewer than 2 approved courses.'); return { cls:'BLOCKED', issues:issues, deps:deps }; }
+    c._courses = ok.slice(0, 4); return { cls:'EXACT', issues:issues, deps:deps };
+  }
+  if(a === 'add_project'){
+    if(ctx.mode === 'LIGHT') hit('block', 'LIGHT mode keeps the project selection.');
+    var v = RF.idx.variants[c.project_variant];
+    if(!v) hit('block', 'Project variant "' + c.project_variant + '" is not in an approved resume.');
+    else if(!rfBaseUsable(v.base)) hit('block', 'That variant comes from an unapproved base.');
+    return { cls:issues.some(function(i){ return i.level === 'block'; }) ? 'BLOCKED' : 'EXACT', issues:issues, deps:deps };
+  }
+  if(a === 'remove_project'){ if(ctx.mode === 'LIGHT') hit('block', 'LIGHT mode keeps the project selection.'); }
+
+  if(a === 'replace' || a === 'add'){
+    if(c.source_bullet_id){
+      var b = RF.idx.bullets[c.source_bullet_id];
+      if(!b) hit('block', 'source_bullet_id ' + c.source_bullet_id + ' is not an approved bullet.');
+      else if(b.entry !== c.entry) hit('block', c.source_bullet_id + ' belongs to ' + b.entry + ', not ' + c.entry + '.');
+      else if(c.proposed && c.proposed !== b.text){ cls = 'REWRITE'; hit('warn', 'Text differs from approved bullet ' + c.source_bullet_id + '; treated as a rewrite.', true); }
+      if(b && sim && rfFindEntry(sim, c.entry) && rfAllItems(sim).some(function(x){ return x.item.bulletId === b.id && !(a === 'replace' && c.target_id === b.id); })) hit('block', c.source_bullet_id + ' is already on the resume.');
+    } else if(c.proposed){ cls = 'REWRITE'; }
+    else hit('block', 'No approved bullet or proposed text.');
+    if(cls === 'REWRITE'){
+      if(ctx.mode === 'LIGHT') hit('block', 'LIGHT mode allows approved wording only.');
+      c._text = c.proposed;
+      if(b && c.evidence_ids.indexOf(b.evidence) < 0) c.evidence_ids.push(b.evidence);
+      issues = issues.concat(rfCheckText(c._text, c.evidence_ids, c.entry, ctx));
+    }
+  }
+  // structural targets
+  if(['replace','remove','move','add'].indexOf(a) >= 0){
+    if(!ent) hit('block', 'Entry "' + c.entry + '" is not on the resume.');
+    else {
+      if(a !== 'add' && rfFindItem(ent.entry, c.target_id) < 0){
+        var inBase = rfFindEntry(ctx.baseDoc, c.entry) && rfFindItem(rfFindEntry(ctx.baseDoc, c.entry).entry, c.target_id) >= 0;
+        hit('block', inBase ? 'Target ' + c.target_id + ' was already changed by an earlier change.' : 'Target ' + (c.target_id || '(missing)') + ' is not in ' + c.entry + '.');
+      }
+      if((a === 'add' || a === 'move') && c.after_id !== 'START' && rfFindItem(ent.entry, c.after_id) < 0) hit('block', 'Insertion anchor ' + (c.after_id || '(missing)') + ' is not in ' + c.entry + '.');
+      if(a === 'remove' && ent.entry.items.length <= 1) hit('block', 'Would leave ' + c.entry + ' empty.');
+    }
+  }
+  var blocked = issues.some(function(i){ return i.level === 'block'; });
+  return { cls:blocked ? 'BLOCKED' : cls, issues:issues, deps:deps };
+}
+
+// ─── reconstruction: always from the immutable base plus currently accepted changes ───
+function rfReconstruct(st){
+  var doc = rfDocFromBase(st.rid), applied = {}, skipped = [];
+  st.changes.forEach(function(c){
+    if(!c.accepted || c.v.cls === 'BLOCKED') return;
+    var missing = c.v.deps.filter(function(d){ return !applied[d]; });
+    if(missing.length){ skipped.push({ id:c.id, reason:'requires ' + missing.join(', ') + ' (not accepted)' }); return; }
+    var why = rfApplyOne(doc, c);
+    if(why) skipped.push({ id:c.id, reason:why }); else applied[c.id] = 1;
+  });
+  return { doc:doc, applied:applied, skipped:skipped };
+}
+
+// Drop skills that only an unaccepted or trimmed change could justify.
+function rfNormalizeSkills(doc){
+  var sk = rfSection(doc, 'skills'), notes = [];
+  if(!sk) return notes;
+  var baseItems = {}; rfSkillItems(sk.baseLine).forEach(function(s){ baseItems[s.toLowerCase()] = 1; });
+  var body = rfAllItems(doc).map(function(x){ return x.item.text; }).join(' \n ') + ' ' + doc.sections.map(function(s){ return (s.entries || []).map(function(e){ return e.header; }).join(' '); }).join(' ');
+  sk.line = sk.line.split('|').map(function(g){
+    return g.split(',').map(function(s){ return s.trim(); }).filter(function(it){
+      if(!it) return false;
+      if(baseItems[it.toLowerCase()]) return true;
+      var tech = Object.keys(RF_TECH).filter(function(n){ return n.toLowerCase() === it.toLowerCase(); })[0];
+      var shown = tech ? rfTechIn(body, tech) : body.toLowerCase().indexOf(it.toLowerCase()) >= 0;
+      if(!shown) notes.push({ level:'warn', msg:'Removed skill "' + it + '": no accepted content on this resume demonstrates it.' });
+      return shown;
+    }).join(', ');
+  }).filter(function(g){ return g; }).join(' | ');
+  return notes;
+}
+
+// ─── final validation: every export goes through this ───
+function rfFinalValidate(doc, ctx){
+  var w = [];
+  function hit(level, msg){ w.push({ level:level, msg:msg }); }
+  if(!RF.idx.bases[doc.rid]) hit('block', 'Unknown base resume.');
+  else if(!rfBaseUsable(doc.rid) && !(ctx && ctx.confirmedUnapproved)) hit('block', doc.rid + ' is not an approved, available base.');
+  var ima = RF.data.roles.imarticus; if(ima && ima.dates.indexOf('May 2024') < 0) hit('block', 'Imarticus end date must be May 2024.');
+  ['linkedin','github'].forEach(function(k){ if(!/^https:\/\/[^\s]+\.[a-z]{2,}\/\S+$/i.test(RF.data.contact[k] || '')) hit('block', 'Not a full https URL: ' + RF.data.contact[k]); });
+  doc.sections.forEach(function(s){
+    if(s.entries && !s.entries.length) hit('block', s.heading + ' is empty.');
+    (s.entries || []).forEach(function(e){ if(e.items && !e.items.length) hit('block', e.header + ' has no bullets.'); });
+  });
+  rfAllItems(doc).forEach(function(x){
+    var it = x.item;
+    if(it.cls === 'EXACT'){
+      var b = RF.idx.bullets[it.bulletId];
+      if(!b) hit('block', 'Unknown approved bullet ' + it.bulletId + '.');
+      else if(b.entry !== x.entry) hit('block', it.bulletId + ' rendered under the wrong entry.');
+      else if(b.text !== it.text) hit('block', it.bulletId + ' text differs from the approved wording.');
+    } else {
+      rfCheckText(it.text, it.evidence, x.entry, ctx).forEach(function(i){ if(i.level === 'block') hit('block', 'Accepted rewrite: ' + i.msg); });
+    }
+  });
+  var ed = rfSection(doc, 'education');
+  (ed ? ed.entries : []).forEach(function(e){ (e.coursework || []).forEach(function(cw){ if(!RF.idx.courses[cw]) hit('block', 'Course not in an approved resume: ' + cw); }); });
+  var sk = rfSection(doc, 'skills');
+  if(sk) rfSkillItems(sk.line).forEach(function(it){ if(!RF.idx.skills[it.toLowerCase()]) hit('block', 'Skill not in an approved resume: ' + it); });
+  var text = rfRenderText(doc);
+  if(/—/.test(text)) hit('block', 'Em-dash in the exported resume.');
+  if(/\b[BEP]-[A-Z]{3}-[A-Za-z0-9]+\b|\bI-\d+\b/.test(text)) hit('block', 'Internal IDs leaked into the export.');
+  var okNums = {}; rfNums(JSON.stringify(RF.data.bases) + ' ' + rfVerifiedCorpus()).forEach(function(n){ okNums[n] = 1; });
+  var bodyText = rfAllItems(doc).map(function(x){ return x.item.text; }).join(' \n ');
+  Object.keys(RF.idx.evidence).forEach(function(id){ var e = RF.idx.evidence[id]; if(e.status === 'VERIFIED') return;
+    rfNums(e.text).forEach(function(n){ if(!okNums[n] && new RegExp('(^|[^0-9.])' + rfEsc(n) + '(?![0-9])').test(bodyText)) hit('block', 'Contains ' + n + ' from ' + id + ' (' + e.status + ').'); }); });
+  return w;
+}
+
+// ─── deterministic pre-analysis ───
+var RF_TERM = { fall:[8,12], autumn:[8,12], winter:[12,14], spring:[1,5], summer:[5,8] };
+var RF_MON = { jan:1, feb:2, mar:3, apr:4, may:5, jun:6, jul:7, aug:8, sep:9, oct:10, nov:11, dec:12 };
+var RF_GRAD = 2026 * 12 + 12;
+function rfMonthOf(word, year, edge){ var w = word.toLowerCase(); if(RF_TERM[w]) return year * 12 + RF_TERM[w][edge === 'start' ? 0 : 1]; var m = RF_MON[w.slice(0, 3)]; return m ? year * 12 + m : null; }
+
+function rfPreAnalyze(jd, company, sponsorship){
+  var out = { eligibility:[], heuristic:null, haveTech:[], noEvidenceTech:[] };
+  var sents = jd.split(/(?<=[.!?])\s+|\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
+  // Sponsorship: classify the JD's own wording
+  var sp = sents.filter(function(s){ return /sponsor|visa|work authori[sz]|authori[sz]ed to work|employment authori/i.test(s); });
+  if(sp.length){
+    var txt = sp.join(' ');
+    var prohibited = /(?:not|unable|cannot|can't|won't|will not|does not|do not|no longer)\b[^.]{0,60}\bsponsor|\bno (?:visa )?sponsorship|without (?:the )?(?:need for |requiring )?(?:current or future |future )?(?:visa |employer )?sponsorship|not (?:be )?eligible for (?:visa |employer )?sponsorship|sponsorship (?:is )?(?:not|un)available/i.test(txt);
+    var permitted = !prohibited && /sponsorship (?:is )?(?:available|provided|offered)|(?:we|will|can|do) sponsor|open to sponsoring|offers? (?:visa )?sponsorship/i.test(txt);
+    var future = /future|now or later|at any time|currently or in the future|now or in the future/i.test(txt);
+    var status, note;
+    if(prohibited){
+      status = sponsorship === 'needs' ? 'BLOCKER' : sponsorship === 'no' ? 'OK' : 'UNKNOWN';
+      note = 'JD prohibits ' + (future ? 'current and future sponsorship.' : 'sponsorship.') + (status === 'UNKNOWN' ? ' Your need is not confirmed, so this is not a rejection. Confirm before applying.' : status === 'BLOCKER' ? ' You marked that you need sponsorship.' : ' You marked that you do not need sponsorship.');
+    } else if(permitted){ status = 'OK'; note = 'JD says sponsorship is available.'; }
+    else { status = 'UNKNOWN'; note = 'The JD mentions sponsorship or authorization without saying whether it is permitted.'; }
+    out.eligibility.push({ type:'sponsorship', status:status, jd_text:txt, note:note });
+  }
+  // Graduation: explicit windows, class years, recent-graduate and completion-before-start wording
+  var gsent = sents.filter(function(s){ return /graduat|degree|class of|start (?:date|in|by)|recent grad|new grad|completion/i.test(s); });
+  var gtxt = gsent.join(' ');
+  var win = jd.match(/\b(fall|autumn|winter|spring|summer|jan\w*|feb\w*|mar\w*|apr\w*|may|jun\w*|jul\w*|aug\w*|sep\w*|oct\w*|nov\w*|dec\w*)\s*(20\d\d)\s*(?:and|to|through|until|-|–|—)\s*(?:(?:fall|winter|spring|summer)\s*\/\s*)?(fall|autumn|winter|spring|summer|jan\w*|feb\w*|mar\w*|apr\w*|may|jun\w*|jul\w*|aug\w*|sep\w*|oct\w*|nov\w*|dec\w*)\s*(20\d\d)/i);
+  if(win){
+    var lo = rfMonthOf(win[1], +win[2], 'start'), hi = rfMonthOf(win[3], +win[4], 'end');
+    out.eligibility.push({ type:'graduation', status:(RF_GRAD >= lo && RF_GRAD <= hi) ? 'OK' : 'BLOCKER', jd_text:win[0], note:'You graduate Dec 2026.' });
+  } else if(/class of (20\d\d)|(20\d\d) graduates?/i.test(jd)){
+    var y = +(jd.match(/class of (20\d\d)|(20\d\d) graduates?/i).slice(1).filter(Boolean)[0]);
+    out.eligibility.push({ type:'graduation', status:y === 2026 ? 'OK' : y === 2027 ? 'UNKNOWN' : 'BLOCKER', jd_text:jd.match(/[^.\n]*(?:class of 20\d\d|20\d\d graduates?)[^.\n]*/i)[0].trim(), note:y === 2027 ? 'Dec 2026 graduates are sometimes counted in the next class. Check with the recruiter.' : 'You graduate Dec 2026.' });
+  } else if(/(?:complete|completed|completion of|conferred)[^.]{0,40}(?:degree|graduat)[^.]{0,40}(?:before|prior to|by)[^.]{0,20}start|degree[^.]{0,30}(?:before|prior to)[^.]{0,20}start/i.test(gtxt)){
+    var sm = jd.match(/start(?:ing)?(?: date)?(?: in| by| on)?\s+(fall|winter|spring|summer|jan\w*|feb\w*|mar\w*|apr\w*|may|jun\w*|jul\w*|aug\w*|sep\w*|oct\w*|nov\w*|dec\w*)\s+(20\d\d)/i);
+    if(sm){ var st = rfMonthOf(sm[1], +sm[2], 'start'); out.eligibility.push({ type:'graduation', status:st > RF_GRAD ? 'OK' : 'BLOCKER', jd_text:gtxt, note:'Degree must be complete before a ' + sm[1] + ' ' + sm[2] + ' start; you finish Dec 2026.' }); }
+    else out.eligibility.push({ type:'graduation', status:'UNKNOWN', jd_text:gtxt, note:'Degree must be complete before the start date, which the JD does not state. You finish Dec 2026.' });
+  } else if(/recent(?:ly)? grad|new grad|graduated within|within the (?:last|past) \d+ (?:months|years)/i.test(gtxt)){
+    out.eligibility.push({ type:'graduation', status:'UNKNOWN', jd_text:gtxt, note:'Recent-graduate wording without a window. You graduate Dec 2026; confirm it qualifies.' });
+  } else if(/graduat/i.test(gtxt)){
+    out.eligibility.push({ type:'graduation', status:'UNKNOWN', jd_text:gtxt, note:'Graduation is mentioned but no window could be read.' });
+  }
+  var ym = jd.match(/(\d+)\+?\s*(?:years?|yrs?)\s+(?:of\s+)?(?:professional|industry|full[- ]time|relevant)?\s*(?:experience|work)/i);
+  if(ym && +ym[1] > 1 && !/no more than|at most|up to/i.test(jd.slice(Math.max(0, ym.index - 25), ym.index))) out.eligibility.push({ type:'experience', status:'POSSIBLE_BLOCKER', jd_text:ym[0], note:'Minimum years above a new-grad profile.' });
+  var words = { one:1, two:2, three:3, four:4 };
+  var im = jd.match(/at least\s+(\d|one|two|three|four)\s+(?:previous|prior|past)?\s*(?:software(?: engineering)?|swe)?\s*internships?([^.\n]*)/i);
+  if(im){
+    var need = words[String(im[1]).toLowerCase()] || +im[1];
+    var have = Object.keys(RF.data.roles).filter(function(k){ return /software|sde|engineer/i.test(RF.data.roles[k].title); }).length;
+    if(need > have) out.eligibility.push({ type:'internships', status:/equivalent/i.test(im[0]) ? 'GAP' : 'POSSIBLE_BLOCKER', jd_text:im[0].trim(), note:'You have ' + have + ' software engineering internship and ' + (Object.keys(RF.data.roles).length - have) + ' other internships. Reported as a gap; titles are never changed.' });
+  }
+  var fam = { R1:['c++','database','postgres','postgresql','distributed','concurrency','infrastructure','systems','storage','low latency','performance','index','linux','reliability','scalability'],
+              R2:['backend','api','apis','rest','services','service oriented','java','python','object-oriented','data structures','algorithms','web','microservices','sql','unit testing','version control','software engineer','clean code','system design'],
+              R3:['multimedia','video','image','audio','codec','graphics','signal processing','computational','compression','geometry','opencv','ffmpeg','rendering','computer vision'],
+              R4:['machine learning','ml','model','models','nlp','llm','ai','data pipeline','etl','pytorch','tensorflow','data engineer','data science','analytics','spark','feature engineering'] };
+  var lc = atsStripContext(jd, company), scores = {};
+  Object.keys(fam).forEach(function(r){ scores[r] = rfBaseUsable(r) ? fam[r].reduce(function(n, t){ return n + (atsContains(lc, t) ? 1 : 0); }, 0) : -1; });
+  var best = Object.keys(scores).sort(function(a, b){ return scores[b] - scores[a] || (a === 'R2' ? -1 : b === 'R2' ? 1 : 0); })[0];
+  out.heuristic = { rid:best, scores:scores };
+  var corpus = rfVerifiedCorpus() + ' ' + Object.keys(RF.idx.skills).join(', ');
+  rfTechFound(jd).forEach(function(n){ (rfTechIn(corpus, n) ? out.haveTech : out.noEvidenceTech).push(n); });
+  return out;
+}
+
+// ─── fit (your verified experience) vs coverage (what this resume shows) ───
+var RF_WEIGHTS = { responsibility:35, required_technical:25, experience:20, preferred:10, terminology:10 };
+var RF_CREDIT = { DIRECT:1, TRANSFERABLE:0.6, UNCLEAR:0, UNSUPPORTED:0 };
+function rfPresented(doc, ids){
+  var shown = {};
+  rfAllItems(doc).forEach(function(x){ x.item.evidence.forEach(function(e){ shown[e] = 1; }); });
+  return ids.some(function(e){ return shown[e]; });
+}
+function rfFit(reqs, pre, jd){
+  var parts = [], uncertain = reqs.filter(function(r){ return r.alignment === 'UNCLEAR' && r.category !== 'eligibility'; }).length;
+  ['responsibility','required_technical','experience','preferred'].forEach(function(cat){
+    var rs = reqs.filter(function(r){ return r.category === cat; }); if(!rs.length) return;
+    parts.push({ cat:cat, weight:RF_WEIGHTS[cat], value:rs.reduce(function(a, r){ return a + (RF_CREDIT[r.alignment] || 0); }, 0) / rs.length });
+  });
+  var all = pre.haveTech.length + pre.noEvidenceTech.length;
+  if(all) parts.push({ cat:'terminology', weight:RF_WEIGHTS.terminology, value:pre.haveTech.length / all });
+  return rfWeighted(parts, uncertain);
+}
+function rfCoverage(doc, reqs, pre){
+  var parts = [];
+  ['responsibility','required_technical','experience','preferred'].forEach(function(cat){
+    var rs = reqs.filter(function(r){ return r.category === cat && (RF_CREDIT[r.alignment] || 0) > 0; }); if(!rs.length) return;
+    var tot = rs.reduce(function(a, r){ return a + RF_CREDIT[r.alignment]; }, 0);
+    var got = rs.reduce(function(a, r){ return a + (rfPresented(doc, r.evidence_ids) ? RF_CREDIT[r.alignment] : 0); }, 0);
+    parts.push({ cat:cat, weight:RF_WEIGHTS[cat], value:got / tot });
+  });
+  if(pre.haveTech.length){ var text = rfRenderText(doc); parts.push({ cat:'terminology', weight:RF_WEIGHTS.terminology, value:pre.haveTech.filter(function(n){ return rfTechIn(text, n); }).length / pre.haveTech.length }); }
+  return rfWeighted(parts, 0);
+}
+function rfWeighted(parts, uncertain){ var ws = parts.reduce(function(a, p){ return a + p.weight; }, 0); return { total:ws ? Math.round(100 * parts.reduce(function(a, p){ return a + p.weight * p.value; }, 0) / ws) : 0, parts:parts, uncertain:uncertain }; }
+
+// ─── cover letter: claims must carry evidence IDs ───
+function rfValidateCover(cover, ctx){
+  var issues = [];
+  if(!cover || !cover.text) return issues;
+  function hit(level, msg){ issues.push({ level:level, msg:msg }); }
+  var text = cover.text, norm = function(s){ return s.replace(/\s+/g, ' ').trim(); }, nt = norm(text);
+  var wc = rfWords(text); if(wc < 150 || wc > 250) hit('warn', 'Cover letter is ' + wc + ' words (150 to 250).');
+  var covered = '';
+  cover.claims.forEach(function(c, i){
+    if(!c.quote || nt.indexOf(norm(c.quote)) < 0){ hit('block', 'Claim ' + (i + 1) + ' quote is not in the letter.'); return; }
+    covered += ' \n ' + c.quote;
+    rfCheckText(c.quote, c.evidence_ids, null, ctx, { cover:true, allowCompany:true }).forEach(function(x){ if(x.level === 'block') hit('block', 'Claim "' + c.quote.slice(0, 50) + '…": ' + x.msg); });
+  });
+  var allowNums = { '2026':1, '2027':1, '16':1 };
+  var uncovered = text; cover.claims.forEach(function(c){ if(c.quote) uncovered = uncovered.split(c.quote).join(' '); });
+  var stray = rfNums(uncovered).filter(function(n){ return !allowNums[n]; });
+  if(stray.length) hit('block', 'Numbers without an evidence-backed claim: ' + stray.join(', '));
+  var strayTech = rfTechFound(uncovered).filter(function(n){ return !rfTechIn(ctx.jd || '', n); });
+  if(strayTech.length) hit('block', 'Technologies without an evidence-backed claim: ' + strayTech.join(', '));
+  RF_CLAIM_RULES.slice(0, 5).forEach(function(r){ if(r.re.test(uncovered)) hit('block', 'Outside any claim: ' + r.msg); });
+  if(/[—–]\s|\s[—–]|\s--\s/.test(text)) hit('warn', 'Dash punctuation in the letter.');
+  if(/sponsor|visa|\bOPT\b|H-1B/i.test(text)) hit('warn', 'Mentions sponsorship or visas.');
+  if(/passion|thrilled|excited to|dream company|always wanted|I am writing to/i.test(text)) hit('warn', 'Generic enthusiasm or stock phrasing.');
+  if(/\b[BEP]-[A-Z]{3}-\w+/.test(text)) hit('block', 'Evidence IDs inside the letter text.');
+  return issues;
+}
+
+// ─── model request (one call per job) ───
+var RF_EDITORIAL = [
+  'You tailor Dhruvin Jhaveri\'s professionally written resume to one job. You PROPOSE; code validates; Dhruvin approves every rewrite.',
+  'Use only the approved bullets, approved project variants and VERIFIED evidence listed. Claims held as UNVERIFIED or CONFLICT are deliberately not listed; never reintroduce them.',
+  'Verification and inclusion are separate. A bullet or metric missing from the selected base was left out for editorial reasons, not because it is false. When a JD makes it relevant, use an approved bullet from another base (EXACT via source_bullet_id) or cite VERIFIED evidence in a rewrite. Add a metric only where it strengthens a requirement; do not maximise metrics or keywords.',
+  'Prefer EXACT changes: reorder, swap in an approved bullet by source_bullet_id, add or remove an approved project variant, adjust skills and coursework from the approved inventories.',
+  'Write new wording (REWRITE) only when it clearly improves relevance, and keep it close to the cited evidence: same verbs of ownership, same scope, same outcomes. Never upgrade extended/tested/evaluated/implemented into designed/operated/architected/improved.',
+  'Never invent metrics, technologies, employment, deployments, production use, ownership or outcomes. Never infer fault tolerance from autoscaling. Never call automated tests unit tests unless the evidence says so. Never add a skill only because the JD names it.',
+  'Titles, employers, dates, education and leadership lines are fixed by code. The template is fixed; do not format.',
+  'Do not impose a minimum number of changes. If the selected resume already fits, set no_change_recommended=true and return no changes.',
+  'IDs: approved bullets B-XXX-n, evidence E-XXX-n (each approved bullet has evidence with the same number), project variants P-XXX-Rn. target_id and after_id refer to approved bullet IDs present in the selected base, or to an earlier change ID (C1, C2...) that adds a bullet. Number changes in order as C1, C2, ...',
+  'Requirement alignment: DIRECT (evidence shows it), TRANSFERABLE (honestly adjacent evidence), UNSUPPORTED (none), UNCLEAR (cannot tell). Cite evidence IDs for every DIRECT or TRANSFERABLE requirement. Eligibility (sponsorship, graduation, authorization) is separate from fit; do not reject a role because sponsorship is unconfirmed; use status UNKNOWN when wording is ambiguous.',
+  'Cover letter (only if requested): 150 to 250 words, first person, a short real opener, a "Why I fit:" list of 3 bullets tied to JD responsibilities, close with graduation on December 16, 2026 and a January 2027 start. Every factual sentence about Dhruvin goes in claims with an exact quote from the letter and its evidence IDs. No company facts beyond the JD, no invented motivation, no sponsorship talk, no em-dashes.'
+].join('\n');
+
+function rfContextBlock(){
+  var ix = RF.idx, lines = [];
+  lines.push('APPROVED BASE RESUMES:');
+  Object.keys(ix.bases).sort().forEach(function(rid){
+    var b = ix.bases[rid];
+    lines.push(rid + ' (' + b.label + ') status=' + b.status + (b.available ? '' : ' UNAVAILABLE'));
+    if(!b.available) return;
+    b.sections.forEach(function(s){
+      if(s.type === 'experience' || s.type === 'projects') s.entries.forEach(function(e){ lines.push('  ' + s.type + ' ' + e.key + (e.header ? ' [' + e.header + ']' : '') + ': ' + e.bullets.join(', ')); });
+      if(s.type === 'education') s.entries.forEach(function(e){ if(e.coursework.length) lines.push('  coursework: ' + e.coursework.join(', ')); });
+      if(s.type === 'skills') lines.push('  skills: ' + s.line);
+    });
+  });
+  lines.push('\nAPPROVED BULLETS (id [entry] text):');
+  Object.keys(ix.bullets).forEach(function(id){ var b = ix.bullets[id]; lines.push(id + ' [' + b.entry + '] (in ' + b.sources.join(',') + ') ' + b.text); });
+  lines.push('\nPROJECT VARIANTS: ' + Object.keys(ix.variants).map(function(v){ return v + ' (' + ix.variants[v].header + ')'; }).join('; '));
+  var extra = Object.keys(ix.evidence).filter(function(id){ return rfVerified(id) && ix.evidence[id].origin === 'imported evidence'; });
+  if(extra.length){ lines.push('\nADDITIONAL VERIFIED EVIDENCE (verified facts and metrics; usable even where no base includes them):'); extra.forEach(function(id){ var e = ix.evidence[id]; lines.push(id + ' [' + e.entry + '] (' + (e.inclusion.length ? 'in ' + e.inclusion.join(',') : 'in no base') + ') ' + e.text); }); }
+  lines.push('\nSKILL INVENTORY: ' + Object.keys(ix.skills).map(function(k){ return ix.skills[k]; }).join(', '));
+  lines.push('COURSE INVENTORY: ' + Object.keys(ix.courses).join(', '));
+  lines.push('ROLES (fixed): ' + Object.keys(RF.data.roles).map(function(k){ var r = RF.data.roles[k]; return k + ' = ' + r.company + ' | ' + r.title + ', ' + r.dates; }).join('; '));
+  return lines.join('\n');
+}
+var RF_TOOL = { name:'submit_tailoring', description:'Submit eligibility, requirement mapping, base choice, proposed changes, gaps, optional cover letter and warnings.',
+  input_schema:{ type:'object', required:['requirements','selected_resume','changes','unsupported'], properties:{
+    eligibility:{ type:'array', items:{ type:'object', properties:{ type:{type:'string'}, status:{ type:'string', enum:['OK','BLOCKER','POSSIBLE_BLOCKER','UNKNOWN','GAP'] }, jd_text:{type:'string'}, note:{type:'string'} } } },
+    requirements:{ type:'array', items:{ type:'object', required:['id','category','text','alignment'], properties:{ id:{type:'string'}, category:{ type:'string', enum:['responsibility','required_technical','experience','preferred','terminology','eligibility'] }, text:{type:'string'}, alignment:{ type:'string', enum:['DIRECT','TRANSFERABLE','UNSUPPORTED','UNCLEAR'] }, evidence_ids:{ type:'array', items:{type:'string'} }, note:{type:'string'} } } },
+    selected_resume:{ type:'string', enum:['R1','R2','R3','R4'] }, selection_reason:{type:'string'}, no_change_recommended:{type:'boolean'},
+    changes:{ type:'array', items:{ type:'object', required:['action','reason'], properties:{
+      action:{ type:'string', enum:['replace','add','remove','move','add_project','remove_project','skills','coursework'] }, entry:{type:'string'},
+      target_id:{type:'string'}, after_id:{type:'string'}, source_bullet_id:{type:'string'}, proposed:{type:'string'},
+      project_variant:{type:'string'}, after_project:{type:'string'}, skills_line:{type:'string'}, coursework:{ type:'array', items:{type:'string'} },
+      evidence_ids:{ type:'array', items:{type:'string'} }, requirement_ids:{ type:'array', items:{type:'string'} }, reason:{type:'string'} } } },
+    unsupported:{ type:'array', items:{ type:'object', properties:{ requirement_id:{type:'string'}, text:{type:'string'}, why:{type:'string'} } } },
+    cover_letter:{ type:'object', properties:{ text:{type:'string'}, claims:{ type:'array', items:{ type:'object', properties:{ quote:{type:'string'}, evidence_ids:{ type:'array', items:{type:'string'} } } } } } },
+    warnings:{ type:'array', items:{type:'string'} } } } };
+function rfSystem(){ return [ { type:'text', text:RF_EDITORIAL }, { type:'text', text:rfContextBlock(), cache_control:{ type:'ephemeral' } } ]; }
+function rfBuildUser(o, pre){
+  return 'TARGET: ' + o.title + ' at ' + o.company + '\nMODE: ' + o.mode + ' (' + ({ LIGHT:'reorder, approved bullets and variants, skills and coursework only; no new wording', SMART:'best existing evidence first; small wording changes only where clearly useful', DEEP:'substantial evidence reselection allowed; facts and template fixed' })[o.mode] + ')'
+    + '\nBASE: ' + (o.base === 'auto' ? 'auto: choose the best APPROVED base and propose changes against it' : o.base + ' chosen by the candidate. Propose changes against ' + o.base + ' only. You may suggest another base in selection_reason but selected_resume must be ' + o.base + '.')
+    + '\nCOVER LETTER: ' + (o.cover ? 'yes' : 'no') + '\nCANDIDATE SPONSORSHIP NEED: ' + o.sponsorship
+    + '\nCODE PRE-ANALYSIS: ' + pre.eligibility.map(function(e){ return e.type + '=' + e.status + ' ("' + e.jd_text.slice(0, 160) + '")'; }).join('; ')
+    + '\nHeuristic base: ' + pre.heuristic.rid + '. JD tech with evidence: ' + (pre.haveTech.join(', ') || 'none') + '. JD tech with NO evidence (gap report only): ' + (pre.noEvidenceTech.join(', ') || 'none')
+    + '\n\nJOB DESCRIPTION:\n' + o.jd;
+}
+async function rfCallAPI(key, system, user){
+  var res = await fetch('https://api.anthropic.com/v1/messages', { method:'POST',
+    headers:{ 'Content-Type':'application/json', 'x-api-key':key, 'anthropic-version':'2023-06-01', 'anthropic-dangerous-direct-browser-access':'true' },
+    body:JSON.stringify({ model:RF_MODEL, max_tokens:6000, system:system, tools:[RF_TOOL], tool_choice:{ type:'tool', name:RF_TOOL.name }, messages:[{ role:'user', content:user }] }) });
+  var d = await res.json().catch(function(){ return null; });
+  if(!res.ok) throw new Error(d && d.error && d.error.message ? d.error.message : 'HTTP ' + res.status);
+  var block = d && rfArr(d.content).filter(function(b){ return b && b.type === 'tool_use'; })[0];
+  if(!block || !block.input || typeof block.input !== 'object') throw new Error('The model returned no usable structured result. Nothing was changed.');
+  return { input:block.input, usage:(d && d.usage) || {} };
+}
+
+// ─── cache: JD results by content hash; quota-safe ───
+async function rfHash(s){
+  if(typeof crypto !== 'undefined' && crypto.subtle && typeof TextEncoder !== 'undefined'){ var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('0' + b.toString(16)).slice(-2); }).join(''); }
+  return 'f' + rfFnv(s) + rfFnv(s.split('').reverse().join(''));
+}
+function rfCacheAll(){ try{ return JSON.parse(localStorage.getItem(RF_CACHE_KEY) || '{}') || {}; }catch(e){ return {}; } }
+function rfCacheGet(h){ return rfCacheAll()[h] || null; }
+function rfCachePut(h, v){
+  var all = rfCacheAll(); all[h] = { ts:Date.now(), result:v.result, usage:v.usage };
+  var keys = Object.keys(all).sort(function(a, b){ return all[b].ts - all[a].ts; });
+  keys.slice(25).forEach(function(k){ delete all[k]; });
+  for(var attempt = 0; attempt < 3; attempt++){
+    try{ localStorage.setItem(RF_CACHE_KEY, JSON.stringify(all)); return true; }
+    catch(e){ var ks = Object.keys(all).sort(function(a, b){ return all[a].ts - all[b].ts; }); if(ks.length <= 1){ try{ localStorage.removeItem(RF_CACHE_KEY); }catch(e2){} return false; } ks.slice(0, Math.ceil(ks.length / 2)).forEach(function(k){ if(k !== h) delete all[k]; }); }
+  }
+  return false;
+}
+function rfCacheKey(o){ return [RF_VERSION, RF_RULES_VERSION, RF_VALIDATOR_VERSION, RF.version, o.base, o.base !== 'auto' && RF.idx.bases[o.base] ? RF.idx.bases[o.base].version : 'auto', o.jd, o.company, o.title, o.mode, o.cover, o.sponsorship].join('\u0001'); }
+
+// ─── main flow ───
+var RF_STATE = null, RF_FINAL = null, RF_CONFIRMED = {};
+function rfVal(id, def){ var el = document.getElementById(id); return el ? (el.type === 'checkbox' ? el.checked : (el.value || '').trim()) : def; }
+function rfInputs(){ return { key:rfVal('apiKey', ''), company:rfVal('company', '') || 'Company', title:rfVal('jobTitle', '') || 'Role', loc:rfVal('location', ''), jd:rfVal('jd', ''),
+  mode:rfVal('rfMode', 'SMART') || 'SMART', cover:!!rfVal('rfCover', false), sponsorship:rfVal('rfSponsor', 'unknown') || 'unknown', base:rfVal('rfBase', 'auto') || 'auto' }; }
+
+// Manual base that is unapproved or unavailable: ask before falling back.
+function rfNeedsConfirm(o, pre){
+  if(o.base === 'auto' || rfBaseUsable(o.base) || RF_CONFIRMED[o.base]) return null;
+  var fb = pre ? pre.heuristic.rid : 'R2'; if(fb === o.base || !rfBaseUsable(fb)) fb = Object.keys(RF.idx.bases).filter(rfBaseUsable)[0];
+  return { base:o.base, fallback:fb, why:!RF.idx.bases[o.base] ? 'does not exist' : !RF.idx.bases[o.base].available ? 'has no imported content' : 'is not approved (status ' + RF.idx.bases[o.base].status + ')' };
+}
+function rfShowConfirm(n, then){
+  document.getElementById('vEmpty').style.display = 'none';
+  var box = document.getElementById('vReport'); box.style.display = 'block';
+  box.innerHTML = '<div class="ats-card"><div class="rf-note">' + esc(n.base) + ' ' + esc(n.why) + '. Nothing was sent to the API.</div><div style="margin-top:10px;display:flex;gap:8px"><button class="btn btn-primary" id="rfUseFb">Use ' + esc(n.fallback) + ' instead</button><button class="btn btn-secondary" id="rfCancelFb">Cancel</button></div></div>';
+  document.getElementById('rfUseFb').onclick = function(){ document.getElementById('rfBase').value = n.fallback; then(); };
+  document.getElementById('rfCancelFb').onclick = function(){ box.innerHTML = ''; setS('Cancelled. Pick an approved base.', 'info'); };
+  switchTab('review'); setS(esc(n.base) + ' needs confirmation before falling back.', 'info');
+}
+
+async function rfSmartTailor(){
+  var o = rfInputs();
+  if(!o.jd) return setS('Paste a job description first', 'err');
+  var pre = rfPreAnalyze(o.jd, o.company, o.sponsorship);
+  var nc = rfNeedsConfirm(o, pre); if(nc) return rfShowConfirm(nc, rfSmartTailor);
+  var hash = await rfHash(rfCacheKey(o));
+  var cached = rfCacheGet(hash), result, usage, fromCache = false, cacheNote = '';
+  lockBtns();
+  try{
+    if(cached){ result = cached.result; usage = cached.usage; fromCache = true; }
+    else{
+      if(!o.key){ unlockBtns(); return setS('API key required', 'err'); }
+      setS('<span class="spin"></span>&nbsp; One structured call: eligibility, evidence mapping, proposed changes...', 'info');
+      var r = await rfCallAPI(o.key, rfSystem(), rfBuildUser(o, pre));
+      result = r.input; usage = r.usage;
+      if(!rfCachePut(hash, { result:result, usage:usage })) cacheNote = ' Browser storage is full, so this result was not cached.';
+    }
+    RF_STATE = rfBuildState(rfSanitizeResult(result), pre, o);
+    RF_STATE.usage = usage; RF_STATE.fromCache = fromCache;
+    await rfRebuild();
+    switchTab('review');
+    var n = RF_STATE.changes, cnt = function(k){ return n.filter(function(c){ return c.v.cls === k; }).length; };
+    setS('&#10003; ' + n.length + ' proposed: ' + cnt('EXACT') + ' exact, ' + cnt('REWRITE') + ' rewrite (need your approval), ' + cnt('BLOCKED') + ' blocked' + (fromCache ? '. Cached, no API call.' : '.') + cacheNote, 'ok');
+  }catch(e){ setS('Error: ' + esc(e.message), 'err'); console.error(e); }
+  unlockBtns();
+}
+
+function rfBuildState(result, pre, o){
+  var notes = [], rid;
+  var manual = o.base !== 'auto';
+  if(manual){
+    rid = rfBaseUsable(o.base) || RF_CONFIRMED[o.base] ? o.base : rfNeedsConfirm(o, pre).fallback;
+    if(result.selected_resume && result.selected_resume !== rid) notes.push('Model suggested ' + result.selected_resume + '. Kept your selection, ' + rid + '.');
+  } else {
+    rid = rfBaseUsable(result.selected_resume) ? result.selected_resume : pre.heuristic.rid;
+    if(result.selected_resume && rid !== result.selected_resume) notes.push('Model picked ' + result.selected_resume + ', which is not an approved base. Using ' + rid + '.');
+  }
+  var baseDoc = rfDocFromBase(rid), sim = rfDocFromBase(rid), prior = {};
+  var ctx = { mode:o.mode, jd:o.jd, company:o.company, baseDoc:baseDoc, noEvidenceTech:pre.noEvidenceTech };
+  var changes = result.changes.map(function(c, i){
+    c.id = 'C' + (i + 1);
+    var orig = '';
+    var f = c.entry && rfFindEntry(sim, c.entry);
+    if(f && c.target_id){ var k = rfFindItem(f.entry, c.target_id); if(k >= 0) orig = f.entry.items[k].text; }
+    if(c.action === 'skills'){ var sk = rfSection(sim, 'skills'); orig = sk ? sk.line : ''; }
+    if(c.action === 'coursework'){ var ed = rfSection(sim, 'education'); var cw = ed && ed.entries.filter(function(e){ return e.coursework && e.coursework.length; })[0]; orig = cw ? cw.coursework.join(', ') : ''; }
+    c.v = rfClassify(c, sim, ctx, prior); c.original = orig;
+    c.accepted = c.v.cls === 'EXACT' && !result.no_change_recommended;
+    if(c.v.cls !== 'BLOCKED'){ var why = rfApplyOne(sim, c); if(why){ c.v.cls = 'BLOCKED'; c.v.issues.push({ level:'block', msg:why }); c.accepted = false; } }
+    prior[c.id] = c;
+    return c;
+  });
+  return { o:o, pre:pre, result:result, rid:rid, baseDoc:baseDoc, baseSnapshot:JSON.stringify(baseDoc), changes:changes, notes:notes, ctx:ctx,
+           cover:result.cover_letter && o.cover ? result.cover_letter : null, coverIssues:o.cover ? rfValidateCover(result.cover_letter, ctx) : [] };
+}
+
+async function rfRebuild(){
+  var st = RF_STATE; if(!st) return;
+  var rec = rfReconstruct(st);
+  var doc = rec.doc, notes = rfNormalizeSkills(doc);
+  st.skipped = rec.skipped; st.trimmed = [];
+  st.pages = await rfMeasurePages(rfTemplateHTML(doc, st.o.loc));
+  if(RF_STATE !== st) return;
+  var rel = {}; st.result.requirements.forEach(function(r){ if((RF_CREDIT[r.alignment] || 0) > 0) r.evidence_ids.forEach(function(e){ rel[e] = 1; }); });
+  var guard = 0;
+  while(st.pages && st.pages.pages > 1 && guard++ < 6){
+    var cut = rfPickTrim(doc, rel); if(!cut) break;
+    st.trimmed.push(cut.text);
+    notes = notes.concat(rfNormalizeSkills(doc));
+    st.pages = await rfMeasurePages(rfTemplateHTML(doc, st.o.loc));
+    if(RF_STATE !== st) return;
+  }
+  st.final = doc;
+  st.finalIssues = notes.concat(rec.skipped.map(function(s){ return { level:'warn', msg:s.id + ' not applied: ' + s.reason }; })).concat(rfFinalValidate(doc, st.ctx));
+  if(st.pages && st.pages.pages > 1) st.finalIssues.push({ level:'warn', msg:'Still over one page after trimming. Fonts and margins were not reduced; remove a bullet.' });
+  if(JSON.stringify(st.baseDoc) !== st.baseSnapshot) st.finalIssues.push({ level:'block', msg:'Internal error: base resume was mutated.' });
+  st.fit = rfFit(st.result.requirements, st.pre, st.o.jd);
+  st.covBefore = rfCoverage(st.baseDoc, st.result.requirements, st.pre);
+  st.covAfter = rfCoverage(doc, st.result.requirements, st.pre);
+  rfSetFinal(doc, st.finalIssues, st.o.loc);
+  coverText = null;
+  if(st.cover && !st.coverIssues.some(function(i){ return i.level === 'block'; })) coverText = st.cover.text;
+  var cp = document.getElementById('cPreview'), ce = document.getElementById('cEmpty'), dc = document.getElementById('dlC');
+  if(coverText){ cp.textContent = coverText; cp.style.display = 'block'; ce.style.display = 'none'; document.getElementById('cb').style.display = 'inline-flex'; dc.disabled = false; }
+  else { cp.style.display = 'none'; ce.style.display = ''; dc.disabled = true; }
+  rfRenderReview();
+}
+function rfPickTrim(doc, rel){
+  var order = [];
+  var ps = rfSection(doc, 'projects'), ex = rfSection(doc, 'experience');
+  if(ps) ps.entries.slice().reverse().forEach(function(e){ order.push(e); });
+  if(ex) ex.entries.slice().reverse().forEach(function(e){ order.push(e); });
+  for(var pass = 0; pass < 2; pass++) for(var i = 0; i < order.length; i++){
+    var it = order[i].items; if(it.length <= 1) continue;
+    for(var j = it.length - 1; j >= 0; j--) if(pass === 1 || !it[j].evidence.some(function(e){ return rel[e]; })) return it.splice(j, 1)[0];
+  }
+  return null;
+}
+function rfToggle(id, on){ var c = RF_STATE && RF_STATE.changes.filter(function(x){ return x.id === id; })[0]; if(c && c.v.cls !== 'BLOCKED'){ c.accepted = on; rfRebuild(); } }
+
+// Load the selected base with no AI, through the same validator and exporters.
+async function rfLoadBase(){
+  var o = rfInputs(); var pre = o.jd ? rfPreAnalyze(o.jd, o.company, o.sponsorship) : null;
+  if(o.base === 'auto'){ o.base = pre ? pre.heuristic.rid : 'R2'; }
+  var nc = rfNeedsConfirm(o, pre); if(nc) return rfShowConfirm(nc, rfLoadBase);
+  var rid = rfBaseUsable(o.base) || RF_CONFIRMED[o.base] ? o.base : 'R2';
+  RF_STATE = rfBuildState(rfSanitizeResult({ selected_resume:rid, changes:[], requirements:[], unsupported:[] }), pre || { eligibility:[], heuristic:{ rid:rid, scores:{} }, haveTech:[], noEvidenceTech:[] }, Object.assign(o, { base:rid, cover:false }));
+  RF_STATE.usage = null; RF_STATE.fromCache = true; RF_STATE.baseOnly = true;
+  await rfRebuild(); switchTab('resume');
+  setS('&#10003; ' + rid + ' loaded unchanged (no API call).', 'ok');
+}
+
+// ─── single export model ───
+function rfSetFinal(doc, issues, loc){
+  var blocked = issues.some(function(i){ return i.level === 'block'; });
+  RF_FINAL = blocked ? null : { doc:rfClone(doc), loc:loc, issues:issues };
+  var pv = document.getElementById('rPreview');
+  pv.textContent = rfRenderText(doc, loc) + (blocked ? '\n\n[Export disabled: fix the blocking issues in Tailor Review]' : '');
+  pv.style.display = 'block'; document.getElementById('rEmpty').style.display = 'none'; document.getElementById('rb').style.display = 'inline-flex';
+  ['dlR','dlP'].forEach(function(id){ var b = document.getElementById(id); if(b) b.disabled = blocked; });
+}
+function rfExportDoc(){
+  if(!RF_FINAL){ setS('Nothing validated to export. Run Smart Tailor or load a base first.', 'err'); return null; }
+  var again = rfFinalValidate(RF_FINAL.doc, RF_STATE ? RF_STATE.ctx : null).filter(function(i){ return i.level === 'block'; });
+  if(again.length){ setS('Export blocked: ' + esc(again[0].msg), 'err'); return null; }
+  return RF_FINAL;
+}
+
+// ─── rendering: one fixed template (your R1–R4 design) ───
+function rfContactLoc(loc){ return loc || RF.data.contact.location; }
+function rfRenderText(doc, loc){
+  var c = RF.data.contact, L = [c.name, rfContactLoc(loc) + ' | ' + c.phone + ' | ' + c.email, c.linkedin + ' | ' + c.github];
+  doc.sections.forEach(function(s){
+    L.push(''); L.push(s.heading);
+    (s.entries || []).forEach(function(e){ L.push(e.header + (e.date ? '    ' + e.date : '')); (e.items || []).forEach(function(it){ L.push('• ' + it.text); }); if(e.coursework && e.coursework.length) L.push('Coursework: ' + e.coursework.join(', ')); });
+    (s.lines || []).forEach(function(l){ L.push(l); });
+    if(s.line) L.push(s.line);
+  });
+  return L.join('\n');
+}
+function rfTemplateHTML(doc, loc){
+  var c = RF.data.contact, h = '<div class="pg"><div class="ct"><div class="nm">' + esc(c.name) + '</div><div class="cl">' + esc(rfContactLoc(loc)) + ' | ' + esc(c.phone) + ' | ' + esc(c.email) + '</div><div class="cl">' + esc(c.linkedin) + ' | ' + esc(c.github) + '</div>';
+  doc.sections.forEach(function(s){
+    h += '<h2>' + esc(s.heading) + '</h2>';
+    (s.entries || []).forEach(function(e){
+      h += '<div class="eh"><b>' + esc(e.header) + '</b><span>' + esc(e.date || '') + '</span></div>';
+      (e.items || []).forEach(function(it){ h += '<div class="bl"><span>•</span><span>' + esc(it.text) + '</span></div>'; });
+      if(e.coursework && e.coursework.length) h += '<div class="cw">Coursework: ' + esc(e.coursework.join(', ')) + '</div>';
+    });
+    (s.lines || []).forEach(function(l){ h += '<div class="ln">' + esc(l) + '</div>'; });
+    if(s.line) h += '<div class="ln">' + esc(s.line) + '</div>';
+  });
+  h += '</div></div>';
+  var css = '@page{size:letter;margin:0}*{box-sizing:border-box}html,body{margin:0;background:#fff}'
+    + '.pg{width:8.5in;padding:0.55in 0.65in 0.5in;font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;font-size:10.5pt;line-height:1.245;color:#20252B}'
+    + '.nm{text-align:center;font-weight:700;font-size:25pt;line-height:1.2;color:#19374D}.cl{text-align:center;font-size:10pt}'
+    + 'h2{font-size:11pt;color:#19374D;margin:8pt 0 3pt;padding-bottom:2pt;border-bottom:0.5pt solid #9AAAB5;break-after:avoid}'
+    + '.eh{display:flex;justify-content:space-between;gap:12pt;margin:4pt 0 1pt;break-after:avoid}.eh span{font-size:10pt}'
+    + '.bl{display:flex;margin:0 0 1.2pt}.bl span:first-child{flex:0 0 0.16in}.cw{font-size:10pt}';
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Dhruvin_Jhaveri_Resume</title><style>' + css + '</style></head><body>' + h + '</body></html>';
+}
+// Page-fit estimate: rendered content height against the printable height (11in minus top and bottom margins).
+function rfMeasurePages(html){
+  return new Promise(function(resolve){
+    try{
+      var f = document.createElement('iframe');
+      f.style.cssText = 'position:fixed;left:-10000px;top:0;width:8.5in;height:11in;border:0;visibility:hidden';
+      document.body.appendChild(f);
+      var doc = f.contentDocument; doc.open(); doc.write(html); doc.close();
+      var finish = function(){
+        var ct = doc.querySelector('.ct'), px = ct ? ct.getBoundingClientRect().height : 0;
+        var inch = f.contentWindow && f.contentWindow.innerWidth ? f.contentWindow.innerWidth / 8.5 : 96;
+        document.body.removeChild(f);
+        if(!px) return resolve(null);
+        var hin = px / inch, printable = 11 - 0.55 - 0.5;
+        resolve({ pages:Math.max(1, Math.ceil(hin / printable - 0.001)), heightIn:Math.round(hin * 100) / 100, printableIn:printable });
+      };
+      if(doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function(){ setTimeout(finish, 30); }); else setTimeout(finish, 60);
+    }catch(e){ resolve(null); }
+  });
+}
+function rfPrintPDF(){
+  var F = rfExportDoc(); if(!F) return;
+  var w = window.open('', '_blank'); if(!w) return setS('Allow pop-ups to export the PDF', 'err');
+  w.document.open(); w.document.write(rfTemplateHTML(F.doc, F.loc)); w.document.close();
+  setTimeout(function(){ w.focus(); w.print(); }, 300);
+  logEntry('resume'); setS('&#10003; Print dialog opened: Save as PDF, Letter, margins None, scale 100%.', 'ok');
+}
+
+// DOCX: same content model, formatting copied from your R1–R4 files.
+function rfXml(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function rfDocxXML(doc, loc){
+  var links = [], c = RF.data.contact;
+  function run(t, o){ o = o || {}; return '<w:r><w:rPr>' + (o.b ? '<w:b/>' : '<w:b w:val="0"/>') + (o.color ? '<w:color w:val="' + o.color + '"/>' : '') + (o.sz ? '<w:sz w:val="' + o.sz + '"/><w:szCs w:val="' + o.sz + '"/>' : '') + '</w:rPr>' + (o.tab ? '<w:tab/>' : '') + '<w:t xml:space="preserve">' + rfXml(t) + '</w:t></w:r>'; }
+  function link(url){ var id = 'rIdL' + (links.length + 1); links.push({ id:id, url:url }); return '<w:hyperlink r:id="' + id + '" w:history="1">' + run(url, { sz:20 }) + '</w:hyperlink>'; }
+  var P = [];
+  P.push('<w:p><w:pPr><w:jc w:val="center"/></w:pPr>' + run(c.name, { b:true, color:'19374D', sz:50 }) + '</w:p>');
+  P.push('<w:p><w:pPr><w:jc w:val="center"/></w:pPr>' + run(rfContactLoc(loc) + ' | ' + c.phone + ' | ' + c.email, { sz:20 }) + '</w:p>');
+  P.push('<w:p><w:pPr><w:jc w:val="center"/></w:pPr>' + link(c.linkedin) + run(' | ', { sz:20 }) + link(c.github) + '</w:p>');
+  var H = '<w:pPr><w:keepNext/><w:spacing w:before="160" w:after="60"/><w:pBdr><w:bottom w:val="single" w:sz="4" w:color="9AAAB5" w:space="2"/></w:pBdr></w:pPr>';
+  var E = '<w:pPr><w:keepNext/><w:tabs><w:tab w:pos="10368" w:val="right"/></w:tabs><w:spacing w:before="80" w:after="20"/></w:pPr>';
+  var BL = '<w:pPr><w:tabs><w:tab w:pos="230" w:val="left"/></w:tabs><w:spacing w:after="24"/><w:ind w:left="230" w:hanging="230"/></w:pPr>';
+  doc.sections.forEach(function(s){
+    P.push('<w:p>' + H + run(s.heading, { b:true, color:'19374D', sz:22 }) + '</w:p>');
+    (s.entries || []).forEach(function(e){
+      P.push('<w:p>' + E + run(e.header, { b:true, sz:21 }) + (e.date ? run(e.date, { sz:20, tab:true }) : '') + '</w:p>');
+      (e.items || []).forEach(function(it){ P.push('<w:p>' + BL + '<w:r><w:rPr><w:b w:val="0"/></w:rPr><w:t>•</w:t><w:tab/><w:t xml:space="preserve">' + rfXml(it.text) + '</w:t></w:r></w:p>'); });
+      if(e.coursework && e.coursework.length) P.push('<w:p>' + run('Coursework: ' + e.coursework.join(', '), { sz:20 }) + '</w:p>');
+    });
+    (s.lines || []).forEach(function(l){ P.push('<w:p>' + run(l, { sz:21 }) + '</w:p>'); });
+    if(s.line) P.push('<w:p>' + run(s.line, { sz:21 }) + '</w:p>');
+  });
+  var xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
+    + P.join('') + '<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="792" w:right="936" w:bottom="720" w:left="936" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr></w:body></w:document>';
+  return { xml:xml, links:links };
+}
+function rfDocxZip(doc, loc){
+  var d = rfDocxXML(doc, loc), z = new JSZip();
+  z.file('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/></Types>');
+  z.file('_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+  z.file('word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>' + d.links.map(function(l){ return '<Relationship Id="' + l.id + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="' + rfXml(l.url) + '" TargetMode="External"/>'; }).join('') + '</Relationships>');
+  z.file('word/styles.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="21"/><w:szCs w:val="21"/><w:lang w:val="en-US"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="245" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/><w:pPr><w:spacing w:after="0" w:line="245" w:lineRule="auto"/></w:pPr><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:color w:val="20252B"/><w:sz w:val="21"/></w:rPr></w:style></w:styles>');
+  z.file('word/settings.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:defaultTabStop w:val="720"/><w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat></w:settings>');
+  z.file('word/document.xml', d.xml);
+  return z;
+}
+async function downloadResume(){
+  var F = rfExportDoc(); if(!F) return;
+  try{
+    var blob = await rfDocxZip(F.doc, F.loc).generateAsync({ type:'blob', mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+    var co = rfVal('company', '') || F.doc.rid;
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Dhruvin_Jhaveri_Resume_' + co.replace(/[^A-Za-z0-9]+/g, '_') + '.docx';
+    document.body.appendChild(a); a.click(); setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(a.href); }, 200);
+    logEntry('resume'); setS('&#10003; Resume DOCX downloaded and logged to Tracker.', 'ok');
+  }catch(e){ setS('DOCX error: ' + esc(e.message), 'err'); }
+}
+
+// ─── data import / export ───
+function rfImportFile(input){
+  var f = input.files && input.files[0]; if(!f) return;
+  var r = new FileReader();
+  r.onload = function(){
+    try{
+      var inc = JSON.parse(r.result);
+      if(inc.format !== 'resumeforge-import/1') throw new Error('format must be "resumeforge-import/1"');
+      var d = rfClone(RF.data);
+      ['roles','projects','education'].forEach(function(k){ Object.assign(d[k], inc[k] || {}); });
+      Object.keys(inc.bases || {}).forEach(function(rid){ if(rid === 'R0') return; d.bases[rid] = inc.bases[rid]; });
+      d.alternatives = rfArr(d.alternatives).concat(rfArr(inc.alternatives));
+      var byId = {}; rfArr(d.evidence).forEach(function(e){ if(e && e.id) byId[e.id] = e; });
+      var anon = rfArr(d.evidence).filter(function(e){ return e && !e.id; });
+      rfArr(inc.evidence).forEach(function(e){ if(e && e.id) byId[e.id] = Object.assign({}, byId[e.id] || {}, e); else if(e) anon.push(e); });
+      d.evidence = Object.keys(byId).map(function(k){ return byId[k]; }).concat(anon);
+      if(inc.unverified) d.unverified = rfArr(d.unverified).concat(rfArr(inc.unverified));
+      if(inc.content_version) d.content_version = inc.content_version;
+      rfSetData(d);
+      try{ localStorage.setItem(RF_DATA_KEY, JSON.stringify(d)); }catch(e){ setS('Imported for this session only: browser storage is full.', 'info'); }
+      rfRefreshBaseSelect(); setS('&#10003; Imported. Evidence version is now ' + RF.version + '; older cached results no longer match.', 'ok');
+    }catch(e){ setS('Import failed: ' + esc(e.message), 'err'); }
+    input.value = '';
+  };
+  r.readAsText(f);
+}
+function rfExportData(){
+  var blob = new Blob([JSON.stringify(RF.data, null, 1)], { type:'application/json' });
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'resumeforge_data.json'; document.body.appendChild(a); a.click(); setTimeout(function(){ document.body.removeChild(a); }, 200);
+}
+function rfResetData(){ try{ localStorage.removeItem(RF_DATA_KEY); }catch(e){} rfSetData(rfClone(RF_DEFAULT_DATA)); rfRefreshBaseSelect(); setS('&#10003; Back to the built-in R1–R4.', 'ok'); }
+function rfRefreshBaseSelect(){
+  var sel = document.getElementById('rfBase'); if(!sel) return;
+  var cur = sel.value || 'auto';
+  sel.innerHTML = '<option value="auto">Auto: recommend the best approved base</option>' + ['R1','R2','R3','R4'].map(function(rid){
+    var b = RF.idx.bases[rid], st = !b ? 'missing' : !b.available ? 'unavailable' : b.status === 'APPROVED' ? 'approved' : b.status.toLowerCase();
+    return '<option value="' + rid + '">' + rid + ': ' + (b ? b.label : RF_BASE_LABELS[rid]) + ' (' + st + ')</option>';
+  }).join('');
+  sel.value = cur;
+}
+
+// ─── review UI (compact) ───
+function rfPill(s){ var m = { EXACT:'rf-ok', OK:'rf-ok', DIRECT:'rf-ok', REWRITE:'rf-mid', warn:'rf-mid', UNKNOWN:'rf-mid', UNCLEAR:'rf-mid', GAP:'rf-mid', TRANSFERABLE:'rf-mid', BLOCKED:'rf-bad', block:'rf-bad', BLOCKER:'rf-bad', POSSIBLE_BLOCKER:'rf-bad', UNSUPPORTED:'rf-bad' }; return '<span class="rf-pill ' + (m[s] || 'rf-mid') + '">' + esc(String(s)) + '</span>'; }
+function rfEv(ids){ return rfArr(ids).map(function(id){ var e = RF.idx.evidence[id], b = RF.idx.bullets[id]; var tip = e ? e.status + ' · ' + (e.inclusion && e.inclusion.length ? 'in ' + e.inclusion.join(',') : 'in no base') + ': ' + e.text : b ? 'approved bullet, in ' + b.sources.join(',') + ': ' + b.text : 'unknown'; return '<span class="rf-ev" title="' + esc(tip) + '">' + esc(id) + '</span>'; }).join(' '); }
+function rfScoreLine(label, s){ return '<span class="rf-score"><b>' + s.total + '</b> ' + label + '</span>'; }
+function rfRenderReview(){
+  var st = RF_STATE; if(!st || !st.fit) return;
+  var r = st.result, b = RF.idx.bases[st.rid], u = st.usage || {};
+  document.getElementById('vEmpty').style.display = 'none';
+  var box = document.getElementById('vReport'); box.style.display = 'block'; document.getElementById('vb').style.display = 'inline-flex';
+  var h = '<div class="rf-wrap"><div class="ats-card"><div class="ats-card-head"><div class="ats-card-label">' + esc(st.rid) + ' ' + esc(b.label) + ' · ' + esc(b.status.toLowerCase()) + ' · ' + esc(st.o.mode) + '</div>'
+    + '<div>' + rfScoreLine('candidate fit', st.fit) + rfScoreLine('coverage before', st.covBefore) + rfScoreLine('after', st.covAfter) + '</div></div>'
+    + '<div class="ats-card-body">Heuristic alignment, not an ATS score or interview prediction. ' + (st.fit.uncertain ? st.fit.uncertain + ' requirement(s) UNCLEAR, given no credit. ' : '') + esc(r.selection_reason || '') + '</div>'
+    + st.notes.map(function(n){ return '<div class="rf-note">' + esc(n) + '</div>'; }).join('')
+    + (r.no_change_recommended ? '<div class="rf-note rf-good">Base already well aligned; nothing preselected.</div>' : '')
+    + (st.baseOnly ? '' : '<div class="ats-card-body">' + (st.fromCache ? 'Cached result, no API call.' : 'API: 1 call, ' + (u.input_tokens || 0) + ' in, ' + (u.cache_read_input_tokens || 0) + ' cache read, ' + (u.cache_creation_input_tokens || 0) + ' cache write, ' + (u.output_tokens || 0) + ' out.') + '</div>') + '</div>';
+  var elig = st.pre.eligibility.slice(); r.eligibility.forEach(function(e){ if(!elig.some(function(x){ return x.type === e.type; })) elig.push(e); });
+  if(elig.length) h += '<div class="ats-card"><div class="ats-card-label">Eligibility (separate from fit)</div>' + elig.map(function(e){ return '<div class="rf-line">' + rfPill(e.status) + ' <b>' + esc(e.type) + '</b> ' + esc(e.note) + '<div class="rf-q">JD: "' + esc(e.jd_text) + '"</div></div>'; }).join('') + '</div>';
+  if(!st.baseOnly){
+    h += '<div class="ats-card"><div class="ats-card-head"><div class="ats-card-label">Proposed changes (' + st.changes.length + ')</div></div>';
+    if(!st.changes.length) h += '<div class="ats-card-body">No changes proposed.</div>';
+    st.changes.forEach(function(c){
+      var dis = c.v.cls === 'BLOCKED';
+      var prop = c.action === 'skills' ? (c._skills || c.skills_line) : c.action === 'coursework' ? (c._courses || c.coursework).join(', ') : c.action === 'add_project' ? (RF.idx.variants[c.project_variant] ? RF.idx.variants[c.project_variant].header : c.project_variant) : c.action === 'remove_project' ? 'Remove project ' + c.entry : c.action === 'move' ? 'Move after ' + (c.after_id || '?') : c.action === 'remove' ? '(removed)' : c.v.cls === 'EXACT' && RF.idx.bullets[c.source_bullet_id] ? RF.idx.bullets[c.source_bullet_id].text : (c._text || c.proposed);
+      var skip = (st.skipped || []).filter(function(s){ return s.id === c.id; })[0];
+      h += '<div class="rf-chg' + (dis ? ' rf-dis' : '') + '"><label class="rf-chk"><input type="checkbox" ' + (c.accepted ? 'checked' : '') + (dis ? ' disabled' : '') + ' onchange="rfToggle(\'' + c.id + '\',this.checked)"> <b>' + c.id + '</b> ' + esc(c.action) + ' · ' + esc(c.entry || c.action) + ' ' + rfPill(c.v.cls) + (c.v.deps.length ? ' <span class="rf-q">needs ' + esc(c.v.deps.join(', ')) + '</span>' : '') + '</label>'
+        + (c.original ? '<div class="rf-old">' + esc(c.original) + '</div>' : '') + '<div class="rf-new">' + esc(prop || '') + '</div>'
+        + '<div class="rf-meta">Evidence ' + (rfEv(c.v.cls === 'EXACT' && c.source_bullet_id ? [c.source_bullet_id] : c.evidence_ids) || 'none') + ' · ' + esc((c.requirement_ids || []).join(', ')) + ' · ' + esc(c.reason) + '</div>'
+        + (skip ? '<div class="rf-issue">' + rfPill('warn') + ' Not applied: ' + esc(skip.reason) + '</div>' : '')
+        + c.v.issues.map(function(i){ return '<div class="rf-issue">' + rfPill(i.level) + ' ' + esc(i.msg) + '</div>'; }).join('') + '</div>';
+    });
+    h += '</div>';
+    var gaps = r.unsupported;
+    if(gaps.length || st.pre.noEvidenceTech.length) h += '<div class="ats-card"><div class="ats-card-label">Unsupported qualifications (kept off the resume)</div>' + gaps.map(function(g){ return '<div class="rf-line">' + rfPill('UNSUPPORTED') + ' ' + esc(g.text || g.requirement_id) + ' <span class="rf-q">' + esc(g.why) + '</span></div>'; }).join('') + (st.pre.noEvidenceTech.length ? '<div class="rf-q">JD tech with no evidence: ' + esc(st.pre.noEvidenceTech.join(', ')) + '</div>' : '') + '</div>';
+    if(r.requirements.length) h += '<details class="ats-card"><summary class="ats-card-label">Requirement map (' + r.requirements.length + ')</summary>' + r.requirements.map(function(q){ return '<div class="rf-line">' + rfPill(q.alignment) + ' ' + esc(q.text) + ' <span class="rf-q">' + esc(q.category) + '</span> ' + rfEv(q.evidence_ids) + '</div>'; }).join('') + '</details>';
+  }
+  var evIds = Object.keys(RF.idx.evidence), held = evIds.filter(function(id){ return !rfVerified(id); });
+  var outside = evIds.filter(function(id){ return rfVerified(id) && RF.idx.evidence[id].inclusion.indexOf(st.rid) < 0; });
+  h += '<details class="ats-card"><summary class="ats-card-label">Evidence bank: ' + (evIds.length - held.length) + ' verified (' + outside.length + ' not in ' + esc(st.rid) + ') · ' + held.length + ' held for confirmation</summary>'
+    + held.map(function(id){ var e = RF.idx.evidence[id]; return '<div class="rf-line">' + rfPill(e.status) + ' <span class="rf-ev">' + esc(id) + '</span> ' + esc(e.text) + (e.note ? ' <span class="rf-q">' + esc(e.note) + '</span>' : '') + '</div>'; }).join('')
+    + '<div class="rf-q" style="margin-top:8px">Held claims are never sent to the model and their numbers are blocked from export. To restore one, import it again with the same id and "status": "VERIFIED".</div></details>';
+  var blocks = st.finalIssues.filter(function(i){ return i.level === 'block'; });
+  h += '<div class="ats-card"><div class="ats-card-head"><div class="ats-card-label">Final resume</div><div class="ats-card-score">' + (blocks.length ? 'export blocked' : 'ready to export') + ' · ' + (st.pages ? 'page-fit estimate ' + st.pages.pages + ' (' + st.pages.heightIn + ' of ' + st.pages.printableIn + ' in)' : 'page fit not measured') + '</div></div>'
+    + st.trimmed.map(function(t){ return '<div class="rf-issue">' + rfPill('warn') + ' Trimmed to fit: ' + esc(t) + '</div>'; }).join('')
+    + (st.finalIssues.length ? st.finalIssues.map(function(i){ return '<div class="rf-issue">' + rfPill(i.level) + ' ' + esc(i.msg) + '</div>'; }).join('') : '<div class="rf-note rf-good">Final checks passed. Word may paginate slightly differently; open the DOCX once.</div>') + '</div>';
+  if(st.cover){
+    h += '<div class="ats-card"><div class="ats-card-label">Cover letter (' + rfWords(st.cover.text) + ' words, ' + st.cover.claims.length + ' evidence-backed claims)</div><div class="li-msg">' + esc(st.cover.text) + '</div>'
+      + st.coverIssues.map(function(i){ return '<div class="rf-issue">' + rfPill(i.level) + ' ' + esc(i.msg) + '</div>'; }).join('') + '</div>';
+  }
+  if(r.warnings.length) h += '<div class="ats-card"><div class="ats-card-label">Model warnings</div>' + r.warnings.map(function(w){ return '<div class="rf-line">' + esc(w) + '</div>'; }).join('') + '</div>';
+  box.innerHTML = h + '</div>';
+}
+
+// Free-text check for LinkedIn drafts (not evidence-mapped, so numbers and hard claims only).
+function rfFreeTextIssues(text){
+  var have = { '2026':1, '2027':1, '16':1 }; rfNums(rfVerifiedCorpus()).forEach(function(n){ have[n] = 1; });
+  var out = rfNums(text).filter(function(n){ return !have[n]; }).map(function(n){ return 'number ' + n + ' is not in your approved resumes'; });
+  RF_CLAIM_RULES.slice(0, 5).forEach(function(r){ if(r.re.test(text)) out.push(r.msg); });
+  return out;
+}
+
+// ─── boot ───
+rfLoadData();
+document.addEventListener('DOMContentLoaded',function(){updateTrackerBadge();rfRefreshBaseSelect();});
+if(document.readyState!=='loading'){rfRefreshBaseSelect();}
 </script>
 </body>
 </html>
