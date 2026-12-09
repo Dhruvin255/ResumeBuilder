@@ -1,0 +1,604 @@
+{
+ "format": "resumeforge-import/1",
+ "content_version": "2026-12-08.2",
+ "contact": {
+  "name": "DHRUVIN JHAVERI",
+  "location": "Los Angeles, CA",
+  "phone": "(602) 793-6561",
+  "email": "djhaveri99@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/dhruvinjhaveri",
+  "github": "https://github.com/Dhruvin255"
+ },
+ "roles": {
+  "aws": {
+   "company": "Amazon Web Services",
+   "title": "SDE Intern, Redshift Serverless",
+   "dates": "May – Aug 2025"
+  },
+  "imarticus": {
+   "company": "Imarticus Learning",
+   "title": "Product Enablement Intern",
+   "dates": "Jan – May 2024"
+  },
+  "paypoint": {
+   "company": "PayPoint India",
+   "title": "Data Analyst Intern",
+   "dates": "Apr – Jul 2023"
+  }
+ },
+ "projects": {
+  "bwtree": {
+   "name": "Bw-Tree"
+  },
+  "layercodec": {
+   "name": "Layer Codec"
+  },
+  "resumeforge": {
+   "name": "ResumeForge"
+  },
+  "toxic": {
+   "name": "Toxic Comment Classification"
+  }
+ },
+ "education": {
+  "usc": {
+   "school": "University of Southern California",
+   "degree": "M.S. Computer Science",
+   "date": "Dec 2026"
+  },
+  "nmims": {
+   "school": "NMIMS University",
+   "degree": "B.Tech. Computer Engineering, GPA: 3.61/4.0",
+   "date": "May 2024"
+  }
+ },
+ "bases": {
+  "R1": {
+   "label": "Systems and Infrastructure",
+   "status": "APPROVED",
+   "source": "Dhruvin_Jhaveri_R1_Systems.docx",
+   "sections": [
+    {
+     "type": "experience",
+     "heading": "EXPERIENCE",
+     "entries": [
+      {
+       "key": "aws",
+       "bullets": [
+        "Extended the C++ autoscaling engine to adjust Redshift Serverless compute capacity based on query latency targets.",
+        "Designed configurable scaling thresholds so engineers could tune resizing behavior without changing source code.",
+        "Persisted workload history to Amazon S3 to inform scaling decisions using past query behavior."
+       ]
+      },
+      {
+       "key": "imarticus",
+       "bullets": [
+        "Automated telephony data collection with Python and Selenium, reducing manual processing time by 90%."
+       ]
+      },
+      {
+       "key": "paypoint",
+       "bullets": [
+        "Developed a Node.js REST API to serve model predictions and tested backend functionality on AWS EC2."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "projects",
+     "heading": "ENGINEERING PROJECTS",
+     "entries": [
+      {
+       "key": "bwtree",
+       "header": "Bw-Tree | Concurrent Database Index",
+       "date": "2026",
+       "bullets": [
+        "Implemented a latch-free C++ index using atomic compare-and-swap delta updates and epoch-based memory reclamation.",
+        "Integrated the index into PostgreSQL 16 through its native index access method interface and IndexAmRoutine callbacks.",
+        "Developed SQL correctness checks, multithreaded stress tests and YCSB-style workload benchmarks; used ThreadSanitizer to investigate races."
+       ]
+      },
+      {
+       "key": "layercodec",
+       "header": "Layer Codec | Concurrent Video Processing",
+       "date": "2026",
+       "bullets": [
+        "Designed a Java 21 video codec with a self-contained binary format and three selectable compression modes.",
+        "Built a bounded-memory parallel decoder with ordered frame delivery, frame caching and real-time HD playback.",
+        "Validated the codec and player with 234 JUnit tests, including serial/parallel decoding equivalence and reference-frame consistency."
+       ]
+      },
+      {
+       "key": "resumeforge",
+       "header": "ResumeForge | LLM-Powered Application Tool",
+       "date": "",
+       "bullets": [
+        "Built a JavaScript application using the Anthropic API to generate tailored resumes, cover letters and outreach messages.",
+        "Implemented numerical claim validation against source evidence, DOCX export and application tracking."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "education",
+     "heading": "EDUCATION",
+     "entries": [
+      {
+       "key": "usc",
+       "coursework": [
+        "Database Systems",
+        "Analysis of Algorithms",
+        "Modern Data Management and Processing"
+       ]
+      },
+      {
+       "key": "nmims"
+      }
+     ]
+    },
+    {
+     "type": "lines",
+     "heading": "RESEARCH & LEADERSHIP",
+     "lines": [
+      "IEEE ICISAA 2024: Co-authored research evaluating BERT, GRU and LSTM for toxic comment classification.",
+      "Study Australia Entrepreneurship Challenge: Runner-up | GDSC: Competitive coding leadership."
+     ]
+    },
+    {
+     "type": "skills",
+     "heading": "TECHNICAL SKILLS",
+     "line": "C++, Java, Python, SQL | PostgreSQL, AWS, Linux, Git, JUnit"
+    }
+   ]
+  },
+  "R2": {
+   "label": "General SWE and Backend",
+   "status": "APPROVED",
+   "source": "Dhruvin_Jhaveri_R2_SWE.pdf (text extraction)",
+   "sections": [
+    {
+     "type": "experience",
+     "heading": "EXPERIENCE",
+     "entries": [
+      {
+       "key": "aws",
+       "bullets": [
+        "Extended the C++ autoscaling engine to adjust cloud database compute capacity based on query latency targets.",
+        "Designed configurable scaling thresholds so engineers could tune resizing behavior without changing source code.",
+        "Persisted workload history to Amazon S3 to inform scaling decisions using past query behavior."
+       ]
+      },
+      {
+       "key": "imarticus",
+       "bullets": [
+        "Developed a BERT and spaCy NLP pipeline to evaluate IVR call transcripts for service quality and compliance.",
+        "Automated telephony data collection with Python and Selenium, reducing manual processing time by 90%."
+       ]
+      },
+      {
+       "key": "paypoint",
+       "bullets": [
+        "Built an XGBoost credit-risk model using recursive feature elimination and GridSearchCV hyperparameter tuning.",
+        "Developed a Node.js REST API to serve model predictions, tested the backend on AWS EC2 and built lending-risk dashboards."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "projects",
+     "heading": "ENGINEERING PROJECTS",
+     "entries": [
+      {
+       "key": "bwtree",
+       "header": "Bw-Tree | Concurrent Database Index",
+       "date": "2026",
+       "bullets": [
+        "Implemented a latch-free C++ index using atomic compare-and-swap delta updates and epoch-based memory reclamation.",
+        "Integrated the index into PostgreSQL 16 as a native access method; evaluated correctness with SQL reference results, multithreaded stress tests and benchmarks."
+       ]
+      },
+      {
+       "key": "layercodec",
+       "header": "Layer Codec | Motion-Adaptive Video Compression",
+       "date": "2026",
+       "bullets": [
+        "Designed a Java 21 video codec with a custom binary format, motion-based segmentation and independently configurable foreground and background compression.",
+        "Built a bounded-memory parallel decoder with ordered frame delivery and real-time HD playback.",
+        "Validated the codec and player with 234 JUnit tests, including serial/parallel decoding equivalence and malformed-file rejection."
+       ]
+      },
+      {
+       "key": "resumeforge",
+       "header": "ResumeForge | LLM-Powered Application Tool",
+       "date": "",
+       "bullets": [
+        "Built a JavaScript application using the Anthropic API to generate tailored resumes, cover letters and outreach messages.",
+        "Implemented numerical claim validation against source evidence, DOCX export and application tracking."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "education",
+     "heading": "EDUCATION",
+     "entries": [
+      {
+       "key": "usc",
+       "coursework": [
+        "Database Systems",
+        "Analysis of Algorithms",
+        "Web Technologies",
+        "Modern Data Management and Processing"
+       ]
+      },
+      {
+       "key": "nmims"
+      }
+     ]
+    },
+    {
+     "type": "lines",
+     "heading": "RESEARCH & LEADERSHIP",
+     "lines": [
+      "IEEE ICISAA 2024: Co-authored research evaluating BERT, GRU and LSTM for toxic comment classification.",
+      "Study Australia Entrepreneurship Challenge: Runner-up | GDSC: Competitive coding leadership."
+     ]
+    },
+    {
+     "type": "skills",
+     "heading": "TECHNICAL SKILLS",
+     "line": "C++, Java, Python, SQL, JavaScript | AWS, PostgreSQL, Node.js, MongoDB, Git, Linux, LLM APIs"
+    }
+   ]
+  },
+  "R3": {
+   "label": "Multimedia and Algorithms",
+   "status": "APPROVED",
+   "source": "Dhruvin_Jhaveri_R3_Multimedia.docx",
+   "sections": [
+    {
+     "type": "experience",
+     "heading": "EXPERIENCE",
+     "entries": [
+      {
+       "key": "aws",
+       "bullets": [
+        "Extended the C++ autoscaling engine to adjust Redshift Serverless compute capacity based on query latency targets.",
+        "Designed configurable scaling thresholds so engineers could tune resizing behavior without changing source code."
+       ]
+      },
+      {
+       "key": "imarticus",
+       "bullets": [
+        "Automated telephony data collection with Python and Selenium, reducing manual processing time by 90%."
+       ]
+      },
+      {
+       "key": "paypoint",
+       "bullets": [
+        "Developed a Node.js REST API to serve model predictions and tested backend functionality on AWS EC2."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "projects",
+     "heading": "ENGINEERING PROJECTS",
+     "entries": [
+      {
+       "key": "layercodec",
+       "header": "Layer Codec | Motion-Adaptive Video Compression",
+       "date": "2026",
+       "bullets": [
+        "Designed a Java 21 codec with a custom binary format, 8×8 DCT and independently configurable foreground and background quantization.",
+        "Separated camera motion from independent object motion using hierarchical block matching, RANSAC homography, region growing and temporal voting.",
+        "Implemented run-length coding and motion-compensated prediction; the latter reduced file size by 36–51% versus baseline within 0.3 dB PSNR across four test clips.",
+        "Built a bounded-memory parallel decoder with ordered frame delivery and real-time HD playback.",
+        "Validated the codec and player with 234 JUnit tests; rejected experimental prediction and segmentation strategies when benchmarks exposed regressions."
+       ]
+      },
+      {
+       "key": "bwtree",
+       "header": "Bw-Tree | Concurrent Database Index",
+       "date": "2026",
+       "bullets": [
+        "Implemented a latch-free C++ index using atomic compare-and-swap delta updates and epoch-based memory reclamation.",
+        "Developed SQL correctness checks, multithreaded stress tests and YCSB-style workload benchmarks; used ThreadSanitizer to investigate races."
+       ]
+      },
+      {
+       "key": "resumeforge",
+       "header": "ResumeForge | LLM-Powered Application Tool",
+       "date": "",
+       "bullets": [
+        "Integrated the Anthropic API with numerical claim validation and document export."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "education",
+     "heading": "EDUCATION",
+     "entries": [
+      {
+       "key": "usc",
+       "coursework": [
+        "Multimedia Systems Design",
+        "Analysis of Algorithms",
+        "Database Systems",
+        "Foundations of Artificial Intelligence"
+       ]
+      },
+      {
+       "key": "nmims"
+      }
+     ]
+    },
+    {
+     "type": "lines",
+     "heading": "RESEARCH & LEADERSHIP",
+     "lines": [
+      "IEEE ICISAA 2024: Co-authored research evaluating BERT, GRU and LSTM for toxic comment classification.",
+      "Study Australia Entrepreneurship Challenge: Runner-up | GDSC: Competitive coding leadership."
+     ]
+    },
+    {
+     "type": "skills",
+     "heading": "TECHNICAL SKILLS",
+     "line": "Java, C++, Python, SQL | FFmpeg, Gradle, JUnit, Linux, Git, OpenCV"
+    }
+   ]
+  },
+  "R4": {
+   "label": "Applied AI and Data",
+   "status": "APPROVED",
+   "source": "Dhruvin_Jhaveri_R4_AI_Data.docx",
+   "sections": [
+    {
+     "type": "experience",
+     "heading": "EXPERIENCE",
+     "entries": [
+      {
+       "key": "aws",
+       "bullets": [
+        "Extended the C++ autoscaling engine to adjust Redshift Serverless compute capacity based on query latency targets.",
+        "Persisted workload history to Amazon S3 to inform scaling decisions using past query behavior."
+       ]
+      },
+      {
+       "key": "imarticus",
+       "bullets": [
+        "Developed a BERT and spaCy NLP pipeline to evaluate IVR call transcripts for service quality and compliance.",
+        "Automated telephony data collection with Python and Selenium, reducing manual processing time by 90%.",
+        "Developed Node.js API functionality and MongoDB-backed reporting workflows."
+       ]
+      },
+      {
+       "key": "paypoint",
+       "bullets": [
+        "Built an XGBoost credit-risk model using recursive feature elimination and GridSearchCV hyperparameter tuning.",
+        "Developed a Node.js REST API to serve model predictions and tested backend functionality on AWS EC2.",
+        "Built analytical dashboards to monitor lending and risk metrics."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "projects",
+     "heading": "ENGINEERING PROJECTS",
+     "entries": [
+      {
+       "key": "toxic",
+       "header": "Toxic Comment Classification | IEEE ICISAA 2024",
+       "date": "2024",
+       "bullets": [
+        "Co-authored research comparing BERT, GRU and LSTM architectures for toxic comment classification.",
+        "Evaluated multi-label text classification using accuracy and F1 score."
+       ]
+      },
+      {
+       "key": "resumeforge",
+       "header": "ResumeForge | LLM-Powered Application Tool",
+       "date": "",
+       "bullets": [
+        "Built a JavaScript application using the Anthropic API to generate tailored resumes, cover letters and outreach messages.",
+        "Implemented numerical claim validation against source evidence, DOCX export and application tracking."
+       ]
+      },
+      {
+       "key": "layercodec",
+       "header": "Layer Codec | Motion-Adaptive Video Compression",
+       "date": "2026",
+       "bullets": [
+        "Implemented motion-based foreground segmentation with hierarchical block matching, RANSAC homography and temporal voting without pretrained detectors.",
+        "Built a parallel Java decoder and validated the codec and player with 234 JUnit tests."
+       ]
+      }
+     ]
+    },
+    {
+     "type": "education",
+     "heading": "EDUCATION",
+     "entries": [
+      {
+       "key": "usc",
+       "coursework": [
+        "Foundations of Artificial Intelligence",
+        "Information Retrieval and Web Search",
+        "Database Systems"
+       ]
+      },
+      {
+       "key": "nmims"
+      }
+     ]
+    },
+    {
+     "type": "lines",
+     "heading": "RECOGNITION & LEADERSHIP",
+     "lines": [
+      "Study Australia Entrepreneurship Challenge: Runner-up | GDSC: Competitive coding leadership."
+     ]
+    },
+    {
+     "type": "skills",
+     "heading": "TECHNICAL SKILLS",
+     "line": "Python, SQL, Java, C++ | BERT, XGBoost, scikit-learn, PyTorch, AWS, Node.js, MongoDB, LLM APIs"
+    }
+   ]
+  }
+ },
+ "alternatives": [],
+ "evidence": [
+  {
+   "id": "E-IMA-V1",
+   "entry": "imarticus",
+   "status": "VERIFIED",
+   "text": "Automated telephony data collection, reducing manual processing time by approximately 90%.",
+   "bases": [],
+   "source": "Career HQ approved metric"
+  },
+  {
+   "id": "E-LCD-V1",
+   "entry": "layercodec",
+   "status": "VERIFIED",
+   "text": "Validated the codec and player with 234 automated JUnit tests.",
+   "bases": [],
+   "source": "Career HQ approved metric"
+  },
+  {
+   "id": "E-LCD-V2",
+   "entry": "layercodec",
+   "status": "VERIFIED",
+   "text": "Motion-compensated prediction produced 36–51% smaller encoded files than the codec's own baseline across four test clips.",
+   "bases": [],
+   "source": "Career HQ approved metric"
+  },
+  {
+   "id": "E-LCD-V3",
+   "entry": "layercodec",
+   "status": "VERIFIED",
+   "text": "Motion-compensated prediction kept PSNR within 0.3 dB of baseline.",
+   "bases": [],
+   "source": "Career HQ approved metric"
+  },
+  {
+   "id": "E-BWT-V1",
+   "entry": "bwtree",
+   "status": "VERIFIED",
+   "text": "The Bw-Tree index passed 14/14 correctness tests.",
+   "bases": [],
+   "source": "Candidate-supplied, Career HQ approved"
+  },
+  {
+   "id": "E-AWS-H1",
+   "entry": "aws",
+   "status": "CONFLICT",
+   "text": "35% more stable query performance across benchmark workloads.",
+   "bases": [],
+   "note": "Candidate later said he remembers no specific AWS metrics."
+  },
+  {
+   "id": "E-IMA-H1",
+   "entry": "imarticus",
+   "status": "UNVERIFIED",
+   "text": "BERT model at 92% accuracy on 5,000+ monthly IVR transcripts.",
+   "bases": [],
+   "note": "Blocked pending confirmation."
+  },
+  {
+   "id": "E-PAY-H1",
+   "entry": "paypoint",
+   "status": "UNVERIFIED",
+   "text": "XGBoost credit-risk model at 94% validation accuracy.",
+   "bases": [],
+   "note": "Blocked pending confirmation."
+  },
+  {
+   "id": "E-PAY-H2",
+   "entry": "paypoint",
+   "status": "UNVERIFIED",
+   "text": "Node.js API deployed on AWS EC2 scoring 1,000+ loan applications daily for the business.",
+   "bases": [],
+   "note": "Keep 'tested on AWS EC2' until deployment and business usage are confirmed."
+  },
+  {
+   "id": "E-BWT-H1",
+   "entry": "bwtree",
+   "status": "UNVERIFIED",
+   "text": "p99 latency about 9µs versus 37µs for a sharded hash map at 16 threads, write-heavy.",
+   "bases": [],
+   "note": "Blocked pending confirmation."
+  },
+  {
+   "id": "E-BWT-H2",
+   "entry": "bwtree",
+   "status": "UNVERIFIED",
+   "text": "Threads update nodes through 8 compare-and-swap points.",
+   "bases": [],
+   "note": "Not yet ruled on by Career HQ."
+  },
+  {
+   "id": "E-TOX-H1",
+   "entry": "toxic",
+   "status": "UNVERIFIED",
+   "text": "IEEE ICISAA 2024 paper reported an F1 score of 0.91.",
+   "bases": [],
+   "note": "Blocked pending confirmation."
+  },
+  {
+   "id": "E-LDR-H1",
+   "entry": "leadership",
+   "status": "UNVERIFIED",
+   "text": "Study Australia Entrepreneurship Challenge: 2nd place, AUD 4,000 prize.",
+   "bases": [],
+   "note": "Award amount blocked pending confirmation."
+  },
+  {
+   "id": "E-LDR-H2",
+   "entry": "leadership",
+   "status": "UNVERIFIED",
+   "text": "GDSC: grew the competitive coding department to 200+ members and mentored 45+ students.",
+   "bases": [],
+   "note": "Blocked pending confirmation."
+  },
+  {
+   "id": "E-AWS-H2",
+   "entry": "aws",
+   "status": "UNVERIFIED",
+   "text": "p99 latency cut 23% by tuning lock-free ring buffers; CI/CD across 12 nodes at 99.8% uptime.",
+   "bases": [],
+   "note": "Old resume claim; never confirmed."
+  },
+  {
+   "id": "E-PAY-H3",
+   "entry": "paypoint",
+   "status": "UNVERIFIED",
+   "text": "Loan default rate cut 18%, 12 KPIs, 500k+ records daily ETL.",
+   "bases": [],
+   "note": "Old resume claim; never confirmed."
+  },
+  {
+   "id": "E-OLD-H1",
+   "entry": "legacy",
+   "status": "UNVERIFIED",
+   "text": "PharmaChain and Full-Stack Artist Search projects.",
+   "bases": [],
+   "note": "Not in any approved resume; details unconfirmed."
+  }
+ ],
+ "confirmed": [
+  {
+   "fact": "Imarticus Learning dates",
+   "value": "Jan 2024 to May 2024 (supersedes all April 2024 references)"
+  },
+  {
+   "fact": "PayPoint EC2 wording",
+   "value": "tested on AWS EC2 (no production deployment inferred)"
+  },
+  {
+   "fact": "Default location",
+   "value": "Los Angeles, CA"
+  }
+ ]
+}
